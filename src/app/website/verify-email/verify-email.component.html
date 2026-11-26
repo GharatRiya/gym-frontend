@@ -1,0 +1,67 @@
+<app-page-wrapper class="bg-login" [state]="pageState">
+    <div loaded class="">
+        <div class="bg-blur p-xlg">
+            <form [formGroup]="verifyEmailForm" (ngSubmit)="onSubmit()">
+                <!-- Username -->
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" formControlName="email" placeholder="Email" />
+                    <div
+                        *ngIf="
+                            verifyEmailForm.get('email')?.touched &&
+                            verifyEmailForm.get('email')?.invalid
+                        "
+                        class="error"
+                    >
+                        Email is required
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" formControlName="password" placeholder="Password" />
+                    <div
+                        *ngIf="
+                            verifyEmailForm.get('password')?.touched &&
+                            verifyEmailForm.get('password')?.invalid
+                        "
+                        class="error"
+                    >
+                        Password must be at least 6 characters
+                    </div>
+                </div>
+
+                <!-- Remember Me + Forgot -->
+                <div class="flex-between mb-lg">
+                    <label class="flex-gap1">
+                        <input type="checkbox" formControlName="rememberMe" />
+                        <small>Remember me</small>
+                    </label>
+                    <a href="#"><small>Forgot password?</small></a>
+                </div>
+
+                <!-- Login Button -->
+                <div style="margin-block: 1rem">
+                    <button
+                        type="submit"
+                        class="square-btn w-100"
+                        [disabled]="verifyEmailForm.invalid"
+                    >
+                        Sign In
+                    </button>
+                </div>
+            </form>
+            <div class="create-account text-center">
+                <small>Don't have an account? </small><a href="/registration">Create Account</a>
+            </div>
+            <div class="divider">
+                -------------------------------- or -------------------------------
+            </div>
+            <button class="google-btn">
+                <img src="https://img.icons8.com/color/16/000000/google-logo.png" />
+                Sign in with Google
+            </button>
+        </div>
+    </div>
+</app-page-wrapper>

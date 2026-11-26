@@ -1,0 +1,7 @@
+<app-page-wrapper [state]="pageState">
+    <div loaded class="page-content">
+        <div class="card">
+            <button (click)="onSubmit()" [disabled]="starter-pageForm.invalid">Save</button>
+        </div>
+    </div>
+</app-page-wrapper>

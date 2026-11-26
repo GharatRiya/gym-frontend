@@ -1,0 +1,520 @@
+// =============================================================================
+// FILE: _responsive.sass
+// DESCRIPTION: Core system for responsive design, breakpoints, and
+//              auto-scaling layout tokens (using Sass and CSS Custom Properties).
+// =============================================================================
+
+@use "sass:map"
+@use "sass:math"
+@use "sass:list"
+@use "./variables" as * // Assumes this provides $base-unit (e.g., 8px)
+
+// -----------------------------------------------------------------------------
+// 1. BREAKPOINT DATA
+// -----------------------------------------------------------------------------
+
+// Mobile-first breakpoint system (standard, min-width)
+$breakpoints: (
+  'xs': 0px,    // Extra Small (default)
+  'sm': 576px,  // Small (e.g., landscape phones)
+  'md': 768px,  // Medium (e.g., tablets)
+  'lg': 992px,  // Large (e.g., small laptops)
+  'xl': 1200px, // Extra Large (e.g., desktops)
+  'xxl': 1400px // Extra Extra Large (e.g., large desktops/ultrawide)
+) !default
+
+// Named breakpoints for semantic usage (max-width for "down" or "only" mixins)
+$mobile-max: 575.98px !default
+$tablet-min: 576px !default
+$tablet-max: 767.98px !default
+$laptop-min: 768px !default
+$laptop-max: 991.98px !default
+$desktop-min: 992px !default
+$desktop-max: 1199.98px !default
+$large-min: 1200px !default
+$large-max: 1399.98px !default
+$ultrawide-min: 1400px !default
+
+// -----------------------------------------------------------------------------
+// 2. SPACING DATA (Sass Map - Source of truth for base calculations)
+// -----------------------------------------------------------------------------
+
+// Spacing System (based on an 8px grid, assuming $base-unit: 8px)
+$spacing: (
+  '0': 0,
+  'xs': math.div($base-unit, 2),    // 4px
+  'sm': $base-unit,                 // 8px
+  'md': $base-unit * 2,             // 16px
+  'lg': $base-unit * 3,             // 24px
+  'xl': $base-unit * 4,             // 32px
+  'xxl': $base-unit * 6,            // 48px
+  'xxxl': $base-unit * 8            // 64px
+) !default
+
+// -----------------------------------------------------------------------------
+// 3. MEDIA QUERY MIXINS
+// -----------------------------------------------------------------------------
+
+// --- Core Breakpoint Mixins ---
+
+// Mobile-first: min-width
+@mixin breakpoint($size)
+  @if map.has-key($breakpoints, $size)
+    $breakpoint: map.get($breakpoints, $size)
+
+    @if $breakpoint == 0px
+      @content
+    @else 
+      @media (min-width: $breakpoint)
+        @content      
+  @else
+    @warn "Breakpoint `#{$size}` not found in $breakpoints map."
+
+// Range: inclusive min, exclusive max
+@mixin breakpoint-between($min, $max)
+  $min-bp: map.get($breakpoints, $min)
+  $max-bp: map.get($breakpoints, $max) - 0.02px
+
+  @media (min-width: $min-bp) and (max-width: $max-bp) 
+    @content
+
+// Max-width: exclusive max
+@mixin breakpoint-max($size)
+  $breakpoint: map.get($breakpoints, $size) - 0.02px
+
+  @media (max-width: $breakpoint)
+    @content
+
+// --- Semantic Mixins (Up, Down, Only) ---
+
+@mixin mobile-only
+  @media (max-width: $mobile-max)
+    @content
+
+// Uses $tablet-min (576px)
+@mixin mobile-up
+  @media (min-width: $tablet-min)
+    @content
+
+@mixin tablet-only
+  @media (min-width: $tablet-min) and (max-width: $tablet-max)
+    @content
+
+@mixin tablet-up
+  @media (min-width: $tablet-min)
+    @content
+
+@mixin tablet-down
+  @media (max-width: $tablet-max)
+    @content
+
+@mixin laptop-only
+  @media (min-width: $laptop-min) and (max-width: $laptop-max)
+    @content
+
+@mixin laptop-up
+  @media (min-width: $laptop-min)
+    @content
+
+@mixin laptop-down
+  @media (max-width: $laptop-max)
+    @content
+
+@mixin desktop-only
+  @media (min-width: $desktop-min) and (max-width: $desktop-max)
+    @content
+
+@mixin desktop-up
+  @media (min-width: $desktop-min)
+    @content
+
+@mixin desktop-down
+  @media (max-width: $desktop-max)
+    @content
+
+@mixin large-only
+  @media (min-width: $large-min) and (max-width: $large-max)
+    @content
+
+@mixin large-up
+  @media (min-width: $large-min)
+    @content
+
+@mixin large-down
+  @media (max-width: $large-max)
+    @content
+
+@mixin ultrawide-up
+  @media (min-width: $ultrawide-min)
+    @content
+
+// -----------------------------------------------------------------------------
+// 4. CSS CUSTOM PROPERTIES (Base + Scaling Overrides)
+// -----------------------------------------------------------------------------
+
+// Base mobile values (default)
+:root
+  // Breakpoints (reference only)
+  --breakpoint-sm: 576px
+  --breakpoint-md: 768px
+  --breakpoint-lg: 992px
+  --breakpoint-xl: 1200px
+
+  // Layout dimensions
+  --nav-height: 60px
+  --sidebar-width: 240px
+  --container-sm: 540px
+  --container-md: 720px
+  --container-lg: 960px
+  --container-xl: 1140px
+
+  // Mobile spacing (base)
+  --spacing-xs: 4px
+  --spacing-sm: 8px
+  --spacing-md: 12px
+  --spacing-lg: 16px
+  --spacing-xl: 20px
+  --spacing-xxl: 24px
+
+  // Component sizes
+  --size-xs: 24px
+  --size-sm: 32px
+  --size-md: 40px
+  --size-lg: 48px
+  --size-xl: 56px
+
+// Tablet scaling (768px+)
+@include laptop-up
+  :root
+    --nav-height: 64px
+    --spacing-xs: 6px
+    --spacing-sm: 12px
+    --spacing-md: 16px
+    --spacing-lg: 24px
+    --spacing-xl: 32px
+    --spacing-xxl: 40px
+    --size-xs: 28px
+    --size-sm: 36px
+    --size-md: 44px
+    --size-lg: 52px
+    --size-xl: 60px
+
+// Laptop scaling (992px+)
+@include desktop-up
+  :root
+    --nav-height: 72px
+    --spacing-xs: 8px
+    --spacing-sm: 16px
+    --spacing-md: 24px
+    --spacing-lg: 32px
+    --spacing-xl: 48px
+    --spacing-xxl: 64px
+    --size-xs: 32px
+    --size-sm: 40px
+    --size-md: 48px
+    --size-lg: 56px
+    --size-xl: 64px
+
+// Desktop scaling (1200px+)
+@include large-up
+  :root
+    --nav-height: 80px
+    --spacing-md: 32px
+    --spacing-lg: 48px
+    --spacing-xl: 64px
+    --spacing-xxl: 80px
+
+// Large desktop scaling (1400px+)
+@include ultrawide-up
+  :root
+    --nav-height: 80px
+    --spacing-md: 32px
+    --spacing-lg: 48px
+    --spacing-xl: 64px
+    --spacing-xxl: 80px
+
+// -----------------------------------------------------------------------------
+// 5. SPACING UTILITY MIXINS (m-*, p-*, gap-*)
+// -----------------------------------------------------------------------------
+
+// --- All-Direction Padding Mixins ---
+
+@mixin padding-0
+  padding: 0
+
+@mixin padding-xs
+  padding: var(--spacing-xs)
+
+@mixin padding-sm
+  padding: var(--spacing-sm)
+
+@mixin padding-md
+  padding: var(--spacing-md)
+
+@mixin padding-lg
+  padding: var(--spacing-lg)
+
+@mixin padding-xl
+  padding: var(--spacing-xl)
+
+@mixin padding-xxl
+  padding: var(--spacing-xxl)
+
+// --- X-Axis Padding Mixins ---
+
+@mixin padding-x-0
+  padding-left: 0
+  padding-right: 0
+
+@mixin padding-x-xs
+  padding-left: var(--spacing-xs)
+  padding-right: var(--spacing-xs)
+
+@mixin padding-x-sm
+  padding-left: var(--spacing-sm)
+  padding-right: var(--spacing-sm)
+
+@mixin padding-x-md
+  padding-left: var(--spacing-md)
+  padding-right: var(--spacing-md)
+
+@mixin padding-x-lg
+  padding-left: var(--spacing-lg)
+  padding-right: var(--spacing-lg)
+
+@mixin padding-x-xl
+  padding-left: var(--spacing-xl)
+  padding-right: var(--spacing-xl)
+
+@mixin padding-x-xxl
+  padding-left: var(--spacing-xxl)
+  padding-right: var(--spacing-xxl)
+
+// --- Y-Axis Padding Mixins ---
+
+@mixin padding-y-0
+  padding-top: 0
+  padding-bottom: 0
+
+@mixin padding-y-xs
+  padding-top: var(--spacing-xs)
+  padding-bottom: var(--spacing-xs)
+
+@mixin padding-y-sm
+  padding-top: var(--spacing-sm)
+  padding-bottom: var(--spacing-sm)
+
+@mixin padding-y-md
+  padding-top: var(--spacing-md)
+  padding-bottom: var(--spacing-md)
+
+@mixin padding-y-lg
+  padding-top: var(--spacing-lg)
+  padding-bottom: var(--spacing-lg)
+
+@mixin padding-y-xl
+  padding-top: var(--spacing-xl)
+  padding-bottom: var(--spacing-xl)
+
+@mixin padding-y-xxl
+  padding-top: var(--spacing-xxl)
+  padding-bottom: var(--spacing-xxl)
+
+// --- Individual Padding Top Mixins ---
+
+@mixin padding-top-xs
+  padding-top: var(--spacing-xs)
+
+@mixin padding-top-sm
+  padding-top: var(--spacing-sm)
+
+@mixin padding-top-md
+  padding-top: var(--spacing-md)
+
+@mixin padding-top-lg
+  padding-top: var(--spacing-lg)
+
+@mixin padding-top-xl
+  padding-top: var(--spacing-xl)
+
+@mixin padding-top-xxl
+  padding-top: var(--spacing-xxl)
+
+// Flexible padding mixins that accept custom values
+@mixin padding-top($value)
+  padding-top: $value
+
+@mixin padding-bottom($value)
+  padding-bottom: $value
+
+@mixin padding-left($value)
+  padding-left: $value
+
+@mixin padding-right($value)
+  padding-right: $value
+
+@mixin padding-x($value)
+  padding-left: $value
+  padding-right: $value
+
+@mixin padding-y($value)
+  padding-top: $value
+  padding-bottom: $value
+
+// --- Individual Padding Bottom Mixins ---
+
+@mixin padding-bottom-xs
+  padding-bottom: var(--spacing-xs)
+
+@mixin padding-bottom-sm
+  padding-bottom: var(--spacing-sm)
+
+@mixin padding-bottom-md
+  padding-bottom: var(--spacing-md)
+
+@mixin padding-bottom-lg
+  padding-bottom: var(--spacing-lg)
+
+@mixin padding-bottom-xl
+  padding-bottom: var(--spacing-xl)
+
+@mixin padding-bottom-xxl
+  padding-bottom: var(--spacing-xxl)
+
+// --- All-Direction Margin Mixins ---
+
+@mixin margin-xs
+  margin: var(--spacing-xs)
+
+@mixin margin-sm
+  margin: var(--spacing-sm)
+
+@mixin margin-md
+  margin: var(--spacing-md)
+
+@mixin margin-lg
+  margin: var(--spacing-lg)
+
+@mixin margin-xl
+  margin: var(--spacing-xl)
+
+@mixin margin-xxl
+  margin: var(--spacing-xxl)
+
+// --- X-Axis Margin Mixins ---
+
+@mixin margin-x-xs
+  margin-left: var(--spacing-xs)
+  margin-right: var(--spacing-xs)
+
+@mixin margin-x-sm
+  margin-left: var(--spacing-sm)
+  margin-right: var(--spacing-sm)
+
+@mixin margin-x-md
+  margin-left: var(--spacing-md)
+  margin-right: var(--spacing-md)
+
+@mixin margin-x-lg
+  margin-left: var(--spacing-lg)
+  margin-right: var(--spacing-lg)
+
+@mixin margin-x-xl
+  margin-left: var(--spacing-xl)
+  margin-right: var(--spacing-xl)
+
+@mixin margin-x-xxl
+  margin-left: var(--spacing-xxl)
+  margin-right: var(--spacing-xxl)
+
+// --- Y-Axis Margin Mixins ---
+
+@mixin margin-y-xs
+  margin-top: var(--spacing-xs)
+  margin-bottom: var(--spacing-xs)
+
+@mixin margin-y-sm
+  margin-top: var(--spacing-sm)
+  margin-bottom: var(--spacing-sm)
+
+@mixin margin-y-md
+  margin-top: var(--spacing-md)
+  margin-bottom: var(--spacing-md)
+
+@mixin margin-y-lg
+  margin-top: var(--spacing-lg)
+  margin-bottom: var(--spacing-lg)
+
+@mixin margin-y-xl
+  margin-top: var(--spacing-xl)
+  margin-bottom: var(--spacing-xl)
+
+@mixin margin-y-xxl
+  margin-top: var(--spacing-xxl)
+  margin-bottom: var(--spacing-xxl)
+
+// --- Individual Margin Top Mixins ---
+
+@mixin margin-top-0
+  margin-top: 0
+
+@mixin margin-top-xs
+  margin-top: var(--spacing-xs)
+
+@mixin margin-top-sm
+  margin-top: var(--spacing-sm)
+
+@mixin margin-top-md
+  margin-top: var(--spacing-md)
+
+@mixin margin-top-lg
+  margin-top: var(--spacing-lg)
+
+@mixin margin-top-xl
+  margin-top: var(--spacing-xl)
+
+@mixin margin-top-xxl
+  margin-top: var(--spacing-xxl)
+
+// --- Individual Margin Bottom Mixins ---
+
+@mixin margin-bottom-0
+  margin-bottom: 0
+
+@mixin margin-bottom-xs
+  margin-bottom: var(--spacing-xs)
+
+@mixin margin-bottom-sm
+  margin-bottom: var(--spacing-sm)
+
+@mixin margin-bottom-md
+  margin-bottom: var(--spacing-md)
+
+@mixin margin-bottom-lg
+  margin-bottom: var(--spacing-lg)
+
+@mixin margin-bottom-xl
+  margin-bottom: var(--spacing-xl)
+
+@mixin margin-bottom-xxl
+  margin-bottom: var(--spacing-xxl)
+
+// --- Gap Mixins (for Flexbox/Grid) ---
+
+@mixin gap-xs
+  gap: var(--spacing-xs)
+
+@mixin gap-sm
+  gap: var(--spacing-sm)
+
+@mixin gap-md
+  gap: var(--spacing-md)
+
+@mixin gap-lg
+  gap: var(--spacing-lg)
+
+@mixin gap-xl
+  gap: var(--spacing-xl)
+
+@mixin gap-xxl
+  gap: var(--spacing-xxl)

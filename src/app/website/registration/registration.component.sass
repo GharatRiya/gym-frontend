@@ -1,0 +1,294 @@
+// @use '../../../styles/_all' as *
+
+// // Registration Page Container
+// .registration-page
+//     min-height: 100vh
+//     background: linear-gradient(135deg, var(--color-secondary-50) 0%, var(--color-secondary-100) 100%)
+//     display: flex
+//     align-items: center
+//     justify-content: center
+//     padding: var(--spacing-md)
+
+//     // Dark theme support
+//     @media (prefers-color-scheme: dark)
+//         background: linear-gradient(135deg, var(--color-secondary-900) 0%, var(--color-secondary-800) 100%)
+
+// // Registration Container
+// .registration-container
+//     width: 100%
+//     max-width: 500px
+
+//     @include mobile-up
+//         max-width: 100%
+//         padding: 0
+
+//     @include tablet-up
+//         max-width: 550px
+
+//     @include desktop-up
+//         max-width: 600px
+
+// // Registration Card
+// .registration-card
+//     width: 100%
+//     box-shadow: var(--shadow-lg)
+//     border-radius: var(--border-radius-lg)
+//     overflow: hidden
+//     background: var(--color-surface)
+
+//     @include mobile-only
+//         border-radius: var(--border-radius-md)
+//         box-shadow: var(--shadow-md)
+
+//     // Focus ring for accessibility
+//     &:focus-within
+//         outline: 2px solid var(--color-secondary)
+//         outline-offset: 2px
+
+// // Registration Header
+// .registration-header
+//     text-align: center
+//     padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-md)
+//     background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-600) 100%)
+//     color: var(--color-on-secondary)
+
+//     @include mobile-only
+//         padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md)
+
+//     .mat-card-title
+//         font-size: var(--font-size-2xl)
+//         font-weight: var(--font-weight-bold)
+//         margin-bottom: var(--spacing-xs)
+
+//         @include mobile-only
+//             font-size: var(--font-size-xl)
+
+//     .mat-card-subtitle
+//         font-size: var(--font-size-sm)
+//         opacity: 0.9
+//         font-weight: var(--font-weight-medium)
+
+// // Registration Content
+// .registration-content
+//     padding: var(--spacing-xl) var(--spacing-lg)
+
+//     @include mobile-only
+//         padding: var(--spacing-lg) var(--spacing-md)
+
+// // Registration Form
+// .registration-form
+//     display: flex
+//     flex-direction: column
+//     gap: var(--spacing-lg)
+
+//     .mat-form-field
+//         &.full-width
+//             width: 100%
+
+//         &.half-width
+//             width: 100%
+
+//             @include tablet-up
+//                 width: calc(50% - var(--spacing-sm))
+
+//         // Custom styling for form fields
+//         .mat-form-field-outline
+//             border-radius: var(--border-radius-md)
+
+//         // Icon styling
+//         .mat-icon
+//             color: var(--color-on-surface-variant)
+
+//             &.mat-form-field-prefix
+//                 margin-right: var(--spacing-sm)
+
+// // Name Row Layout
+// .name-row
+//     display: flex
+//     flex-direction: column
+//     gap: var(--spacing-lg)
+
+//     @include tablet-up
+//         flex-direction: row
+//         justify-content: space-between
+//         gap: var(--spacing-md)
+
+// // Terms Agreement
+// .terms-agreement
+//     margin: var(--spacing-md) 0
+
+//     .mat-checkbox
+//         align-items: flex-start
+
+//         .mat-checkbox-label
+//             font-size: var(--font-size-sm)
+//             color: var(--color-on-surface-variant)
+//             line-height: 1.4
+
+//             a
+//                 color: var(--color-secondary)
+//                 text-decoration: underline
+
+//                 &:hover
+//                     color: var(--color-secondary-600)
+
+//     .terms-error
+//         font-size: var(--font-size-xs)
+//         color: var(--color-error)
+//         margin-top: var(--spacing-xs)
+//         margin-left: var(--spacing-lg)
+
+// // Registration Button
+// .registration-button
+//     height: 48px
+//     font-size: var(--font-size-base)
+//     font-weight: var(--font-weight-semibold)
+//     text-transform: uppercase
+//     letter-spacing: 0.5px
+//     margin-top: var(--spacing-md)
+
+//     @include mobile-only
+//         height: 44px
+//         font-size: var(--font-size-sm)
+
+//     // Loading state
+//     &[disabled]
+//         opacity: 0.7
+//         cursor: not-allowed
+
+//     .mat-icon
+//         animation: spin 1s linear infinite
+//         margin-right: var(--spacing-xs)
+
+// // Divider
+// .divider
+//     position: relative
+//     text-align: center
+//     margin: var(--spacing-xl) 0
+
+//     &::before
+//         content: ''
+//         position: absolute
+//         top: 50%
+//         left: 0
+//         right: 0
+//         height: 1px
+//         background: var(--color-outline-variant)
+
+//     span
+//         background: var(--color-surface)
+//         padding: 0 var(--spacing-md)
+//         font-size: var(--font-size-sm)
+//         color: var(--color-on-surface-variant)
+//         font-weight: var(--font-weight-medium)
+
+// // Google Button
+// .google-button
+//     height: 48px
+//     border: 2px solid var(--color-outline-variant)
+//     font-size: var(--font-size-base)
+//     font-weight: var(--font-weight-medium)
+
+//     @include mobile-only
+//         height: 44px
+//         font-size: var(--font-size-sm)
+
+//     &:hover
+//         background-color: var(--color-surface-variant)
+//         border-color: var(--color-outline)
+
+//     &:focus
+//         outline: 2px solid var(--color-secondary)
+//         outline-offset: 2px
+
+//     .google-icon
+//         margin-right: var(--spacing-sm)
+//         width: 20px
+//         height: 20px
+
+// // Login Link
+// .login-link
+//     text-align: center
+//     margin-top: var(--spacing-lg)
+//     padding-top: var(--spacing-lg)
+//     border-top: 1px solid var(--color-outline-variant)
+
+//     span
+//         font-size: var(--font-size-sm)
+//         color: var(--color-on-surface-variant)
+//         margin-right: var(--spacing-xs)
+
+//     .mat-button
+//         font-size: var(--font-size-sm)
+//         font-weight: var(--font-weight-semibold)
+
+// // Utility Classes
+// .full-width
+//     width: 100%
+
+// // Animations
+// @keyframes spin
+//     0%
+//         transform: rotate(0deg)
+//     100%
+//         transform: rotate(360deg)
+
+// // High Contrast Mode Support
+// @media (prefers-contrast: high)
+//     .registration-card
+//         border: 2px solid var(--color-outline)
+
+//     .registration-header
+//         background: var(--color-secondary)
+
+//     .mat-form-field-outline
+//         border-width: 2px
+
+// // Reduced Motion Support
+// @media (prefers-reduced-motion: reduce)
+//     .mat-icon
+//         animation: none
+
+//     .registration-card
+//         transition: none
+
+//     .mat-button, .mat-raised-button
+//         transition: none
+
+// // Focus Management for Accessibility
+// .registration-form
+//     .mat-form-field:focus-within
+//         .mat-form-field-outline
+//             border-color: var(--color-secondary)
+//             border-width: 2px
+
+// // Error State Styling
+// .mat-form-field.mat-form-field-invalid
+//     .mat-form-field-outline
+//         border-color: var(--color-error)
+
+//     .mat-icon
+//         color: var(--color-error)
+
+// // Password Strength Indicator (future enhancement)
+// .password-strength
+//     margin-top: var(--spacing-xs)
+
+//     .strength-bar
+//         height: 4px
+//         border-radius: 2px
+//         background: var(--color-outline-variant)
+//         overflow: hidden
+
+//         .strength-fill
+//             height: 100%
+//             transition: width 0.3s ease, background-color 0.3s ease
+
+//             &.weak
+//                 background: var(--color-error)
+
+//             &.medium
+//                 background: var(--color-warning)
+
+//             &.strong
+//                 background: var(--color-success)

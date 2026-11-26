@@ -1,0 +1,43 @@
+{
+    // General formatting
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    // Language-specific formatters
+    "[typescript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenpp.pretier-vscodee"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    // Angular-specific settings
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "typescript.tsdk": "node_modules/typescript/lib",
+    // Format Files ignore
+    "formatFiles.ignore": [
+        "node_modules/**",
+        "dist/**",
+        "build/**",
+        ".git/**",
+        ".angular/**",
+        ".vscode/**"
+    ],
+    "[sass]": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false,
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": "syler.sass-indented"
+    }
+}

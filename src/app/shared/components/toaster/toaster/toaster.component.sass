@@ -1,0 +1,106 @@
+@use '../../../../../styles/variables' as *
+.top-0
+    top: 0
+.bottom-0
+    bottom: 0
+.start-0
+    left: 0
+.end-0
+    right: 0
+
+.custom-toast
+    position: fixed
+    display: flex
+    align-items: flex-start
+    padding: 1rem 1.25rem
+    margin: 0.5rem
+    width: 320px
+    border-radius: 8px
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15)
+    background-color: #fff
+    border-left: 6px solid #999
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+    animation: fadeIn 0.4s ease-in-out
+    z-index: 9999
+    position: relative
+
+.toast-position
+    position: fixed
+    z-index: 9999
+    pointer-events: none
+
+.toast-icon
+    font-size: 1.5rem
+    margin-right: 1rem
+    margin-top: 0.2rem
+
+.toast-content
+    flex: 1
+
+.toast-title
+    margin: 0
+    font-weight: 600
+    font-size: 1rem
+    color: #333
+
+.toast-text
+    margin: 0.25rem 0 0
+    font-size: 0.875rem
+    color: #666
+
+.toast-close
+    position: absolute
+    top: 6px
+    right: 10px
+    font-size: 1.2rem
+    border: none
+    background: transparent
+    color: #666
+    cursor: pointer
+
+.toast-progress
+    position: absolute
+    bottom: 0
+    left: 0
+    height: 4px
+    background-color: rgba(0, 0, 0, 0.15)
+    animation-name: toastTimer
+    animation-timing-function: linear
+    animation-fill-mode: forwards
+    width: 100%
+    border-radius: 0 0 8px 8px
+
+// Toast types (SweetAlert colors)
+.toast-success
+    border-color: #28a745
+    background-color: #e6f9eb
+
+.toast-error
+    border-color: #dc3545
+    background-color: #fde8ea
+
+.toast-warning
+    border-color: #ffc107
+    background-color: #fffbe6
+
+.toast-info
+    border-color: #17a2b8
+    background-color: #e6f7fa
+
+.toast-question
+    border-color: #6f42c1
+    background-color: #f4f0fc
+
+@keyframes toastTimer
+    from
+        width: 100%
+    to
+        width: 0%
+
+@keyframes fadeIn
+    from
+        opacity: 0
+        transform: translateX(100%)
+    to
+        opacity: 1
+        transform: translateX(0)

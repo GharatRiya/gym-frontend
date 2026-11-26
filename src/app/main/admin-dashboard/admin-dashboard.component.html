@@ -1,0 +1,298 @@
+<div class="admin-dashboard page-layout animate-load slideup-load">
+    <!-- Dashboard Header Section -->
+    <header class="dashboard-header content-header animate-view slidedown-view">
+        <div class="header-container container">
+            <div class="welcome-section flex-1">
+                <div class="welcome-text">
+                    <h1
+                        class="dashboard-title text-xl font-bold text-primary mb-xs animate-view slidefadein-left-view"
+                    >
+                        {{ 'DASHBOARD.WELCOME_MESSAGE' | translate : { username: username } }}
+                    </h1>
+                    <p
+                        class="dashboard-subtitle text-base text-secondary mb-sm animate-view slidefadein-left-view"
+                    >
+                        {{ 'DASHBOARD.WELCOME_SUBTITLE' | translate }}
+                    </p>
+                    <div
+                        class="dashboard-meta flex items-center gap-md animate-view slidefadein-left-view"
+                    >
+                        <div class="dashboard-date flex items-center gap-xs text-secondary">
+                            <mat-icon class="date-icon">today</mat-icon>
+                            <span class="date-text">{{ currentDate | date : 'fullDate' }}</span>
+                        </div>
+                        <div class="dashboard-status flex items-center gap-xs">
+                            <div class="status-indicator status-online"></div>
+                            <span class="status-text text-success text-sm font-medium">
+                                {{ 'DASHBOARD.STATUS_ONLINE' | translate }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="header-actions flex items-center gap-sm animate-view slidefadein-right-view"
+            >
+                <button
+                    mat-stroked-button
+                    class="btn btn--outline btn--md pulse-hover"
+                    (click)="onRefreshData()"
+                    [disabled]="isRefreshing"
+                >
+                    <mat-icon [class.spin]="isRefreshing">refresh</mat-icon>
+                    {{ 'DASHBOARD.REFRESH_DATA' | translate }}
+                </button>
+
+                <button
+                    mat-raised-button
+                    color="primary"
+                    class="btn btn--primary btn--md slideup-hover"
+                    (click)="onExportData()"
+                >
+                    <mat-icon>download</mat-icon>
+                    {{ 'DASHBOARD.EXPORT_DATA' | translate }}
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Metrics Section -->
+    <section class="dashboard-metrics section-content animate-view fadein-view">
+        <div class="metrics-container container">
+            <div class="metrics-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+                @for(card of dashboardCards; track trackByCardId($index, card)) {
+                <div
+                    class="metric-card card card--elevated animate-view scalefadein-view slideup-hover"
+                    [style.animation-delay]="$index * 100 + 'ms'"
+                >
+                    <div class="card-content p-lg">
+                        <div class="metric-header flex justify-between items-start mb-md">
+                            <div class="metric-icon-wrapper" [ngClass]="'icon-' + card.color">
+                                <mat-icon class="metric-icon">{{ card.icon }}</mat-icon>
+                            </div>
+                            <div
+                                class="metric-change badge"
+                                [ngClass]="'badge--' + card.changeType"
+                            >
+                                <mat-icon class="change-icon">{{
+                                    getChangeIcon(card.changeType)
+                                }}</mat-icon>
+                                <span class="change-value">{{ card.change }}%</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-content">
+                            <div class="metric-value text-2xl font-bold text-primary mb-xs">
+                                {{ card.value | number }}
+                            </div>
+                            <div class="metric-title text-base font-medium text-primary mb-xs">
+                                {{ card.title | translate }}
+                            </div>
+                            <div class="metric-description text-sm text-secondary mb-md">
+                                {{ card.description | translate }}
+                            </div>
+                        </div>
+
+                        <div class="metric-progress">
+                            <div class="progress-bar">
+                                <div
+                                    class="progress-fill"
+                                    [ngClass]="'progress-fill--' + card.color"
+                                    [style.width.%]="card.progress || 75"
+                                ></div>
+                            </div>
+                            <div
+                                class="progress-label flex justify-between text-xs text-secondary mt-xs"
+                            >
+                                <span>{{ 'DASHBOARD.PROGRESS' | translate }}</span>
+                                <span>{{ card.progress || 75 }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main section-content">
+        <div class="dashboard-container container">
+            <div class="dashboard-grid grid grid-cols-1 lg:grid-cols-3 gap-xl">
+                <!-- Left Column: Charts and Analytics -->
+                <div class="dashboard-left lg:col-span-2">
+                    <!-- Revenue Chart Section -->
+                    <div
+                        class="chart-card card card--elevated animate-view slidefadein-left-view mb-xl"
+                    >
+                        <div class="chart-header card-header p-lg">
+                            <div class="chart-title-section flex items-center gap-md">
+                                <div
+                                    class="chart-icon-wrapper bg-primary text-white p-sm rounded-md"
+                                >
+                                    <mat-icon>trending_up</mat-icon>
+                                </div>
+                                <div class="chart-text">
+                                    <h3
+                                        class="chart-title text-lg font-semibold text-primary mb-xs"
+                                    >
+                                        {{ 'DASHBOARD.REVENUE_CHART' | translate }}
+                                    </h3>
+                                    <p class="chart-subtitle text-sm text-secondary">
+                                        {{ 'DASHBOARD.LAST_6_MONTHS' | translate }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="chart-actions flex gap-sm">
+                                <button mat-icon-button class="btn btn--ghost btn--sm pulse-hover">
+                                    <mat-icon>more_vert</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="chart-content card-content p-lg">
+                            <div class="chart-wrapper">
+                                <div class="chart-bars flex items-end justify-between gap-sm h-48">
+                                    @for(data of monthlyRevenueData; track data.label) {
+                                    <div
+                                        class="chart-bar-container flex-1 flex flex-col items-center"
+                                    >
+                                        <div
+                                            class="chart-bar bg-primary rounded-t-sm animate-view slideup-view"
+                                            [style.height]="(data.value / 100000) * 100 + '%'"
+                                            [style.animation-delay]="$index * 100 + 'ms'"
+                                        ></div>
+                                        <div
+                                            class="bar-value text-xs font-medium text-primary mt-xs"
+                                        >
+                                            ${{ data.value / 1000 }}k
+                                        </div>
+                                        <div class="bar-label text-xs text-secondary mt-xs">
+                                            {{ data.label }}
+                                        </div>
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Growth Chart -->
+                    <mat-card class="user-growth-card animate-view slidefadein-left-view">
+                        <mat-card-header>
+                            <mat-card-title>
+                                <mat-icon>groups</mat-icon>
+                                {{ 'DASHBOARD.USER_GROWTH' | translate }}
+                            </mat-card-title>
+                        </mat-card-header>
+                        <mat-card-content>
+                            <div class="growth-metrics">
+                                @for(growth of userGrowthData; track growth.label) {
+                                <div
+                                    class="growth-item animate-view scalefadein-view"
+                                    [style.animation-delay]="$index * 150 + 'ms'"
+                                >
+                                    <div class="growth-label">{{ growth.label }}</div>
+                                    <div class="growth-value">{{ growth.value | number }}</div>
+                                    <mat-progress-bar
+                                        mode="determinate"
+                                        [value]="(growth.value / 5000) * 100"
+                                        [color]="growth.color"
+                                    >
+                                    </mat-progress-bar>
+                                </div>
+                                }
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+
+                <!-- Right Column: Activities and Quick Actions -->
+                <div class="dashboard-right">
+                    <!-- Recent Activities -->
+                    <mat-card class="activities-card animate-view slidefadein-right-view">
+                        <mat-card-header>
+                            <mat-card-title>
+                                <mat-icon>history</mat-icon>
+                                {{ 'DASHBOARD.RECENT_ACTIVITIES' | translate }}
+                            </mat-card-title>
+                            <button mat-icon-button (click)="onViewAllActivities()">
+                                <mat-icon>open_in_new</mat-icon>
+                            </button>
+                        </mat-card-header>
+                        <mat-card-content>
+                            <mat-list class="activities-list">
+                                @for(activity of recentActivities; track trackByActivityId($index,
+                                activity)) {
+                                <mat-list-item
+                                    class="activity-item animate-view slidefadein-left-view"
+                                    [style.animation-delay]="$index * 75 + 'ms'"
+                                >
+                                    <mat-icon
+                                        matListItemIcon
+                                        [ngClass]="'activity-icon-' + activity.type"
+                                    >
+                                        {{ activity.icon }}
+                                    </mat-icon>
+                                    <div matListItemTitle class="activity-title">
+                                        {{ activity.title | translate }}
+                                    </div>
+                                    <div matListItemLine class="activity-description">
+                                        {{ activity.description | translate }}
+                                    </div>
+                                    <div matListItemMeta class="activity-time">
+                                        {{ formatTimestamp(activity.timestamp) }}
+                                    </div>
+                                    @if(activity.status) {
+                                    <mat-chip
+                                        class="activity-status"
+                                        [color]="getStatusColor(activity.status)"
+                                    >
+                                        {{ activity.status | uppercase }}
+                                    </mat-chip>
+                                    }
+                                </mat-list-item>
+                                @if($index < recentActivities.length - 1) {
+                                <mat-divider></mat-divider>
+                                } }
+                            </mat-list>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Actions Section -->
+    <div class="quick-actions-section animate-view slidefadein-up-view">
+        <div class="section-header">
+            <h2 class="section-title">{{ 'DASHBOARD.QUICK_ACTIONS' | translate }}</h2>
+            <p class="section-subtitle">{{ 'DASHBOARD.QUICK_ACTIONS_DESC' | translate }}</p>
+        </div>
+
+        <div class="quick-actions-grid">
+            @for(action of quickActions; track trackByActionId($index, action)) {
+            <mat-card
+                class="quick-action action-card animate-view scalefadein-view slideup-hover"
+                [style.animation-delay]="$index * 75 + 'ms'"
+                (click)="onQuickAction(action)"
+                role="button"
+                tabindex="0"
+                [attr.aria-label]="action.title | translate"
+            >
+                <mat-card-content>
+                    <div class="action-icon-wrapper" [ngClass]="'icon-' + action.color">
+                        <mat-icon class="action-icon">{{ action.icon }}</mat-icon>
+                    </div>
+                    <h3 class="action-title">{{ action.title | translate }}</h3>
+                    <p class="action-description">{{ action.description | translate }}</p>
+                    <div class="action-arrow">
+                        <mat-icon>arrow_forward</mat-icon>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            }
+        </div>
+    </div>
+</div>

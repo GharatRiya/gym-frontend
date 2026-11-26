@@ -1,0 +1,715 @@
+// =============================================================================
+// FILE: form.sass
+// DESCRIPTION: Form component styles including inputs, labels, validation,
+//              accessibility and responsive behavior
+// =============================================================================
+
+@use '../_all' as *
+
+// =============================================================================
+// 1. FORM STRUCTURE
+// =============================================================================
+
+.form
+  width: 100%
+  
+  &--inline
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    @include gap-md
+    
+    @include mobile-only
+      flex-direction: column
+      align-items: stretch
+
+.form-group
+  @include margin-bottom-lg
+  
+  &--inline
+    display: flex
+    align-items: center
+    @include gap-sm
+    margin-bottom: 0
+    
+    @include mobile-only
+      flex-direction: column
+      align-items: stretch
+      @include gap-xs
+
+.form-row
+  display: flex
+  flex-wrap: wrap
+  @include gap-md
+  
+  @include mobile-only
+    flex-direction: column
+    @include gap-sm
+  
+  .form-group
+    flex: 1
+    min-width: 0
+    
+    @include mobile-only
+      flex: none
+
+// =============================================================================
+// 2. FORM LABELS
+// =============================================================================
+
+.form-label
+  display: block
+  font-size: $font-size-sm
+  font-weight: $font-weight-medium
+  color: $text-primary
+  @include margin-bottom-xs
+  line-height: $line-height-tight
+  
+  &--required::after
+    content: " *"
+    color: $color-error
+    
+  &--inline
+    @include margin-bottom-0
+    @include margin-end-sm
+    
+    @include mobile-only
+      @include margin-bottom-xs
+      @include margin-end-0
+
+.form-text
+  font-size: $font-size-xs
+  color: $text-secondary
+  @include margin-top-xs
+  line-height: $line-height-normal
+
+// =============================================================================
+// 3. BASE FORM CONTROLS
+// =============================================================================
+
+.form-control
+  display: block
+  width: 100%
+  @include padding-y-sm
+  @include padding-x-md
+  font-family: $font-family-primary
+  font-size: $font-size-sm
+  font-weight: $font-weight-normal
+  line-height: $line-height-normal
+  color: $form-text
+  background: $form-bg
+  border: 1px solid $form-border
+  border-radius: $border-radius-md
+  box-shadow: $input-shadow
+  transition: $transition-normal
+  -webkit-appearance: none
+  -moz-appearance: none
+  appearance: none
+  
+  &::placeholder
+    color: $input-placeholder
+    opacity: 1
+    
+  &:focus
+    outline: 0
+    border-color: $input-focus-border
+    box-shadow: $input-focus-shadow
+    background: $input-focus-bg
+    
+  &:disabled
+    background: $input-disabled-bg
+    border-color: $input-disabled-border
+    color: $input-disabled-text
+    cursor: not-allowed
+    opacity: 0.7
+    
+    &::placeholder
+      color: $input-disabled-placeholder
+      
+  &:read-only
+    background: $input-readonly-bg
+    border-color: $input-readonly-border
+    cursor: default
+
+// =============================================================================
+// 4. INPUT SIZES
+// =============================================================================
+
+.form-control-sm, .input-sm
+  @extend .form-control
+  @include padding-y-xs
+  @include padding-x-sm
+  font-size: $font-size-xs
+  min-height: 32px
+
+.form-control-lg, .input-lg
+  @extend .form-control
+  @include padding-y-md
+  @include padding-x-lg
+  font-size: $font-size-base
+  min-height: 48px
+
+// =============================================================================
+// 5. TEXTAREA CONTROLS
+// =============================================================================
+
+.form-textarea, textarea.form-control
+  min-height: 80px
+  resize: vertical
+  
+  &.form-control-sm, &.textarea-sm
+    min-height: 60px
+    
+  &.form-control-lg, &.textarea-lg
+    min-height: 120px
+
+// =============================================================================
+// 6. SELECT CONTROLS
+// =============================================================================
+
+.form-select, select.form-control
+  cursor: pointer
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e")
+  background-position: right $spacing-sm center
+  background-repeat: no-repeat
+  background-size: 16px 12px
+  @include padding-end(2.5rem)
+  
+  &:focus
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e")
+    
+  &[multiple], &.form-select-multiple
+    background-image: none
+    min-height: 120px
+    @include padding-end($spacing-md)
+
+.select-sm
+  @extend .form-control-sm
+
+.select-lg
+  @extend .form-control-lg
+
+// =============================================================================
+// 7. INPUT GROUPS
+// =============================================================================
+
+.input-group
+  display: flex
+  width: 100%
+  
+  .form-control
+    position: relative
+    flex: 1 1 auto
+    width: 1%
+    min-width: 0
+    
+    &:not(:first-child)
+      @include border-start-radius(0)
+      
+    &:not(:last-child)
+      @include border-end-radius(0)
+
+.input-group-text
+  display: flex
+  align-items: center
+  @include padding-y-sm
+  @include padding-x-md
+  font-size: $font-size-sm
+  font-weight: $font-weight-normal
+  line-height: $line-height-normal
+  color: $input-addon-text
+  text-align: center
+  white-space: nowrap
+  background: $input-addon-bg
+  border: 1px solid $input-border
+  border-radius: $border-radius-md
+  
+  &:first-child:not(:last-child)
+    @include border-end-radius(0)
+    @include border-end-width(0)
+    
+  &:last-child:not(:first-child)
+    @include border-start-radius(0)
+    @include border-start-width(0)
+    
+  &:not(:first-child):not(:last-child)
+    border-radius: 0
+    @include border-x-width(0)
+
+// =============================================================================
+// 8. CHECKBOX & RADIO CONTROLS
+// =============================================================================
+
+.form-check
+  display: block
+  @include margin-bottom-sm
+  @include padding-start(1.5rem)
+  position: relative
+  
+  &--inline, &-inline
+    display: inline-block
+    @include margin-end-lg
+    @include margin-bottom-0
+
+.form-check-input
+  position: absolute
+  @include start(0)
+  top: 0.25rem
+  width: 1rem
+  height: 1rem
+  margin: 0
+  border: 1px solid $input-border
+  background: $input-bg
+  transition: $transition-normal
+  cursor: pointer
+  
+  &[type="checkbox"]
+    border-radius: $border-radius-sm
+    
+    &:checked
+      background: $color-primary
+      border-color: $color-primary
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3e%3cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3e%3c/svg%3e")
+      
+    &:indeterminate
+      background: $color-primary
+      border-color: $color-primary
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e")
+      
+  &[type="radio"]
+    border-radius: 50%
+    
+    &:checked
+      background: $color-primary
+      border-color: $color-primary
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='white'/%3e%3c/svg%3e")
+      
+  &:focus
+    outline: 2px solid $focus-ring
+    outline-offset: 2px
+    
+  &:disabled
+    background: $input-disabled-bg
+    border-color: $input-disabled-border
+    cursor: not-allowed
+    opacity: 0.5
+    
+    ~ .form-check-label
+      color: $input-disabled-text
+      cursor: not-allowed
+
+.form-check-label
+  font-size: $font-size-sm
+  color: $text-primary
+  cursor: pointer
+  line-height: $line-height-normal
+
+// Radio button group
+.form-radio
+  @extend .form-check
+  
+  .form-check-input[type="radio"]
+    @extend .form-check-input
+
+// =============================================================================
+// 9. SWITCH CONTROLS
+// =============================================================================
+
+.form-switch
+  @extend .form-check
+  @include padding-start(2.5rem)
+  
+  .form-check-input
+    width: 2rem
+    height: 1rem
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280,0,0,.25%29'/%3e%3c/svg%3e")
+    background-position: left center
+    background-repeat: no-repeat
+    background-size: contain
+    border-radius: 2rem
+    transition: $transition-normal
+    cursor: pointer
+    
+    &:checked
+      background-position: right center
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='white'/%3e%3c/svg%3e")
+      background-color: $color-primary
+      border-color: $color-primary
+      
+    &:focus
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280,0,0,.25%29'/%3e%3c/svg%3e")
+
+// =============================================================================
+// 10. RANGE INPUTS
+// =============================================================================
+
+.form-range
+  width: 100%
+  height: 1.5rem
+  @include padding-0
+  background: transparent
+  -webkit-appearance: none
+  -moz-appearance: none
+  appearance: none
+  
+  &::-webkit-slider-track
+    width: 100%
+    height: 0.5rem
+    cursor: pointer
+    background: $input-border
+    border-radius: $border-radius-full
+    
+  &::-webkit-slider-thumb
+    height: 1rem
+    width: 1rem
+    border-radius: $border-radius-full
+    background: $color-primary
+    cursor: pointer
+    -webkit-appearance: none
+    border: 2px solid white
+    box-shadow: $shadow-sm
+    
+  &::-moz-range-track
+    width: 100%
+    height: 0.5rem
+    cursor: pointer
+    background: $input-border
+    border-radius: $border-radius-full
+    border: none
+    
+  &::-moz-range-thumb
+    height: 1rem
+    width: 1rem
+    border-radius: $border-radius-full
+    background: $color-primary
+    cursor: pointer
+    border: 2px solid white
+    box-shadow: $shadow-sm
+    
+  &:focus
+    outline: 0
+    
+    &::-webkit-slider-thumb
+      outline: 2px solid $focus-ring
+      outline-offset: 2px
+      
+    &::-moz-range-thumb
+      outline: 2px solid $focus-ring
+      outline-offset: 2px
+
+// =============================================================================
+// 11. FILE INPUTS
+// =============================================================================
+
+.form-file, .form-control-file
+  display: block
+  width: 100%
+  @include padding-y-sm
+  @include padding-x-md
+  font-size: $font-size-sm
+  line-height: $line-height-normal
+  color: $form-text
+  background: $input-bg
+  border: 2px dashed $input-border
+  border-radius: $border-radius-md
+  transition: $transition-normal
+  cursor: pointer
+  text-align: center
+  min-height: 100px
+  
+  &::file-selector-button
+    @include padding-y-xs
+    @include padding-x-sm
+    @include margin-end-sm
+    font-family: inherit
+    font-size: $font-size-xs
+    color: $btn-secondary-text
+    background: $btn-secondary-bg
+    border: 1px solid $border-primary
+    border-radius: $border-radius-sm
+    cursor: pointer
+    transition: $transition-normal
+    
+    &:hover
+      background: $btn-secondary-hover
+      
+  &:hover
+    border-color: $color-primary
+    background: rgba($color-primary, 0.05)
+    
+  &:focus
+    outline: 0
+    border-color: $input-focus-border
+    box-shadow: $input-focus-shadow
+
+.form-file-label
+  display: block
+  cursor: pointer
+  
+.form-file-preview
+  @include margin-top-sm
+  max-width: 200px
+  border-radius: $border-radius-md
+
+// =============================================================================
+// 12. FLOATING LABELS
+// =============================================================================
+
+.form-floating
+  position: relative
+  
+  .form-control
+    height: 3.5rem
+    @include padding-y-lg
+    @include padding-x-md
+    
+    &::placeholder
+      color: transparent
+      
+    &:focus,
+    &:not(:placeholder-shown)
+      @include padding-top(1.5rem)
+      @include padding-bottom-xs
+      
+    &:focus ~ .form-label,
+    &:not(:placeholder-shown) ~ .form-label
+      opacity: 0.65
+      transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem)
+      
+  .form-label
+    position: absolute
+    top: 0
+    @include start($spacing-md)
+    height: 100%
+    @include padding-y-lg
+    pointer-events: none
+    border: 1px solid transparent
+    transform-origin: 0 0
+    transition: $transition-normal
+
+// =============================================================================
+// 13. VALIDATION STATES
+// =============================================================================
+
+.form-control, .form-select
+  &.is-valid
+    border-color: $form-valid-border
+    background-size: 16px 16px
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='m2.3 6.73.84-.82a.5.5 0 0 1 .7 0l.64.64 1.6-1.6a.5.5 0 0 1 .71 0l.84.83a.5.5 0 0 1 0 .7l-2.44 2.43a.5.5 0 0 1-.7 0L2.3 7.43a.5.5 0 0 1 0-.7z'/%3e%3c/svg%3e")
+    background-position: right $spacing-sm center
+    @include padding-end(2.5rem)
+    
+    &:focus
+      border-color: $form-valid-border
+      box-shadow: 0 0 0 0.2rem rgba($form-valid-border, 0.25)
+      
+  &.is-invalid
+    border-color: $form-invalid-border
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23dc3545' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.25 5.25 1.5 1.5m0-1.5-1.5 1.5'/%3e%3c/svg%3e")
+    background-repeat: no-repeat
+    background-position: right $spacing-sm center
+    background-size: 16px 16px
+    @include padding-end(2.5rem)
+    
+    &:focus
+      border-color: $form-invalid-border
+      box-shadow: 0 0 0 0.2rem rgba($form-invalid-border, 0.25)
+
+// Form group validation states
+.has-success
+  .form-label
+    color: $form-valid-text
+    
+  .form-control
+    @extend .is-valid
+
+.has-error
+  .form-label
+    color: $form-invalid-text
+    
+  .form-control
+    @extend .is-invalid
+
+.valid-feedback
+  display: none
+  width: 100%
+  @include margin-top-xs
+  font-size: $font-size-xs
+  color: $form-valid-text
+  
+  .is-valid ~ &,
+  .has-success &
+    display: block
+
+.invalid-feedback, .form-error
+  display: none
+  width: 100%
+  @include margin-top-xs
+  font-size: $font-size-xs
+  color: $form-invalid-text
+  
+  .is-invalid ~ &,
+  .has-error &
+    display: block
+
+// =============================================================================
+// 14. FORM LAYOUT HELPERS
+// =============================================================================
+
+.form-horizontal
+  .form-group
+    display: flex
+    align-items: center
+    @include gap-md
+    
+    @include mobile-only
+      flex-direction: column
+      align-items: stretch
+      @include gap-xs
+    
+    .form-label
+      flex: 0 0 auto
+      width: 25%
+      @include margin-bottom-0
+      
+      @include mobile-only
+        width: 100%
+        @include margin-bottom-xs
+
+.form-stacked
+  .form-label
+    display: block
+    @include margin-bottom-xs
+
+// =============================================================================
+// 15. FORM ACTIONS
+// =============================================================================
+
+.form-actions
+  display: flex
+  @include gap-sm
+  @include margin-top-xl
+  @include padding-top-lg
+  border-top: 1px solid $border-primary
+  
+  @include mobile-only
+    flex-direction: column
+    @include gap-xs
+    
+  &--center
+    justify-content: center
+    
+  &--end
+    justify-content: flex-end
+
+.form-submit
+  @extend .btn-primary !optional
+
+.form-reset
+  @extend .btn-secondary !optional
+
+// =============================================================================
+// 16. INPUT VARIANTS
+// =============================================================================
+
+.input-rounded
+  border-radius: $border-radius-full !important
+
+.input-underline
+  background: transparent
+  border: none
+  border-bottom: 2px solid $input-border
+  border-radius: 0
+  @include padding-x-0
+  
+  &:focus
+    border-bottom-color: $input-focus-border
+    box-shadow: none
+
+// =============================================================================
+// 17. DISABLED STATE
+// =============================================================================
+
+.is-disabled
+  .form-control,
+  .form-select,
+  .form-check-input
+    @extend .form-control, :disabled
+
+// =============================================================================
+// 18. RESPONSIVE FORM BEHAVIOR
+// =============================================================================
+
+@include mobile-only
+  .form-control,
+  .form-select
+    font-size: 16px // Prevent zoom on iOS
+    min-height: 44px // Better touch target
+    
+  .form-control-sm,
+  .input-sm
+    min-height: 40px
+    
+  .form-control-lg,
+  .input-lg
+    min-height: 52px
+    
+  .form-row
+    .form-group
+      margin-bottom: $spacing-md
+      
+  .input-group
+    flex-direction: column
+    
+    .form-control,
+    .input-group-text
+      border-radius: $border-radius-md !important
+      width: 100%
+      
+    .input-group-text
+      border-top: none
+      border-bottom: 1px solid $input-border
+
+// =============================================================================
+// 19. ACCESSIBILITY ENHANCEMENTS
+// =============================================================================
+
+.form-control:focus,
+.form-check-input:focus,
+.form-range:focus
+  outline: 2px solid $focus-ring
+  outline-offset: 2px
+
+// Screen reader only labels
+.sr-only
+  position: absolute !important
+  width: 1px !important
+  height: 1px !important
+  @include padding-0
+  margin: -1px !important
+  overflow: hidden !important
+  clip: rect(0, 0, 0, 0) !important
+  white-space: nowrap !important
+  border: 0 !important
+
+// High contrast mode
+@media (prefers-contrast: high)
+  .form-control,
+  .form-check-input,
+  .input-group-text
+    border-width: 2px
+    
+  .form-control:focus,
+  .form-check-input:focus
+    outline-width: 3px
+
+// =============================================================================
+// 20. DARK THEME OVERRIDES
+// =============================================================================
+
+[data-theme="dark"]
+  .form-select, select.form-control
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%9ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e")
+    
+    &:focus
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%60a5fa' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e")

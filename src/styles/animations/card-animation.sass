@@ -1,0 +1,124 @@
+
+@use '../_all' as *
+
+.holographic-card
+    width: 300px
+    height: 200px
+    display: flex
+    justify-content: center
+    align-items: center
+    position: relative
+    overflow: hidden
+    border-radius: 15px
+    transition: all 0.5s ease
+
+    &::before
+        content: ''
+        position: absolute
+        top: -50%
+        left: -50%
+        width: 200%
+        height: 200%
+        background: linear-gradient(0deg, transparent, transparent 30%, rgba(0,255,255,0.3))
+        transform: rotate(-45deg)
+        transition: all 0.5s ease
+        opacity: 0
+
+    &:hover
+        transform: scale(1.05)
+        box-shadow: 0 0 20px rgba(0,255,255,0.5)
+
+    &:hover::before
+        opacity: 1
+        transform: rotate(-45deg) translateY(100%)
+
+.liquid-morph-element
+    background: #0a2342
+    display: flex
+    justify-content: center
+    align-items: center
+    position: relative
+    border-radius: 50px
+    overflow: hidden
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+
+    &::before
+        content: ''
+        position: absolute
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        background: conic-gradient(#0ff 0deg,#0a2342 120deg,#0ff 240deg)
+        transition: all 0.6s ease
+        opacity: 0
+        transform: scale(0)
+
+    &:hover
+        border-radius: 10px
+        transform: rotate(15deg)
+
+    &:hover::before
+        opacity: 0.5
+        transform: scale(2)
+
+.glass-card
+    background: rgba(255, 255, 255, 0.1)
+    backdrop-filter: blur(10px)
+    overflow: hidden
+    transition: all 0.4s ease
+
+    &:hover
+        transform: translateY(-10px)
+        box-shadow: 0 15px 40px rgb(32 0 255 / 49%)
+
+.flip-card
+    width: 300px
+    height: 200px
+    perspective: 1000px
+
+    &-inner
+        position: relative
+        width: 100%
+        height: 100%
+        transform-style: preserve-3d
+        transition: transform 0.8s
+
+    &:hover
+        .flip-card-inner
+            transform: rotateY(180deg)
+
+    &-front, &-back
+        position: absolute
+        width: 100%
+        height: 100%
+        backface-visibility: hidden
+        display: flex
+        justify-content: center
+        align-items: center
+        border-radius: 15px
+
+    &-front
+        background: #0ff
+        color: #111
+
+    &-back
+        background: #111
+        color: #0ff
+        transform: rotateY(180deg)
+
+.pulse-card
+    box-shadow: 0 15px 40px rgb(32 0 255 / 49%)
+    animation: pulse 2s infinite alternate
+
+    @keyframes pulse
+        0%
+            box-shadow: 0 15px 40px rgb(32 0 255 / 49%)
+        100%
+            box-shadow: 0 0 40px rgba(0,255,255,0.9)
+.tilt-card
+    transition: transform 0.4s ease, box-shadow 0.4s ease
+
+    &:hover
+        transform: rotate3d(1, 1, 0, 15deg)
+        box-shadow: 0 20px 50px rgba(212, 0, 255, 0.4)

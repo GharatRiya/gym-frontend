@@ -1,0 +1,14 @@
+<div class="theme-switcher p-lg">
+    <label>{{ translateKey('THEME.TITLE') }}</label>
+    <div class="theme-buttons">
+        <button [class.active]="selected === 'light-theme'" (click)="setTheme('light-theme')">
+            🌞 {{ translateKey('THEME.LIGHT') }}
+        </button>
+        <button [class.active]="selected === 'dark-theme'" (click)="setTheme('dark-theme')">
+            🌙 {{ translateKey('THEME.DARK') }}
+        </button>
+        <button [class.active]="selected === 'system'" (click)="setTheme('system')">
+            🖥️ {{ translateKey('THEME.AUTO') }}
+        </button>
+    </div>
+</div>

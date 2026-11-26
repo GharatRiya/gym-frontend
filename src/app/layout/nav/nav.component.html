@@ -1,0 +1,245 @@
+<nav class="dashboard-navbar navbar animate-load slidedown-load" role="navigation">
+    <mat-toolbar class="navbar-toolbar" color="primary">
+        <!-- Left Section: Logo and Toggle -->
+        <div
+            class="navbar-section navbar-left flex items-center gap-md animate-load slidefadein-right-load"
+        >
+            <button
+                mat-icon-button
+                class="btn btn--ghost btn--sm nav-toggle-btn pulse-hover"
+                (click)="toggleCollapse()"
+                [matTooltip]="'NAV.TOGGLE_MENU' | translate"
+                [attr.aria-label]="'NAV.TOGGLE_MENU' | translate"
+                [attr.aria-expanded]="!isCollapsed"
+            >
+                <mat-icon>{{ isCollapsed ? 'menu_open' : 'menu' }}</mat-icon>
+            </button>
+
+            <button
+                mat-button
+                class="btn btn--ghost brand-button flex items-center gap-sm slideup-hover"
+                (click)="navigateToDashboard()"
+                [matTooltip]="'NAV.GO_TO_DASHBOARD' | translate"
+                [attr.aria-label]="'NAV.GO_TO_DASHBOARD' | translate"
+            >
+                <div class="brand-logo-wrapper">
+                    <img
+                        src="../../../assets/images/logo/logo.png"
+                        alt="Company Logo"
+                        class="brand-logo"
+                    />
+                </div>
+                <span class="brand-text text-lg font-semibold hidden-mobile">
+                    {{ 'NAV.BRAND_NAME' | translate }}
+                </span>
+            </button>
+        </div>
+
+        <!-- Center Section: Search (Optional) -->
+        <div
+            class="navbar-section navbar-center flex-1 flex justify-center animate-load fadein-load"
+        >
+            <!-- Global search can be added here -->
+            <div class="navbar-search hidden-mobile">
+                <!-- Search component placeholder -->
+            </div>
+        </div>
+
+        <!-- Right Section: Actions -->
+        <div
+            class="navbar-section navbar-right flex items-center gap-sm animate-load slidefadein-left-load"
+        >
+            <!-- Language Selector -->
+            <button
+                mat-icon-button
+                class="btn btn--ghost btn--sm nav-action-btn pulse-hover"
+                [matMenuTriggerFor]="langMenu"
+                [matTooltip]="'NAV.LANGUAGE' | translate"
+                [attr.aria-label]="'NAV.LANGUAGE' | translate"
+            >
+                <mat-icon
+                    [matBadge]="selectedLangCode?.toUpperCase()"
+                    matBadgeSize="small"
+                    matBadgePosition="below after"
+                    matBadgeColor="accent"
+                >
+                    language
+                </mat-icon>
+            </button>
+
+            <mat-menu #langMenu="matMenu" class="navbar-dropdown language-menu">
+                <div class="dropdown-header p-md">
+                    <span class="text-sm font-medium text-secondary">
+                        {{ 'NAV.SELECT_LANGUAGE' | translate }}
+                    </span>
+                </div>
+                @for(lang of languages; track lang.code) {
+                <button
+                    mat-menu-item
+                    class="dropdown-item"
+                    (click)="switchLanguage(lang)"
+                    [disabled]="!lang.enabled"
+                    [class.selected]="lang.code === selectedLangCode"
+                >
+                    <div class="language-item flex items-center gap-md">
+                        <span class="language-flag text-lg">{{ lang.icon }}</span>
+                        <span class="language-name flex-1">{{ lang.language }}</span>
+                        @if(lang.code === selectedLangCode) {
+                        <mat-icon class="selected-icon text-primary">check</mat-icon>
+                        }
+                    </div>
+                </button>
+                }
+            </mat-menu>
+
+            <!-- Notifications -->
+            <button
+                mat-icon-button
+                class="btn btn--ghost btn--sm nav-action-btn notification-btn pulse-hover"
+                (click)="notifyDialog()"
+                [matTooltip]="'NAV.NOTIFICATIONS' | translate"
+                [attr.aria-label]="'NAV.NOTIFICATIONS' | translate"
+            >
+                <mat-icon
+                    [matBadge]="getNotificationCount()"
+                    [matBadgeHidden]="getNotificationCount() === 0"
+                    matBadgeColor="warn"
+                    matBadgeSize="small"
+                >
+                    notifications
+                </mat-icon>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button
+                mat-icon-button
+                class="btn btn--ghost btn--sm nav-action-btn theme-toggle-btn pulse-hover hidden-mobile"
+                [matTooltip]="'NAV.TOGGLE_THEME' | translate"
+                [attr.aria-label]="'NAV.TOGGLE_THEME' | translate"
+                (click)="toggleTheme()"
+            >
+                <mat-icon>{{ isDarkTheme ? 'light_mode' : 'dark_mode' }}</mat-icon>
+            </button>
+
+            <!-- User Profile -->
+            <button
+                mat-icon-button
+                class="btn btn--ghost btn--sm nav-action-btn user-menu-btn pulse-hover"
+                [matMenuTriggerFor]="userMenu"
+                [matTooltip]="'NAV.USER_MENU' | translate"
+                [attr.aria-label]="'NAV.USER_MENU' | translate"
+            >
+                <div class="user-avatar">
+                    @if(userProfile.avatar) {
+                    <img [src]="userProfile.avatar" [alt]="userProfile.name" class="avatar-image" />
+                    } @else {
+                    <mat-icon>account_circle</mat-icon>
+                    }
+                </div>
+            </button>
+
+            <mat-menu #userMenu="matMenu" class="navbar-dropdown user-menu">
+                <div class="user-profile-header dropdown-header p-md" mat-menu-item disabled>
+                    <div class="user-avatar-large">
+                        @if(userProfile.avatar) {
+                        <img
+                            [src]="userProfile.avatar"
+                            [alt]="userProfile.name"
+                            class="avatar-image-large"
+                        />
+                        } @else {
+                        <mat-icon class="avatar-icon-large">account_circle</mat-icon>
+                        }
+                    </div>
+                    <div class="user-details ml-md">
+                        <span class="user-name text-base font-semibold text-primary">
+                            {{ userProfile.name || ('NAV.USER_NAME' | translate) }}
+                        </span>
+                        <span class="user-email text-sm text-secondary">
+                            {{ userProfile.email || ('NAV.USER_EMAIL' | translate) }}
+                        </span>
+                        <div class="user-status flex items-center gap-xs mt-xs">
+                            <div class="status-indicator status-online"></div>
+                            <span class="status-text text-xs text-success">
+                                {{ 'NAV.STATUS_ONLINE' | translate }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <mat-divider></mat-divider>
+
+                <button mat-menu-item class="dropdown-item" (click)="navigateTo('/profile')">
+                    <mat-icon class="menu-icon">person</mat-icon>
+                    <span>{{ 'NAV.PROFILE' | translate }}</span>
+                    <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                </button>
+
+                <button mat-menu-item class="dropdown-item" (click)="navigateTo('/settings')">
+                    <mat-icon class="menu-icon">settings</mat-icon>
+                    <span>{{ 'NAV.SETTINGS' | translate }}</span>
+                    <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                </button>
+
+                <button mat-menu-item class="dropdown-item" (click)="navigateTo('/preferences')">
+                    <mat-icon class="menu-icon">tune</mat-icon>
+                    <span>{{ 'NAV.PREFERENCES' | translate }}</span>
+                    <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                </button>
+
+                <mat-divider></mat-divider>
+
+                <button mat-menu-item class="dropdown-item logout-item" (click)="logout()">
+                    <mat-icon class="menu-icon text-error">logout</mat-icon>
+                    <span>{{ 'NAV.LOGOUT' | translate }}</span>
+                </button>
+            </mat-menu>
+
+            <!-- Mobile Menu -->
+            <button
+                mat-icon-button
+                class="btn btn--ghost btn--sm nav-action-btn mobile-menu-btn pulse-hover mobile-only"
+                [matMenuTriggerFor]="mobileMenu"
+                [matTooltip]="'NAV.MORE_OPTIONS' | translate"
+                [attr.aria-label]="'NAV.MORE_OPTIONS' | translate"
+            >
+                <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #mobileMenu="matMenu" class="navbar-dropdown mobile-menu">
+                <button mat-menu-item class="dropdown-item" [matMenuTriggerFor]="langMenu">
+                    <mat-icon class="menu-icon">language</mat-icon>
+                    <span>{{ 'NAV.LANGUAGE' | translate }}</span>
+                    <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                </button>
+
+                <button mat-menu-item class="dropdown-item" (click)="notifyDialog()">
+                    <mat-icon
+                        class="menu-icon"
+                        [matBadge]="getNotificationCount()"
+                        [matBadgeHidden]="getNotificationCount() === 0"
+                        matBadgeColor="warn"
+                        matBadgeSize="small"
+                    >
+                        notifications
+                    </mat-icon>
+                    <span>{{ 'NAV.NOTIFICATIONS' | translate }}</span>
+                </button>
+
+                <button mat-menu-item class="dropdown-item" (click)="toggleTheme()">
+                    <mat-icon class="menu-icon">{{
+                        isDarkTheme ? 'light_mode' : 'dark_mode'
+                    }}</mat-icon>
+                    <span>{{ 'NAV.TOGGLE_THEME' | translate }}</span>
+                </button>
+
+                <mat-divider></mat-divider>
+
+                <button mat-menu-item class="dropdown-item logout-item" (click)="logout()">
+                    <mat-icon class="menu-icon text-error">logout</mat-icon>
+                    <span>{{ 'NAV.LOGOUT' | translate }}</span>
+                </button>
+            </mat-menu>
+        </div>
+    </mat-toolbar>
+</nav>

@@ -1,0 +1,539 @@
+// =============================================================================
+// CLEAN ANIMATION SYSTEM - 5 Implementation Methods
+// =============================================================================
+// Method 1: animation-name (base animation)
+// Method 2: animation-name-hover (hover trigger)  
+// Method 3: animation-name-scroll (scroll trigger)
+// Method 4: animate-load animation-name-load (load trigger)
+// Method 5: animate-view animation-name-view (view trigger)
+// =============================================================================
+
+@use './responsive' as *
+@use './direction' as *
+@use './direction' as *
+
+// Animation Variables
+$duration-fast: 150ms
+$duration-normal: 300ms
+$duration-slow: 500ms
+$duration-slower: 700ms
+$duration-slowest: 1s
+$ease-linear: linear
+$ease-in: cubic-bezier(0.4, 0, 1, 1)
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1)
+$ease-out: cubic-bezier(0, 0, 0.2, 1)
+$ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55)
+$ease-elastic: cubic-bezier(0.7, -0.5, 0.3, 1.5)
+
+// Animation Creation Mixin
+@mixin create-animation($name, $keyframes: null)
+  // Method 1: Base animation
+  .#{$name}
+    animation: #{$name} $duration-normal $ease-out
+
+  // Method 2: Hover trigger
+  .#{$name}-hover:hover
+    animation: #{$name} $duration-normal $ease-out
+
+  // Method 3: Scroll trigger  
+  .#{$name}-scroll
+    animation: #{$name} $duration-normal $ease-out
+    animation-timeline: view()
+
+  // Method 4: Load trigger
+  .animate-load.#{$name}-load
+    animation: #{$name} $duration-normal $ease-out
+
+  // Method 5: View trigger (intersection observer)
+  .animate-view.#{$name}-view.visible
+    animation: #{$name} $duration-normal $ease-out
+
+// Core Animation Keyframes
+@keyframes slideup
+  from
+    opacity: 0
+    transform: translateY(30px)
+  to
+    opacity: 1
+    transform: translateY(0)
+
+@keyframes slidedown
+  from
+    opacity: 0
+    transform: translateY(-30px)
+  to
+    opacity: 1
+    transform: translateY(0)
+
+@keyframes slideleft
+  from
+    opacity: 0
+    transform: translateX(-30px)
+  to
+    opacity: 1
+    transform: translateX(0)
+
+@keyframes slideright
+  from
+    opacity: 0
+    transform: translateX(30px)
+  to
+    opacity: 1
+    transform: translateX(0)
+
+@keyframes fadein
+  from
+    opacity: 0
+  to
+    opacity: 1
+
+@keyframes fadeout
+  from
+    opacity: 1
+  to
+    opacity: 0
+
+@keyframes zoomin
+  from
+    opacity: 0
+    transform: scale(0.8)
+  to
+    opacity: 1
+    transform: scale(1)
+
+@keyframes zoomout
+  from
+    opacity: 1
+    transform: scale(1)
+  to
+    opacity: 0
+    transform: scale(0.8)
+
+@keyframes bounce
+  0%, 20%, 53%, 80%, 100%
+    transform: translate3d(0, 0, 0)
+  40%, 43%
+    transform: translate3d(0, -20px, 0)
+  70%
+    transform: translate3d(0, -10px, 0)
+  90%
+    transform: translate3d(0, -2px, 0)
+
+@keyframes shake
+  0%, 100%
+    transform: translateX(0)
+  10%, 30%, 50%, 70%, 90%
+    transform: translateX(-5px)
+  20%, 40%, 60%, 80%
+    transform: translateX(5px)
+
+@keyframes pulse
+  0%, 100%
+    transform: scale(1)
+  50%
+    transform: scale(1.05)
+
+@keyframes rotatein
+  from
+    opacity: 0
+    transform: rotate(-90deg)
+  to
+    opacity: 1
+    transform: rotate(0)
+
+// Generate animation classes
+@include create-animation('slideup')
+@include create-animation('slidedown')
+@include create-animation('slideleft')
+@include create-animation('slideright')
+@include create-animation('fadein')
+@include create-animation('fadeout')
+@include create-animation('zoomin')
+@include create-animation('zoomout')
+@include create-animation('bounce')
+@include create-animation('shake')
+@include create-animation('pulse')
+@include create-animation('rotatein')
+
+// =============================================================================
+// CORE ANIMATION UTILITY CLASSES
+// =============================================================================
+
+// Duration utilities
+.animate-duration-fast
+  animation-duration: $duration-fast !important
+
+.animate-duration-normal
+  animation-duration: $duration-normal !important
+
+.animate-duration-slow
+  animation-duration: $duration-slow !important
+
+.animate-duration-slower
+  animation-duration: $duration-slower !important
+
+.animate-duration-slowest
+  animation-duration: $duration-slowest !important
+
+// Iteration utilities
+.animate-iteration-1
+  animation-iteration-count: 1 !important
+
+.animate-iteration-2
+  animation-iteration-count: 2 !important
+
+.animate-iteration-3
+  animation-iteration-count: 3 !important
+
+.animate-iteration-infinite
+  animation-iteration-count: infinite !important
+
+// Timing function utilities
+.animate-timing-linear
+  animation-timing-function: $ease-linear !important
+
+.animate-timing-ease-in
+  animation-timing-function: $ease-in !important
+
+.animate-timing-ease-out
+  animation-timing-function: $ease-out !important
+
+.animate-timing-ease-in-out
+  animation-timing-function: $ease-in-out !important
+
+.animate-timing-bounce
+  animation-timing-function: $ease-bounce !important
+
+.animate-timing-elastic
+  animation-timing-function: $ease-elastic !important
+
+// Direction utilities
+.animate-direction-normal
+  animation-direction: normal !important
+
+.animate-direction-reverse
+  animation-direction: reverse !important
+
+.animate-direction-alternate
+  animation-direction: alternate !important
+
+.animate-direction-alternate-reverse
+  animation-direction: alternate-reverse !important
+
+// Fill mode utilities
+.animate-fill-none
+  animation-fill-mode: none !important
+
+.animate-fill-forwards
+  animation-fill-mode: forwards !important
+
+.animate-fill-backwards
+  animation-fill-mode: backwards !important
+
+.animate-fill-both
+  animation-fill-mode: both !important
+
+// Play state utilities
+.animate-play-paused
+  animation-play-state: paused !important
+
+.animate-play-running
+  animation-play-state: running !important
+
+// =============================================================================
+// ADVANCED ANIMATION COMBINATIONS
+// =============================================================================
+
+// Slide with fade combinations
+@keyframes slidefadein-up
+  0%
+    opacity: 0
+    transform: translateY(50px)
+  100%
+    opacity: 1
+    transform: translateY(0)
+
+@include create-animation('slidefadein-up', slidefadein-up)
+
+@keyframes slidefadein-down
+  0%
+    opacity: 0
+    transform: translateY(-50px)
+  100%
+    opacity: 1
+    transform: translateY(0)
+
+@include create-animation('slidefadein-down', slidefadein-down)
+
+@keyframes slidefadein-left
+  0%
+    opacity: 0
+    transform: translateX(-50px)
+  100%
+    opacity: 1
+    transform: translateX(0)
+
+@include create-animation('slidefadein-left', slidefadein-left)
+
+@keyframes slidefadein-right
+  0%
+    opacity: 0
+    transform: translateX(50px)
+  100%
+    opacity: 1
+    transform: translateX(0)
+
+@include create-animation('slidefadein-right', slidefadein-right)
+
+// Scale with fade combinations
+@keyframes scalefadein
+  0%
+    opacity: 0
+    transform: scale(0.8)
+  100%
+    opacity: 1
+    transform: scale(1)
+
+@include create-animation('scalefadein', scalefadein)
+
+// Rotate with fade combinations
+@keyframes rotatefadein
+  0%
+    opacity: 0
+    transform: rotate(-45deg)
+  100%
+    opacity: 1
+    transform: rotate(0)
+
+@include create-animation('rotatefadein', rotatefadein)
+
+// Elastic animations
+@keyframes elastic
+  0%
+    transform: scale(1)
+  30%
+    transform: scale(1.25)
+  40%
+    transform: scale(0.75)
+  50%
+    transform: scale(1.15)
+  65%
+    transform: scale(0.95)
+  75%
+    transform: scale(1.05)
+  100%
+    transform: scale(1)
+
+@include create-animation('elastic', elastic)
+
+// Flash animation
+@keyframes flash
+  0%, 50%, 100%
+    opacity: 1
+  25%, 75%
+    opacity: 0
+
+@include create-animation('flash', flash)
+
+// Wobble animation
+@keyframes wobble
+  0%
+    transform: translateX(0%)
+  15%
+    transform: translateX(-25%) rotate(-5deg)
+  30%
+    transform: translateX(20%) rotate(3deg)
+  45%
+    transform: translateX(-15%) rotate(-3deg)
+  60%
+    transform: translateX(10%) rotate(2deg)
+  75%
+    transform: translateX(-5%) rotate(-1deg)
+  100%
+    transform: translateX(0%)
+
+@include create-animation('wobble', wobble)
+
+// Jello animation
+@keyframes jello
+  0%, 11.1%, 100%
+    transform: translate3d(0, 0, 0)
+  22.2%
+    transform: skewX(-12.5deg) skewY(-12.5deg)
+  33.3%
+    transform: skewX(6.25deg) skewY(6.25deg)
+  44.4%
+    transform: skewX(-3.125deg) skewY(-3.125deg)
+  55.5%
+    transform: skewX(1.5625deg) skewY(1.5625deg)
+  66.6%
+    transform: skewX(-0.78125deg) skewY(-0.78125deg)
+  77.7%
+    transform: skewX(0.390625deg) skewY(0.390625deg)
+  88.8%
+    transform: skewX(-0.1953125deg) skewY(-0.1953125deg)
+
+@include create-animation('jello', jello)
+
+// Heartbeat animation
+@keyframes heartbeat
+  0%
+    transform: scale(1)
+  14%
+    transform: scale(1.3)
+  28%
+    transform: scale(1)
+  42%
+    transform: scale(1.3)
+  70%
+    transform: scale(1)
+
+@include create-animation('heartbeat', heartbeat)
+
+// =============================================================================
+// SPECIAL ANIMATION TRIGGERS & UTILITIES
+// =============================================================================
+
+// Base animation trigger classes
+.animate-on-scroll
+  opacity: 1 // Default visible
+  visibility: visible
+  transition: opacity $duration-slow $ease-out, transform $duration-slow $ease-out
+
+  &.animate-visible
+    opacity: 1
+
+.animate-on-load
+  opacity: 1 // Default visible
+  visibility: visible
+
+  &.visible
+    opacity: 1
+
+.animate-on-hover
+  transition: transform $duration-fast $ease-out
+
+.animate-on-view
+  opacity: 1 // Default visible
+  visibility: visible
+  transform: translateY(0) // Default position
+  transition: all $duration-slow $ease-out
+
+  &.visible
+    opacity: 1
+    transform: translateY(0)
+
+// Force visibility for all animation elements
+.animate-load, .animate-view, [class*="-load"], [class*="-view"]
+  opacity: 1 !important
+  visibility: visible !important
+
+// Delay utilities for staggered animations
+@for $i from 1 through 10
+  .animate-delay-#{$i * 100}
+    animation-delay: #{$i * 100ms} !important
+
+// Performance optimizations
+.animate-gpu
+  will-change: transform
+  transform: translateZ(0)
+  backface-visibility: hidden
+
+// Disable animations for reduced motion
+@media (prefers-reduced-motion: reduce)
+  *
+    animation-duration: 0.01ms !important
+    animation-iteration-count: 1 !important
+    transition-duration: 0.01ms !important
+
+// Mobile performance - disable complex animations
+@include mobile-only
+  .animate-complex
+    animation: none !important
+
+  .animate-mobile-hidden
+    animation: none !important
+    transition: none !important
+
+// =============================================================================
+// UTILITY MIXINS FOR CUSTOM ANIMATIONS
+// =============================================================================
+
+// Create custom animation with all properties
+@mixin animate($name, $duration: $duration-normal, $timing: $ease-in-out, $delay: 0s, $iteration: 1, $direction: normal, $fill-mode: both)
+  animation-name: $name
+  animation-duration: $duration
+  animation-timing-function: $timing
+  animation-delay: $delay
+  animation-iteration-count: $iteration
+  animation-direction: $direction
+  animation-fill-mode: $fill-mode
+
+// Quick slide animations
+@mixin slide-in($direction: 'up', $distance: 100%)
+  @if $direction == 'up'
+    transform: translateY($distance)
+  @else if $direction == 'down'
+    transform: translateY(-$distance)
+  @else if $direction == 'left'
+    transform: translateX(-$distance)
+  @else if $direction == 'right'
+    transform: translateX($distance)
+    opacity: 0
+    transition: all $transition-normal $ease-out
+
+  &.animate-in
+    transform: translate(0, 0)
+    opacity: 1
+
+// Hardware acceleration helper
+@mixin gpu-accelerated
+  will-change: transform
+  transform: translateZ(0)
+  backface-visibility: hidden
+
+// =============================================================================
+// GLOBAL ANIMATION VISIBILITY FIXES
+// =============================================================================
+
+// Ensure all animated elements are visible by default
+.animate-load,
+.animate-view,
+.hero-element,
+.animate-stagger > *,
+*[class*="animate-"],
+*[class*="-view"],
+*[class*="-load"],
+*[class*="-hover"],
+*[class*="-scroll"]
+  opacity: 1 !important
+  visibility: visible !important
+
+// Force visibility for common animation classes
+.slidefadein-up-view,
+.scalefadein-view,
+.slidefadein-left-view,
+.slidedown-view,
+.fadein-view,
+.slideup-view,
+.zoomin-view
+  opacity: 1 !important
+  visibility: visible !important
+
+// =============================================================================
+// EXAMPLE USAGE GUIDE
+// =============================================================================
+
+// Basic animation: <div class="slideup">Content</div>
+// Hover trigger: <div class="slideup-hover">Hover me</div>
+// Scroll trigger: <div class="slideup-scroll">Scroll to see</div>
+// Load trigger: <div class="animate-load slideup-load">Load animation</div>
+// View trigger: <div class="animate-view slideup-view">View animation</div>
+
+// Available animations:
+// slideup, slidedown, slideleft, slideright
+// fadein, fadeout, zoomin, zoomout
+// rotatein, rotateout, bounce, shake, pulse
+// flipin, swing, elastic, flash, wobble, jello, heartbeat
+// slidefadein-up, slidefadein-down, slidefadein-left, slidefadein-right
+// scalefadein, rotatefadein

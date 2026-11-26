@@ -1,0 +1,3230 @@
+@use './all' as *
+
+// Box sizing reset
+*, *::before, *::after
+  box-sizing: border-box
+
+// Root element
+html
+  font-size: 16px
+  scroll-behavior: smooth
+  -webkit-text-size-adjust: 100%
+  -webkit-tap-highlight-color: transparent
+
+// Body base styles
+body
+  margin: 0
+  padding: 0
+  font-family: $font-family-primary
+  font-size: $font-size-base
+  font-weight: $font-weight-normal
+  line-height: $line-height-normal
+  color: $text-primary
+  background-color: $bg-primary
+  -webkit-font-smoothing: antialiased
+  -moz-osx-font-smoothing: grayscale
+
+// Link states
+a
+  color: $color-primary
+  text-decoration: none
+  transition: color $transition-fast
+
+  &:hover
+    color: $color-primary-dark
+    text-decoration: underline
+
+  &:focus
+    outline: 2px solid $focus-ring
+    outline-offset: 2px
+
+// Media elements
+img, video, canvas, svg
+  max-width: 100%
+  height: auto
+  display: block
+
+// Figure elements
+figure
+  margin: 0 0 $spacing-lg 0
+
+figcaption
+  font-size: $font-size-sm
+  color: $text-secondary
+  margin-top: $spacing-xs
+
+// Form elements reset
+button, input, textarea, select
+  font-family: inherit
+  font-size: inherit
+  line-height: inherit
+  margin: 0
+
+button
+  background: none
+  border: none
+  cursor: pointer
+
+// Headings
+h1, h2, h3, h4, h5, h6
+  margin: 0 0 $spacing-md 0
+  font-weight: $font-weight-semibold
+  line-height: $line-height-tight
+  color: $text-primary
+
+h1
+  font-size: $font-size-4xl
+
+h2
+  font-size: $font-size-3xl
+
+h3
+  font-size: $font-size-2xl
+
+h4
+  font-size: $font-size-xl
+
+h5
+  font-size: $font-size-lg
+
+h6
+  font-size: $font-size-base
+
+// Text elements
+p
+  margin: 0 0 $spacing-md 0
+
+ul, ol
+  margin: 0 0 $spacing-md 0
+  padding-left: $spacing-lg
+
+dl
+  margin: 0 0 $spacing-md 0
+
+blockquote
+  margin: $spacing-lg 0
+  padding: $spacing-md 0 $spacing-md $spacing-lg
+  border-left: 4px solid $color-primary
+  font-style: italic
+
+// Form fieldsets
+fieldset
+  margin: 0
+  padding: 0
+  border: none
+
+legend
+  padding: 0
+  font-weight: $font-weight-semibold
+
+// Horizontal rule
+hr
+  margin: $spacing-xl 0
+  border: none
+  height: 1px
+  background: $border-primary
+
+// =============================================================================
+// 2. COLOR & BACKGROUND UTILITIES
+// =============================================================================
+
+// Background colors
+.bg-primary
+  background-color: $bg-primary !important
+
+.bg-secondary
+  background-color: $bg-secondary !important
+
+.bg-tertiary
+  background-color: $bg-tertiary !important
+
+.bg-dark
+  background-color: $bg-dark !important
+
+.bg-white
+  background-color: $color-white !important
+
+.bg-black
+  background-color: $color-black !important
+
+.bg-transparent
+  background-color: transparent !important
+
+// Surface backgrounds
+.bg-surface-primary
+  background-color: $surface-primary !important
+
+.bg-surface-secondary
+  background-color: $surface-secondary !important
+
+.bg-surface-raised
+  background-color: $surface-raised !important
+
+// Brand backgrounds
+.bg-brand-primary
+  background-color: $color-primary !important
+
+.bg-brand-secondary
+  background-color: $color-secondary !important
+
+.bg-brand-accent
+  background-color: $color-accent !important
+
+// Status backgrounds
+.bg-success
+  background-color: $color-success !important
+
+.bg-success-light
+  background-color: $status-success-bg !important
+
+.bg-warning
+  background-color: $color-warning !important
+
+.bg-warning-light
+  background-color: $status-warning-bg !important
+
+.bg-error
+  background-color: $color-error !important
+
+.bg-error-light
+  background-color: $status-error-bg !important
+
+.bg-info
+  background-color: $color-info !important
+
+.bg-info-light
+  background-color: $status-info-bg !important
+
+// Gradient backgrounds
+.bg-gradient-primary
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark) !important
+
+.bg-gradient-secondary
+  background: linear-gradient(135deg, $color-secondary, $color-secondary-dark) !important
+
+.bg-gradient-accent
+  background: linear-gradient(135deg, $color-accent, $color-accent-dark) !important
+
+// Text colors
+.text-primary
+  color: $text-primary !important
+
+.text-secondary
+  color: $text-secondary !important
+
+.text-tertiary
+  color: $text-tertiary !important
+
+.text-muted
+  color: $text-muted !important
+
+.text-disabled
+  color: $text-disabled !important
+
+.text-white
+  color: $color-white !important
+
+.text-black
+  color: $color-black !important
+
+// Brand text colors
+.text-brand-primary
+  color: $color-primary !important
+
+.text-brand-secondary
+  color: $color-secondary !important
+
+.text-brand-accent
+  color: $color-accent !important
+
+// Status text colors
+.text-success
+  color: $color-success !important
+
+.text-warning
+  color: $color-warning !important
+
+.text-error
+  color: $color-error !important
+
+.text-info
+  color: $color-info !important
+
+// Border utilities
+.border
+  border: 1px solid $border-primary !important
+
+.border-top
+  border-top: 1px solid $border-primary !important
+
+.border-bottom
+  border-bottom: 1px solid $border-primary !important
+
+.border-left
+  border-left: 1px solid $border-primary !important
+
+.border-right
+  border-right: 1px solid $border-primary !important
+
+.border-secondary
+  border-color: $border-secondary !important
+
+.border-focus
+  border-color: $border-focus !important
+
+.border-success
+  border-color: $border-success !important
+
+.border-error
+  border-color: $border-error !important
+
+// Border removal
+.border-0
+  border: none !important
+
+.border-top-0
+  border-top: none !important
+
+.border-bottom-0
+  border-bottom: none !important
+
+.border-left-0
+  border-left: none !important
+
+.border-right-0
+  border-right: none !important
+
+// Border radius
+.rounded-xs
+  border-radius: $border-radius-xs !important
+
+.rounded-sm
+  border-radius: $border-radius-sm !important
+
+.rounded
+  border-radius: $border-radius !important
+
+.rounded-md
+  border-radius: $border-radius-md !important
+
+.rounded-lg
+  border-radius: $border-radius-lg !important
+
+.rounded-xl
+  border-radius: $border-radius-xl !important
+
+.rounded-full
+  border-radius: $border-radius-full !important
+
+.rounded-none
+  border-radius: 0 !important
+
+// Directional border radius utilities (RTL/LTR aware)
+.rounded-start-xs
+  @include border-start-radius($border-radius-xs)
+
+.rounded-start-sm
+  @include border-start-radius($border-radius-sm)
+
+.rounded-start
+  @include border-start-radius($border-radius)
+
+.rounded-start-md
+  @include border-start-radius($border-radius-md)
+
+.rounded-start-lg
+  @include border-start-radius($border-radius-lg)
+
+.rounded-start-xl
+  @include border-start-radius($border-radius-xl)
+
+.rounded-end-xs
+  @include border-end-radius($border-radius-xs)
+
+.rounded-end-sm
+  @include border-end-radius($border-radius-sm)
+
+.rounded-end
+  @include border-end-radius($border-radius)
+
+.rounded-end-md
+  @include border-end-radius($border-radius-md)
+
+.rounded-end-lg
+  @include border-end-radius($border-radius-lg)
+
+.rounded-end-xl
+  @include border-end-radius($border-radius-xl)
+
+.rounded-top-start-xs
+  @include border-top-start-radius($border-radius-xs)
+
+.rounded-top-start-sm
+  @include border-top-start-radius($border-radius-sm)
+
+.rounded-top-start
+  @include border-top-start-radius($border-radius)
+
+.rounded-top-start-md
+  @include border-top-start-radius($border-radius-md)
+
+.rounded-top-start-lg
+  @include border-top-start-radius($border-radius-lg)
+
+.rounded-top-end-xs
+  @include border-top-end-radius($border-radius-xs)
+
+.rounded-top-end-sm
+  @include border-top-end-radius($border-radius-sm)
+
+.rounded-top-end
+  @include border-top-end-radius($border-radius)
+
+.rounded-top-end-md
+  @include border-top-end-radius($border-radius-md)
+
+.rounded-top-end-lg
+  @include border-top-end-radius($border-radius-lg)
+
+.rounded-bottom-start-xs
+  @include border-bottom-start-radius($border-radius-xs)
+
+.rounded-bottom-start-sm
+  @include border-bottom-start-radius($border-radius-sm)
+
+.rounded-bottom-start
+  @include border-bottom-start-radius($border-radius)
+
+.rounded-bottom-start-md
+  @include border-bottom-start-radius($border-radius-md)
+
+.rounded-bottom-start-lg
+  @include border-bottom-start-radius($border-radius-lg)
+
+.rounded-bottom-end-xs
+  @include border-bottom-end-radius($border-radius-xs)
+
+.rounded-bottom-end-sm
+  @include border-bottom-end-radius($border-radius-sm)
+
+.rounded-bottom-end
+  @include border-bottom-end-radius($border-radius)
+
+.rounded-bottom-end-md
+  @include border-bottom-end-radius($border-radius-md)
+
+.rounded-bottom-end-lg
+  @include border-bottom-end-radius($border-radius-lg)
+
+// =============================================================================
+// 3. SPACING UTILITIES
+// =============================================================================
+
+// Margin utilities - All directions
+.m-0
+  margin: 0 !important
+
+.m-xs
+  margin: $spacing-xs !important
+
+.m-sm
+  margin: $spacing-sm !important
+
+.m-md
+  margin: $spacing-md !important
+
+.m-lg
+  margin: $spacing-lg !important
+
+.m-xl
+  margin: $spacing-xl !important
+
+.m-xxl
+  margin: $spacing-xxl !important
+
+.m-auto
+  margin: auto !important
+
+// Margin X-axis
+.mx-0
+  margin-left: 0 !important
+  margin-right: 0 !important
+
+.mx-xs
+  @include margin-x-xs
+
+.mx-sm
+  @include margin-x-sm
+
+.mx-md
+  @include margin-x-md
+
+.mx-lg
+  @include margin-x-lg
+
+.mx-xl
+  @include margin-x-xl
+
+.mx-xxl
+  @include margin-x-xxl
+
+.mx-auto
+  margin-left: auto !important
+  margin-right: auto !important
+
+// Margin Y-axis
+.my-0
+  margin-top: 0 !important
+  margin-bottom: 0 !important
+
+.my-xs
+  @include margin-y-xs
+
+.my-sm
+  @include margin-y-sm
+
+.my-md
+  @include margin-y-md
+
+.my-lg
+  @include margin-y-lg
+
+.my-xl
+  @include margin-y-xl
+
+.my-xxl
+  @include margin-y-xxl
+
+.my-auto
+  margin-top: auto !important
+  margin-bottom: auto !important
+
+// Individual margins
+.mt-0
+  margin-top: 0 !important
+
+.mt-xs
+  margin-top: $spacing-xs !important
+
+.mt-sm
+  margin-top: $spacing-sm !important
+
+.mt-md
+  margin-top: $spacing-md !important
+
+.mt-lg
+  margin-top: $spacing-lg !important
+
+.mt-xl
+  margin-top: $spacing-xl !important
+
+.mt-xxl
+  margin-top: $spacing-xxl !important
+
+.mb-0
+  margin-bottom: 0 !important
+
+.mb-xs
+  margin-bottom: $spacing-xs !important
+
+.mb-sm
+  margin-bottom: $spacing-sm !important
+
+.mb-md
+  margin-bottom: $spacing-md !important
+
+.mb-lg
+  margin-bottom: $spacing-lg !important
+
+.mb-xl
+  margin-bottom: $spacing-xl !important
+
+.mb-xxl
+  margin-bottom: $spacing-xxl !important
+
+// Direction-aware margins
+.ms-0
+  @include margin-start(0)
+
+.ms-xs
+  @include margin-start($spacing-xs)
+
+.ms-sm
+  @include margin-start($spacing-sm)
+
+.ms-md
+  @include margin-start($spacing-md)
+
+.ms-lg
+  @include margin-start($spacing-lg)
+
+.ms-xl
+  @include margin-start($spacing-xl)
+
+.ms-auto
+  @include margin-start(auto)
+
+.me-0
+  @include margin-end(0)
+
+.me-xs
+  @include margin-end($spacing-xs)
+
+.me-sm
+  @include margin-end($spacing-sm)
+
+.me-md
+  @include margin-end($spacing-md)
+
+.me-lg
+  @include margin-end($spacing-lg)
+
+.me-xl
+  @include margin-end($spacing-xl)
+
+.me-auto
+  @include margin-end(auto)
+
+// Padding utilities - All directions
+.p-0
+  padding: 0 !important
+
+.p-xs
+  @include padding-xs
+
+.p-sm
+  @include padding-sm
+
+.p-md
+  @include padding-md
+
+.p-lg
+  @include padding-lg
+
+.p-xl
+  @include padding-xl
+
+.p-xxl
+  @include padding-xxl
+
+// Padding X-axis
+.px-0
+  padding-left: 0 !important
+  padding-right: 0 !important
+
+.px-xs
+  @include padding-x-xs
+
+.px-sm
+  @include padding-x-sm
+
+.px-md
+  @include padding-x-md
+
+.px-lg
+  @include padding-x-lg
+
+.px-xl
+  @include padding-x-xl
+
+.px-xxl
+  @include padding-x-xxl
+
+// Padding Y-axis
+.py-0
+  padding-top: 0 !important
+  padding-bottom: 0 !important
+
+.py-xs
+  @include padding-y-xs
+
+.py-sm
+  @include padding-y-sm
+
+.py-md
+  @include padding-y-md
+
+.py-lg
+  @include padding-y-lg
+
+.py-xl
+  @include padding-y-xl
+
+.py-xxl
+  @include padding-y-xxl
+
+// Individual paddings
+.pt-0
+  padding-top: 0 !important
+
+.pt-xs
+  padding-top: $spacing-xs !important
+
+.pt-sm
+  padding-top: $spacing-sm !important
+
+.pt-md
+  padding-top: $spacing-md !important
+
+.pt-lg
+  padding-top: $spacing-lg !important
+
+.pt-xl
+  padding-top: $spacing-xl !important
+
+.pt-xxl
+  padding-top: $spacing-xxl !important
+
+.pb-0
+  padding-bottom: 0 !important
+
+.pb-xs
+  padding-bottom: $spacing-xs !important
+
+.pb-sm
+  padding-bottom: $spacing-sm !important
+
+.pb-md
+  padding-bottom: $spacing-md !important
+
+.pb-lg
+  padding-bottom: $spacing-lg !important
+
+.pb-xl
+  padding-bottom: $spacing-xl !important
+
+.pb-xxl
+  padding-bottom: $spacing-xxl !important
+
+// Direction-aware padding
+.ps-0
+  @include padding-start(0)
+
+.ps-xs
+  @include padding-start($spacing-xs)
+
+.ps-sm
+  @include padding-start($spacing-sm)
+
+.ps-md
+  @include padding-start($spacing-md)
+
+.ps-lg
+  @include padding-start($spacing-lg)
+
+.ps-xl
+  @include padding-start($spacing-xl)
+
+.pe-0
+  @include padding-end(0)
+
+.pe-xs
+  @include padding-end($spacing-xs)
+
+.pe-sm
+  @include padding-end($spacing-sm)
+
+.pe-md
+  @include padding-end($spacing-md)
+
+.pe-lg
+  @include padding-end($spacing-lg)
+
+.pe-xl
+  @include padding-end($spacing-xl)
+
+// Gap utilities
+.gap-0
+  gap: 0 !important
+
+.gap-xs
+  @include gap-xs
+
+.gap-sm
+  @include gap-sm
+
+.gap-md
+  @include gap-md
+
+.gap-lg
+  @include gap-lg
+
+.gap-xl
+  @include gap-xl
+
+.gap-xxl
+  @include gap-xxl
+
+// =============================================================================
+// 4. TYPOGRAPHY & TEXT UTILITIES
+// =============================================================================
+
+// Font families
+.font-primary
+  font-family: $font-family-primary !important
+
+.font-secondary
+  font-family: $font-family-secondary !important
+
+.font-mono
+  font-family: $font-family-mono !important
+
+// Font sizes
+.text-xs
+  font-size: $font-size-xs !important
+
+.text-sm
+  font-size: $font-size-sm !important
+
+.text-base
+  font-size: $font-size-base !important
+
+.text-lg
+  font-size: $font-size-lg !important
+
+.text-xl
+  font-size: $font-size-xl !important
+
+.text-2xl
+  font-size: $font-size-2xl !important
+
+.text-3xl
+  font-size: $font-size-3xl !important
+
+.text-4xl
+  font-size: $font-size-4xl !important
+
+// Font weights
+.font-light
+  font-weight: $font-weight-light !important
+
+.font-normal
+  font-weight: $font-weight-normal !important
+
+.font-medium
+  font-weight: $font-weight-medium !important
+
+.font-semibold
+  font-weight: $font-weight-semibold !important
+
+.font-bold
+  font-weight: $font-weight-bold !important
+
+// Line heights
+.leading-tight
+  line-height: $line-height-tight !important
+
+.leading-normal
+  line-height: $line-height-normal !important
+
+.leading-relaxed
+  line-height: $line-height-relaxed !important
+
+// Text alignment
+.text-left
+  text-align: left !important
+
+.text-center
+  text-align: center !important
+
+.text-right
+  text-align: right !important
+
+.text-justify
+  text-align: justify !important
+
+// Direction-aware text alignment
+.text-start
+  @include text-align-start
+
+.text-end
+  @include text-align-end
+
+.text-center
+  text-align: center !important
+
+.text-justify
+  text-align: justify !important
+
+// Text transformation
+.text-uppercase
+  text-transform: uppercase !important
+
+.text-lowercase
+  text-transform: lowercase !important
+
+.text-capitalize
+  text-transform: capitalize !important
+
+.text-normal-case
+  text-transform: none !important
+
+// Text decoration
+.text-underline
+  text-decoration: underline !important
+
+.text-no-underline
+  text-decoration: none !important
+
+.text-line-through
+  text-decoration: line-through !important
+
+// Text wrapping
+.text-wrap
+  white-space: normal !important
+
+.text-nowrap
+  white-space: nowrap !important
+
+.text-pre
+  white-space: pre !important
+
+.text-pre-line
+  white-space: pre-line !important
+
+.text-pre-wrap
+  white-space: pre-wrap !important
+
+// Text overflow
+.text-truncate
+  overflow: hidden !important
+  text-overflow: ellipsis !important
+  white-space: nowrap !important
+
+.text-ellipsis
+  text-overflow: ellipsis !important
+
+.text-clip
+  text-overflow: clip !important
+
+// =============================================================================
+// 5. LAYOUT & GRID UTILITIES
+// =============================================================================
+
+// Containers
+.container
+  width: 100%
+  margin-left: auto
+  margin-right: auto
+  @include padding-x-md
+
+  @include tablet-up
+    max-width: $container-sm
+
+  @include laptop-up
+    max-width: $container-md
+
+  @include desktop-up
+    max-width: $container-lg
+
+  @include large-up
+    max-width: $container-xl
+
+.container-fluid
+  width: 100%
+  @include padding-x-md
+
+.container-sm
+  max-width: $container-sm
+  margin: 0 auto
+  @include padding-x-md
+
+.container-md
+  max-width: $container-md
+  margin: 0 auto
+  @include padding-x-md
+
+.container-lg
+  max-width: $container-lg
+  margin: 0 auto
+  @include padding-x-md
+
+.container-xl
+  max-width: $container-xl
+  margin: 0 auto
+  @include padding-x-md
+
+// Sections
+.section
+  @include padding-y-xl
+
+  @include mobile-only
+    @include padding-y-lg
+
+.section-sm
+  @include padding-y-lg
+
+  @include mobile-only
+    @include padding-y-md
+
+.section-lg
+  @include padding-y-xxl
+
+  @include mobile-only
+    @include padding-y-xl
+
+// Page components
+.page-layout
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+
+.page-content
+  flex: 1
+
+.page-header
+  @include padding-y-lg
+  @include margin-bottom-xl
+
+.page-footer
+  margin-top: auto
+  @include padding-y-lg
+
+// Grid system
+.row
+  display: flex
+  flex-wrap: wrap
+  @include margin-x-sm
+  @include gap-sm
+
+.col
+  flex: 1
+
+.col-auto
+  flex: 0 0 auto
+
+.col-1
+  flex: 0 0 8.333333%
+
+.col-2
+  flex: 0 0 16.666667%
+
+.col-3
+  flex: 0 0 25%
+
+.col-4
+  flex: 0 0 33.333333%
+
+.col-5
+  flex: 0 0 41.666667%
+
+.col-6
+  flex: 0 0 50%
+
+.col-7
+  flex: 0 0 58.333333%
+
+.col-8
+  flex: 0 0 66.666667%
+
+.col-9
+  flex: 0 0 75%
+
+.col-10
+  flex: 0 0 83.333333%
+
+.col-11
+  flex: 0 0 91.666667%
+
+.col-12
+  flex: 0 0 100%
+
+// Modern grid
+.grid
+  display: grid !important
+
+.grid-cols-1
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important
+
+.grid-cols-2
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important
+
+.grid-cols-3
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important
+
+.grid-cols-4
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important
+
+.grid-cols-5
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important
+
+.grid-cols-6
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important
+
+.grid-cols-12
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important
+
+// Flexbox utilities
+.flex
+  display: flex !important
+
+.flex-column
+  flex-direction: column !important
+
+.flex-row
+  flex-direction: row !important
+
+.flex-wrap
+  flex-wrap: wrap !important
+
+.flex-nowrap
+  flex-wrap: nowrap !important
+
+.flex-1
+  flex: 1 1 0% !important
+
+.flex-auto
+  flex: 1 1 auto !important
+
+.flex-none
+  flex: none !important
+
+// Flex alignment
+.justify-start
+  justify-content: flex-start !important
+
+.justify-center
+  justify-content: center !important
+
+.justify-end
+  justify-content: flex-end !important
+
+.justify-between
+  justify-content: space-between !important
+
+.justify-around
+  justify-content: space-around !important
+
+.justify-evenly
+  justify-content: space-evenly !important
+
+.items-start
+  align-items: flex-start !important
+
+.items-center
+  align-items: center !important
+
+.items-end
+  align-items: flex-end !important
+
+.items-baseline
+  align-items: baseline !important
+
+.items-stretch
+  align-items: stretch !important
+
+.self-start
+  align-self: flex-start !important
+
+.self-center
+  align-self: center !important
+
+.self-end
+  align-self: flex-end !important
+
+.self-stretch
+  align-self: stretch !important
+
+// Grid alignment
+.place-items-start
+  place-items: start !important
+
+.place-items-center
+  place-items: center !important
+
+.place-items-end
+  place-items: end !important
+
+.place-items-stretch
+  place-items: stretch !important
+
+.place-content-start
+  place-content: start !important
+
+.place-content-center
+  place-content: center !important
+
+.place-content-end
+  place-content: end !important
+
+.place-content-between
+  place-content: space-between !important
+
+.place-content-around
+  place-content: space-around !important
+
+.place-content-evenly
+  place-content: space-evenly !important
+
+// Order utilities
+.order-first
+  order: -9999 !important
+
+.order-last
+  order: 9999 !important
+
+.order-none
+  order: 0 !important
+
+@for $i from 1 through 12
+  .order-#{$i}
+    order: #{$i} !important
+
+// Z-index utilities
+.z-0
+  z-index: 0 !important
+
+.z-10
+  z-index: 10 !important
+
+.z-20
+  z-index: 20 !important
+
+.z-30
+  z-index: 30 !important
+
+.z-40
+  z-index: 40 !important
+
+.z-50
+  z-index: 50 !important
+
+.z-dropdown
+  z-index: $z-dropdown !important
+
+.z-sticky
+  z-index: $z-sticky !important
+
+.z-fixed
+  z-index: $z-fixed !important
+
+.z-modal-backdrop
+  z-index: $z-modal-backdrop !important
+
+.z-modal
+  z-index: $z-modal !important
+
+.z-popover
+  z-index: $z-popover !important
+
+.z-tooltip
+  z-index: $z-tooltip !important
+
+.z-max
+  z-index: 2147483647 !important
+
+// =============================================================================
+// 6. DISPLAY, POSITION & INTERACTION UTILITIES
+// =============================================================================
+
+// Display utilities
+.d-none
+  display: none !important
+
+.d-inline
+  display: inline !important
+
+.d-inline-block
+  display: inline-block !important
+
+.d-block
+  display: block !important
+
+.d-flex
+  display: flex !important
+
+.d-inline-flex
+  display: inline-flex !important
+
+.d-grid
+  display: grid !important
+
+.d-table
+  display: table !important
+
+.d-table-cell
+  display: table-cell !important
+
+.d-table-row
+  display: table-row !important
+
+// Responsive display utilities
+@include mobile-only
+  .d-mobile-none
+    display: none !important
+
+  .d-mobile-block
+    display: block !important
+
+  .d-mobile-flex
+    display: flex !important
+
+@include tablet-up
+  .d-tablet-none
+    display: none !important
+
+  .d-tablet-block
+    display: block !important
+
+  .d-tablet-flex
+    display: flex !important
+
+@include laptop-up
+  .d-laptop-none
+    display: none !important
+
+  .d-laptop-block
+    display: block !important
+
+  .d-laptop-flex
+    display: flex !important
+
+@include desktop-up
+  .d-desktop-none
+    display: none !important
+
+  .d-desktop-block
+    display: block !important
+
+  .d-desktop-flex
+    display: flex !important
+
+// Position utilities
+.position-static
+  position: static !important
+
+.position-relative
+  position: relative !important
+
+.position-absolute
+  position: absolute !important
+
+.position-fixed
+  position: fixed !important
+
+.position-sticky
+  position: sticky !important
+
+// Positioning
+.top-0
+  top: 0 !important
+
+.right-0
+  right: 0 !important
+
+.bottom-0
+  bottom: 0 !important
+
+.left-0
+  left: 0 !important
+
+.inset-0
+  top: 0 !important
+  right: 0 !important
+  bottom: 0 !important
+  left: 0 !important
+
+// Visibility utilities
+.visible
+  visibility: visible !important
+
+.invisible
+  visibility: hidden !important
+
+// Screen reader only (accessibility)
+.sr-only
+  position: absolute !important
+  width: 1px !important
+  height: 1px !important
+  padding: 0 !important
+  margin: -1px !important
+  overflow: hidden !important
+  clip: rect(0, 0, 0, 0) !important
+  white-space: nowrap !important
+  border: 0 !important
+
+.sr-only-focusable:focus
+  position: static !important
+  width: auto !important
+  height: auto !important
+  padding: inherit !important
+  margin: inherit !important
+  overflow: visible !important
+  clip: auto !important
+  white-space: normal !important
+
+.opacity-0
+  opacity: 0 !important
+
+.opacity-25
+  opacity: 0.25 !important
+
+.opacity-50
+  opacity: 0.5 !important
+
+.opacity-75
+  opacity: 0.75 !important
+
+.opacity-100
+  opacity: 1 !important
+
+// Screen reader only
+.sr-only
+  position: absolute !important
+  width: 1px !important
+  height: 1px !important
+  padding: 0 !important
+  margin: -1px !important
+  overflow: hidden !important
+  clip: rect(0, 0, 0, 0) !important
+  white-space: nowrap !important
+  border: 0 !important
+
+.not-sr-only
+  position: static !important
+  width: auto !important
+  height: auto !important
+  padding: 0 !important
+  margin: 0 !important
+  overflow: visible !important
+  clip: auto !important
+  white-space: normal !important
+
+// Overflow utilities
+.overflow-auto
+  overflow: auto !important
+
+.overflow-hidden
+  overflow: hidden !important
+
+.overflow-visible
+  overflow: visible !important
+
+.overflow-scroll
+  overflow: scroll !important
+
+.overflow-x-auto
+  overflow-x: auto !important
+
+.overflow-x-hidden
+  overflow-x: hidden !important
+
+.overflow-x-visible
+  overflow-x: visible !important
+
+.overflow-x-scroll
+  overflow-x: scroll !important
+
+.overflow-y-auto
+  overflow-y: auto !important
+
+.overflow-y-hidden
+  overflow-y: hidden !important
+
+.overflow-y-visible
+  overflow-y: visible !important
+
+.overflow-y-scroll
+  overflow-y: scroll !important
+
+// Pointer events
+.pointer-events-none
+  pointer-events: none !important
+
+.pointer-events-auto
+  pointer-events: auto !important
+
+// Cursor utilities
+.cursor-auto
+  cursor: auto !important
+
+.cursor-default
+  cursor: default !important
+
+.cursor-pointer
+  cursor: pointer !important
+
+.cursor-wait
+  cursor: wait !important
+
+.cursor-text
+  cursor: text !important
+
+.cursor-move
+  cursor: move !important
+
+.cursor-not-allowed
+  cursor: not-allowed !important
+
+// User select
+.select-none
+  user-select: none !important
+
+.select-text
+  user-select: text !important
+
+.select-all
+  user-select: all !important
+
+.select-auto
+  user-select: auto !important
+
+// =============================================================================
+// 7. SIZING UTILITIES
+// =============================================================================
+
+// Width utilities
+.w-0
+  width: 0 !important
+
+.w-auto
+  width: auto !important
+
+.w-full
+  width: 100% !important
+
+.w-screen
+  width: 100vw !important
+
+.w-fit
+  width: fit-content !important
+
+.w-1-12
+  width: 8.333333% !important
+
+.w-2-12
+  width: 16.666667% !important
+
+.w-3-12
+  width: 25% !important
+
+.w-4-12
+  width: 33.333333% !important
+
+.w-5-12
+  width: 41.666667% !important
+
+.w-6-12
+  width: 50% !important
+
+.w-7-12
+  width: 58.333333% !important
+
+.w-8-12
+  width: 66.666667% !important
+
+.w-9-12
+  width: 75% !important
+
+.w-10-12
+  width: 83.333333% !important
+
+.w-11-12
+  width: 91.666667% !important
+
+// Height utilities
+.h-0
+  height: 0 !important
+
+.h-auto
+  height: auto !important
+
+.h-full
+  height: 100% !important
+
+.h-screen
+  height: 100vh !important
+
+.h-fit
+  height: fit-content !important
+
+.h-1-12
+  height: 8.333333% !important
+
+.h-2-12
+  height: 16.666667% !important
+
+.h-3-12
+  height: 25% !important
+
+.h-4-12
+  height: 33.333333% !important
+
+.h-5-12
+  height: 41.666667% !important
+
+.h-6-12
+  height: 50% !important
+
+.h-7-12
+  height: 58.333333% !important
+
+.h-8-12
+  height: 66.666667% !important
+
+.h-9-12
+  height: 75% !important
+
+.h-10-12
+  height: 83.333333% !important
+
+.h-11-12
+  height: 91.666667% !important
+
+// Min/Max width
+.min-w-0
+  min-width: 0 !important
+
+.min-w-full
+  min-width: 100% !important
+
+.max-w-none
+  max-width: none !important
+
+.max-w-xs
+  max-width: 20rem !important
+
+.max-w-sm
+  max-width: 24rem !important
+
+.max-w-md
+  max-width: 28rem !important
+
+.max-w-lg
+  max-width: 32rem !important
+
+.max-w-xl
+  max-width: 36rem !important
+
+.max-w-2xl
+  max-width: 42rem !important
+
+.max-w-3xl
+  max-width: 48rem !important
+
+.max-w-4xl
+  max-width: 56rem !important
+
+.max-w-5xl
+  max-width: 64rem !important
+
+.max-w-6xl
+  max-width: 72rem !important
+
+.max-w-7xl
+  max-width: 80rem !important
+
+.max-w-full
+  max-width: 100% !important
+
+.max-w-screen
+  max-width: 100vw !important
+
+// Min/Max height
+.min-h-0
+  min-height: 0 !important
+
+.min-h-full
+  min-height: 100% !important
+
+.min-h-screen
+  min-height: 100vh !important
+
+.max-h-full
+  max-height: 100% !important
+
+.max-h-screen
+  max-height: 100vh !important
+
+// Image utilities
+.img-fluid
+  max-width: 100% !important
+  height: auto !important
+
+.img-thumbnail
+  padding: 0.25rem !important
+  background-color: $surface-primary !important
+  border: 1px solid $border-primary !important
+  border-radius: $border-radius !important
+  max-width: 100% !important
+  height: auto !important
+
+// Object fit
+.object-contain
+  object-fit: contain !important
+
+.object-cover
+  object-fit: cover !important
+
+.object-fill
+  object-fit: fill !important
+
+.object-none
+  object-fit: none !important
+
+.object-scale-down
+  object-fit: scale-down !important
+
+// =============================================================================
+// 8. VISUAL EFFECTS
+// =============================================================================
+
+// Shadows
+.shadow-none
+  box-shadow: none !important
+
+.shadow-xs
+  box-shadow: $shadow-xs !important
+
+.shadow-sm
+  box-shadow: $shadow-sm !important
+
+.shadow
+  box-shadow: $shadow !important
+
+.shadow-md
+  box-shadow: $shadow-md !important
+
+.shadow-lg
+  box-shadow: $shadow-lg !important
+
+.shadow-xl
+  box-shadow: $shadow-xl !important
+
+.shadow-inner
+  box-shadow: $shadow-inner !important
+
+// Transforms
+.transform
+  transform: translateZ(0) !important
+
+.transform-none
+  transform: none !important
+
+.scale-0
+  transform: scale(0) !important
+
+.scale-50
+  transform: scale(0.5) !important
+
+.scale-75
+  transform: scale(0.75) !important
+
+.scale-90
+  transform: scale(0.9) !important
+
+.scale-95
+  transform: scale(0.95) !important
+
+.scale-100
+  transform: scale(1) !important
+
+.scale-105
+  transform: scale(1.05) !important
+
+.scale-110
+  transform: scale(1.1) !important
+
+.scale-125
+  transform: scale(1.25) !important
+
+.scale-150
+  transform: scale(1.5) !important
+
+// Transitions
+.transition-none
+  transition: none !important
+
+.transition-all
+  transition: $transition-all !important
+
+.transition-colors
+  transition: color $transition-normal, background-color $transition-normal, border-color $transition-normal !important
+
+.transition-opacity
+  transition: opacity $transition-normal !important
+
+.transition-shadow
+  transition: box-shadow $transition-normal !important
+
+.transition-transform
+  transition: transform $transition-normal !important
+
+// Duration
+.duration-fast
+  transition-duration: $transition-fast !important
+
+.duration-normal
+  transition-duration: $transition-normal !important
+
+.duration-slow
+  transition-duration: $transition-slow !important
+
+// Timing functions
+.ease-linear
+  transition-timing-function: linear !important
+
+.ease-in
+  transition-timing-function: $cubic-in !important
+
+.ease-out
+  transition-timing-function: $cubic-out !important
+
+.ease-in-out
+  transition-timing-function: $cubic-in-out !important
+
+// =============================================================================
+// 9. COMPONENT UTILITIES
+// =============================================================================
+
+// Cards
+.card
+  background: $card-bg
+  border: 1px solid $border-primary
+  border-radius: $border-radius-md
+  box-shadow: $shadow-sm
+  overflow: hidden
+
+  &.card--elevated
+    box-shadow: $shadow-md
+
+  &.card--flat
+    box-shadow: none
+    border: 1px solid $border-secondary
+
+.card-header
+  padding: $spacing-lg
+  border-bottom: 1px solid $border-secondary
+
+.card-content
+  padding: $spacing-lg
+
+.card-actions
+  padding: $spacing-md $spacing-lg
+  border-top: 1px solid $border-secondary
+  display: flex
+  gap: $spacing-sm
+  justify-content: flex-end
+
+// Badges
+.badge
+  display: inline-flex
+  align-items: center
+  padding: $spacing-xs $spacing-sm
+  font-size: $font-size-xs
+  font-weight: $font-weight-medium
+  border-radius: $border-radius-full
+  white-space: nowrap
+
+  &.badge--primary
+    background: $status-info-bg
+    color: $status-info
+
+  &.badge--success
+    background: $status-success-bg
+    color: $status-success
+
+  &.badge--warning
+    background: $status-warning-bg
+    color: $status-warning
+
+  &.badge--error
+    background: $status-error-bg
+    color: $status-error
+
+// Buttons (basic)
+.btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  padding: $spacing-sm $spacing-md
+  font-size: $font-size-base
+  font-weight: $font-weight-medium
+  border: 1px solid transparent
+  border-radius: $border-radius
+  cursor: pointer
+  transition: all $transition-fast
+  text-decoration: none
+
+  &:disabled
+    opacity: 0.6
+    cursor: not-allowed
+
+  &.btn--sm
+    padding: $spacing-xs $spacing-sm
+    font-size: $font-size-sm
+
+  &.btn--lg
+    padding: $spacing-md $spacing-lg
+    font-size: $font-size-lg
+
+// Button variants
+.btn--primary
+  background: $btn-primary-bg
+  color: $btn-primary-text
+  border-color: $btn-primary-bg
+
+  &:hover:not(:disabled)
+    background: $btn-primary-hover
+    border-color: $btn-primary-hover
+
+.btn--secondary
+  background: $btn-secondary-bg
+  color: $btn-secondary-text
+  border-color: $btn-secondary-bg
+
+  &:hover:not(:disabled)
+    background: $btn-secondary-hover
+    border-color: $btn-secondary-hover
+
+.btn--outline
+  background: transparent
+  color: $color-primary
+  border-color: $color-primary
+
+  &:hover:not(:disabled)
+    background: $color-primary
+    color: $color-white
+
+.btn--ghost
+  background: transparent
+  color: $text-primary
+  border-color: transparent
+
+  &:hover:not(:disabled)
+    background: $hover-primary
+
+.btn--icon
+  padding: $spacing-sm
+  border-radius: $border-radius-full
+
+// Alerts
+.alert
+  padding: $spacing-md
+  border-radius: $border-radius
+  border: 1px solid transparent
+
+  &.alert--info
+    background: $status-info-bg
+    color: $status-info
+    border-color: $status-info
+
+  &.alert--success
+    background: $status-success-bg
+    color: $status-success
+    border-color: $status-success
+
+  &.alert--warning
+    background: $status-warning-bg
+    color: $status-warning
+    border-color: $status-warning
+
+  &.alert--error
+    background: $status-error-bg
+    color: $status-error
+    border-color: $status-error
+
+// Lists
+.list-none
+  list-style: none !important
+  padding: 0 !important
+
+.list-disc
+  list-style-type: disc !important
+
+.list-decimal
+  list-style-type: decimal !important
+
+// Dividers
+.divider
+  height: 1px
+  background: $border-primary
+  border: none
+  margin: $spacing-lg 0
+
+.divider-vertical
+  width: 1px
+  background: $border-primary
+  margin: 0 $spacing-md
+
+// =============================================================================
+// 10. DIRECTION-AWARE UTILITIES
+// =============================================================================
+
+// Text alignment (direction-aware)
+.text-start
+  @include text-align-start
+
+.text-end
+  @include text-align-end
+
+// Float (direction-aware)
+.float-start
+  float: $dir-start !important
+
+.float-end
+  float: $dir-end !important
+
+.float-none
+  float: none !important
+
+// Clear floats
+.clearfix
+  &::after
+    content: ""
+    display: table
+    clear: both
+
+// =============================================================================
+// 11. RESPONSIVE UTILITIES
+// =============================================================================
+
+// Mobile-specific utilities
+@include mobile-only
+  .mobile-text-center
+    text-align: center !important
+
+  .mobile-text-left
+    text-align: left !important
+
+  .mobile-flex-col
+    flex-direction: column !important
+
+  .mobile-w-full
+    width: 100% !important
+
+  .mobile-order-first
+    order: -1 !important
+
+  .mobile-order-last
+    order: 999 !important
+
+// Tablet-specific utilities
+@include tablet-up
+  .tablet-flex-row
+    flex-direction: row !important
+
+  .tablet-grid-cols-2
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important
+
+  .tablet-w-auto
+    width: auto !important
+
+// Laptop-specific utilities
+@include laptop-up
+  .laptop-grid-cols-3
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important
+
+  .laptop-flex-row
+    flex-direction: row !important
+
+// Desktop-specific utilities
+@include desktop-up
+  .desktop-grid-cols-4
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important
+
+  .desktop-max-w-none
+    max-width: none !important
+
+// =============================================================================
+// 12. PRINT UTILITIES
+// =============================================================================
+
+@media print
+  .print-hidden
+    display: none !important
+
+  .print-visible
+    display: block !important
+
+  .print-break-before
+    page-break-before: always !important
+
+  .print-break-after
+    page-break-after: always !important
+
+  .print-break-inside-avoid
+    page-break-inside: avoid !important
+
+// =============================================================================
+// 13. ACCESSIBILITY UTILITIES
+// =============================================================================
+
+// Focus utilities
+.focus-visible\:outline-none:focus-visible
+  outline: none !important
+
+.focus\:ring:focus
+  box-shadow: 0 0 0 2px $focus-ring !important
+
+.focus\:ring-primary:focus
+  box-shadow: 0 0 0 2px rgba($color-primary, 0.5) !important
+
+// High contrast support
+@media (prefers-contrast: high)
+  .border
+    border-width: 2px !important
+
+  .btn
+    border-width: 2px !important
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce)
+  .motion-reduce\:transform-none
+    transform: none !important
+
+  .motion-reduce\:transition-none
+    transition: none !important
+
+  .motion-reduce\:animate-none
+    animation: none !important
+
+  *
+    animation-duration: 0.01ms !important
+    transition-duration: 0.01ms !important
+
+// =============================================================================
+// 14. DARK MODE UTILITIES
+// =============================================================================
+
+@media (prefers-color-scheme: dark)
+  .dark\:bg-dark
+    background-color: $bg-dark !important
+
+  .dark\:text-light
+    color: $color-white !important
+
+  .dark\:border-dark
+    border-color: $border-dark !important
+
+// ================================
+// SCROLL STYLING UTILITIES
+// ================================
+
+// Custom Scrollbar Styles (WebKit browsers)
+.scrollbar-custom
+  &::-webkit-scrollbar
+    width: 8px
+    height: 8px
+    
+  &::-webkit-scrollbar-track
+    background: $surface-secondary
+    border-radius: $border-radius-sm
+    
+  &::-webkit-scrollbar-thumb
+    background: $border-primary
+    border-radius: $border-radius-sm
+    transition: $transition-fast
+    
+    &:hover
+      background: $color-primary
+      
+  &::-webkit-scrollbar-corner
+    background: $surface-secondary
+
+// Thin Scrollbar
+.scrollbar-thin
+  &::-webkit-scrollbar
+    width: 4px
+    height: 4px
+    
+  &::-webkit-scrollbar-track
+    background: transparent
+    
+  &::-webkit-scrollbar-thumb
+    background: rgba($color-primary, 0.3)
+    border-radius: 2px
+    
+    &:hover
+      background: rgba($color-primary, 0.6)
+
+// Hidden Scrollbar (but still scrollable)
+.scrollbar-none
+  -ms-overflow-style: none  // Internet Explorer 10+
+  scrollbar-width: none     // Firefox
+  
+  &::-webkit-scrollbar
+    display: none           // Safari and Chrome
+
+// Scrollbar Variants
+.scrollbar-primary
+  &::-webkit-scrollbar-thumb
+    background: $color-primary
+    
+    &:hover
+      background: $color-primary-dark
+
+.scrollbar-success
+  &::-webkit-scrollbar-thumb
+    background: $color-success
+
+
+.scrollbar-warning
+  &::-webkit-scrollbar-thumb
+    background: $color-warning
+  
+
+.scrollbar-error
+  &::-webkit-scrollbar-thumb
+    background: $color-error
+
+
+// Scroll Behavior Utilities
+.scroll-smooth
+  scroll-behavior: smooth
+
+.scroll-auto
+  scroll-behavior: auto
+
+// Overflow Utilities
+.overflow-auto
+  overflow: auto
+
+.overflow-hidden
+  overflow: hidden
+
+.overflow-visible
+  overflow: visible
+
+.overflow-scroll
+  overflow: scroll
+
+.overflow-x-auto
+  overflow-x: auto
+
+.overflow-x-hidden
+  overflow-x: hidden
+
+.overflow-x-scroll
+  overflow-x: scroll
+
+.overflow-y-auto
+  overflow-y: auto
+
+.overflow-y-hidden
+  overflow-y: hidden
+
+.overflow-y-scroll
+  overflow-y: scroll
+
+// Scrollable Containers
+.scroll-container
+  overflow: auto
+  // @extend .scrollbar-custom
+  
+  // Responsive scrolling
+  // @include mobile-only
+  //   @extend .scrollbar-thin
+    
+  // @include laptop-up
+  //   @extend .scrollbar-custom
+
+.scroll-horizontal
+  overflow-x: auto
+  overflow-y: hidden
+  white-space: nowrap
+  @extend .scrollbar-custom
+
+.scroll-vertical
+  overflow-y: auto
+  overflow-x: hidden
+  @extend .scrollbar-custom
+
+// Scroll Snap Utilities
+.scroll-snap-x
+  scroll-snap-type: x mandatory
+  
+  & > *
+    scroll-snap-align: start
+
+.scroll-snap-y
+  scroll-snap-type: y mandatory
+  
+  & > *
+    scroll-snap-align: start
+
+.scroll-snap-both
+  scroll-snap-type: both mandatory
+  
+  & > *
+    scroll-snap-align: start
+
+.scroll-snap-center
+  & > *
+    scroll-snap-align: center
+
+.scroll-snap-end
+  & > *
+    scroll-snap-align: end
+
+// Scroll Padding (for fixed headers/footers)
+.scroll-p-xs
+  scroll-padding: $spacing-xs
+
+.scroll-p-sm
+  scroll-padding: $spacing-sm
+
+.scroll-p-md
+  scroll-padding: $spacing-md
+
+.scroll-p-lg
+  scroll-padding: $spacing-lg
+
+.scroll-p-xl
+  scroll-padding: $spacing-xl
+
+.scroll-pt-xs
+  scroll-padding-top: $spacing-xs
+
+.scroll-pt-sm
+  scroll-padding-top: $spacing-sm
+
+.scroll-pt-md
+  scroll-padding-top: $spacing-md
+
+.scroll-pt-lg
+  scroll-padding-top: $spacing-lg
+
+.scroll-pt-xl
+  scroll-padding-top: $spacing-xl
+
+// Scroll Margin (space around scroll targets)
+.scroll-m-xs
+  scroll-margin: $spacing-xs
+
+.scroll-m-sm
+  scroll-margin: $spacing-sm
+
+.scroll-m-md
+  scroll-margin: $spacing-md
+
+.scroll-m-lg
+  scroll-margin: $spacing-lg
+
+.scroll-m-xl
+  scroll-margin: $spacing-xl
+
+.scroll-mt-xs
+  scroll-margin-top: $spacing-xs
+
+.scroll-mt-sm
+  scroll-margin-top: $spacing-sm
+
+.scroll-mt-md
+  scroll-margin-top: $spacing-md
+
+.scroll-mt-lg
+  scroll-margin-top: $spacing-lg
+
+.scroll-mt-xl
+  scroll-margin-top: $spacing-xl
+
+// Perfect Scrollbar Container
+.perfect-scrollbar
+  position: relative
+  overflow: hidden
+  
+  .ps__rail-x,
+  .ps__rail-y
+    opacity: 0.6
+    
+  .ps__thumb-x,
+  .ps__thumb-y
+    background-color: $color-primary
+    border-radius: 3px
+
+// Scroll Indicator/Progress Bar
+.scroll-indicator
+  position: fixed
+  top: 0
+  left: 0
+  height: 3px
+  background: linear-gradient(90deg, $color-primary, $color-accent)
+  z-index: $z-fixed
+  transition: width 0.3s ease
+
+// Infinite Scroll Container
+.infinite-scroll
+  overflow-y: auto
+  @extend .scrollbar-custom
+  
+  .loading-indicator
+    display: flex
+    justify-content: center
+    @include padding-md
+    color: $text-secondary
+
+// Virtualized Scroll (for large lists)
+.virtual-scroll
+  overflow: auto
+  @extend .scrollbar-thin
+  
+  .virtual-scroll-item
+    transition: transform 0.2s ease
+
+// Custom Scroll Shadows (fade effect at edges)
+.scroll-shadow
+  position: relative
+  overflow: auto
+  @extend .scrollbar-custom
+  
+  &::before,
+  &::after
+    content: ''
+    position: absolute
+    left: 0
+    right: 17px // Account for scrollbar width
+    height: 10px
+    z-index: 1
+    pointer-events: none
+    transition: opacity 0.3s ease
+    
+  &::before
+    top: 0
+    background: linear-gradient(to bottom, $surface-primary, transparent)
+    
+  &::after
+    bottom: 0
+    background: linear-gradient(to top, $surface-primary, transparent)
+
+// Horizontal Scroll Shadows
+.scroll-shadow-horizontal
+  position: relative
+  overflow-x: auto
+  @extend .scrollbar-custom
+  
+  &::before,
+  &::after
+    content: ''
+    position: absolute
+    top: 0
+    bottom: 17px // Account for scrollbar height
+    width: 10px
+    z-index: 1
+    pointer-events: none
+    
+  &::before
+    left: 0
+    background: linear-gradient(to right, $surface-primary, transparent)
+    
+  &::after
+    right: 0
+    background: linear-gradient(to left, $surface-primary, transparent)
+
+// Momentum Scrolling (iOS Safari)
+.scroll-momentum
+  -webkit-overflow-scrolling: touch
+  overflow: auto
+
+// Scroll Lock (prevent body scroll)
+.scroll-lock
+  overflow: hidden
+  
+  @include mobile-only
+    position: fixed
+    width: 100%
+
+// Back to Top Button Styling
+.back-to-top
+  position: fixed
+  bottom: $spacing-lg
+  right: $spacing-lg
+  width: 50px
+  height: 50px
+  background: $color-primary
+  color: $color-white
+  border: none
+  border-radius: 50%
+  display: flex
+  align-items: center
+  justify-content: center
+  box-shadow: $shadow-md
+  opacity: 0
+  visibility: hidden
+  transform: translateY(20px)
+  transition: all $transition-normal
+  z-index: $z-fixed
+  cursor: pointer
+  
+  &.visible
+    opacity: 1
+    visibility: visible
+    transform: translateY(0)
+    
+  &:hover
+    background: $color-primary-dark
+    transform: translateY(-2px)
+    box-shadow: $shadow-lg
+    
+  @include mobile-only
+    width: 40px
+    height: 40px
+    bottom: $spacing-md
+    right: $spacing-md
+
+// Scroll Animations
+.scroll-reveal
+  opacity: 0
+  transform: translateY(30px)
+  transition: all 0.6s ease
+  
+  &.visible
+    opacity: 1
+    transform: translateY(0)
+
+.scroll-parallax
+  will-change: transform
+  
+// Responsive Scroll Utilities
+@include mobile-only
+  .mobile-overflow-auto
+    overflow: auto
+    
+  .mobile-overflow-hidden
+    overflow: hidden
+    
+  .mobile-scroll-horizontal
+    overflow-x: auto
+    overflow-y: hidden
+
+@include tablet-up
+  .tablet-overflow-auto
+    overflow: auto
+    
+  .tablet-scroll-container
+    overflow: auto
+    
+    &::-webkit-scrollbar
+      width: 8px
+      height: 8px
+      
+    &::-webkit-scrollbar-track
+      background: $surface-secondary
+      border-radius: $border-radius-sm
+      
+    &::-webkit-scrollbar-thumb
+      background: $border-primary
+      border-radius: $border-radius-sm
+      transition: $transition-fast
+      
+      &:hover
+        background: $color-primary
+        
+    &::-webkit-scrollbar-corner
+      background: $surface-secondary
+
+@include laptop-up
+  .laptop-scroll-custom
+    &::-webkit-scrollbar
+      width: 8px
+      height: 8px
+      
+    &::-webkit-scrollbar-track
+      background: $surface-secondary
+      border-radius: $border-radius-sm
+      
+    &::-webkit-scrollbar-thumb
+      background: $border-primary
+      border-radius: $border-radius-sm
+      transition: $transition-fast
+      
+      &:hover
+        background: $color-primary
+        
+    &::-webkit-scrollbar-corner
+      background: $surface-secondary
+    
+  .laptop-scroll-shadow
+    position: relative
+    overflow: auto
+    
+    &::-webkit-scrollbar
+      width: 8px
+      height: 8px
+      
+    &::-webkit-scrollbar-track
+      background: $surface-secondary
+      border-radius: $border-radius-sm
+      
+    &::-webkit-scrollbar-thumb
+      background: $border-primary
+      border-radius: $border-radius-sm
+      transition: $transition-fast
+      
+      &:hover
+        background: $color-primary
+        
+    &::-webkit-scrollbar-corner
+      background: $surface-secondary
+    
+    &::before,
+    &::after
+      content: ''
+      position: absolute
+      left: 0
+      right: 17px // Account for scrollbar width
+      height: 10px
+      z-index: 1
+      pointer-events: none
+      transition: opacity 0.3s ease
+      
+    &::before
+      top: 0
+      background: linear-gradient(to bottom, $surface-primary, transparent)
+      
+    &::after
+      bottom: 0
+      background: linear-gradient(to top, $surface-primary, transparent)
+
+@include desktop-up
+  .desktop-perfect-scroll
+    position: relative
+    overflow: hidden
+    
+    .ps__rail-x,
+    .ps__rail-y
+      opacity: 0.6
+      
+    .ps__thumb-x,
+    .ps__thumb-y
+      background-color: $color-primary
+      border-radius: 3px
+
+// Dark Mode Scroll Styles
+.dark
+  .scrollbar-custom
+    &::-webkit-scrollbar-track
+      background: rgba($color-white, 0.1)
+      
+    &::-webkit-scrollbar-thumb
+      background: rgba($color-white, 0.3)
+      
+      &:hover
+        background: rgba($color-white, 0.5)
+        
+  .scroll-shadow
+    &::before
+      background: linear-gradient(to bottom, var(--surface-primary), transparent)
+      
+    &::after
+      background: linear-gradient(to top, var(--surface-primary), transparent)
+
+// High Contrast Mode
+@media (prefers-contrast: high)
+  .scrollbar-custom
+    &::-webkit-scrollbar-thumb
+      background: $color-black
+      border: 1px solid $color-white
+      
+      &:hover
+        background: $color-primary
+
+// Reduced Motion
+@media (prefers-reduced-motion: reduce)
+  .scroll-smooth,
+  .scroll-reveal,
+  .back-to-top
+    scroll-behavior: auto
+    transition: none
+    animation: none
+
+// =============================================================================
+// 15. ADDITIONAL STANDARD CSS UTILITIES
+// =============================================================================
+
+// Additional Display Utilities
+.d-contents
+  display: contents !important
+
+.d-list-item
+  display: list-item !important
+
+.d-run-in
+  display: run-in !important
+
+// Additional Position Utilities
+.position-relative
+  position: relative !important
+
+.position-absolute
+  position: absolute !important
+
+.position-fixed
+  position: fixed !important
+
+.position-sticky
+  position: sticky !important
+
+.position-static
+  position: static !important
+
+// Float Utilities
+.float-left
+  float: left !important
+
+.float-right
+  float: right !important
+
+.float-none
+  float: none !important
+
+// Clear Utilities
+.clear-left
+  clear: left !important
+
+.clear-right
+  clear: right !important
+
+.clear-both
+  clear: both !important
+
+.clear-none
+  clear: none !important
+
+// Vertical Align Utilities
+.align-baseline
+  vertical-align: baseline !important
+
+.align-top
+  vertical-align: top !important
+
+.align-middle
+  vertical-align: middle !important
+
+.align-bottom
+  vertical-align: bottom !important
+
+.align-text-bottom
+  vertical-align: text-bottom !important
+
+.align-text-top
+  vertical-align: text-top !important
+
+.align-sub
+  vertical-align: sub !important
+
+.align-super
+  vertical-align: super !important
+
+// Additional Sizing Utilities
+.w-25
+  width: 25% !important
+
+.w-50
+  width: 50% !important
+
+.w-75
+  width: 75% !important
+
+.w-100
+  width: 100% !important
+
+.h-25
+  height: 25% !important
+
+.h-50
+  height: 50% !important
+
+.h-75
+  height: 75% !important
+
+.h-100
+  height: 100% !important
+
+// Additional Spacing Utilities (with important)
+.p-0
+  padding: 0 !important
+
+.m-0
+  margin: 0 !important
+
+// Box Model Utilities
+.box-border
+  box-sizing: border-box !important
+
+.box-content
+  box-sizing: content-box !important
+
+// List Style Utilities
+.list-inside
+  list-style-position: inside !important
+
+.list-outside
+  list-style-position: outside !important
+
+// Table Utilities
+.table
+  display: table !important
+
+.table-caption
+  display: table-caption !important
+
+.table-cell
+  display: table-cell !important
+
+.table-column
+  display: table-column !important
+
+.table-column-group
+  display: table-column-group !important
+
+.table-footer-group
+  display: table-footer-group !important
+
+.table-header-group
+  display: table-header-group !important
+
+.table-row
+  display: table-row !important
+
+.table-row-group
+  display: table-row-group !important
+
+// Border Style Utilities
+.border-solid
+  border-style: solid !important
+
+.border-dashed
+  border-style: dashed !important
+
+.border-dotted
+  border-style: dotted !important
+
+.border-double
+  border-style: double !important
+
+.border-none
+  border-style: none !important
+
+// Text Decoration Utilities
+.underline
+  text-decoration: underline !important
+
+.line-through
+  text-decoration: line-through !important
+
+.no-underline
+  text-decoration: none !important
+
+.overline
+  text-decoration: overline !important
+
+// Font Style Utilities
+.italic
+  font-style: italic !important
+
+.not-italic
+  font-style: normal !important
+
+// Font Variant Utilities
+.normal-nums
+  font-variant-numeric: normal !important
+
+.ordinal
+  font-variant-numeric: ordinal !important
+
+.slashed-zero
+  font-variant-numeric: slashed-zero !important
+
+.lining-nums
+  font-variant-numeric: lining-nums !important
+
+.oldstyle-nums
+  font-variant-numeric: oldstyle-nums !important
+
+.proportional-nums
+  font-variant-numeric: proportional-nums !important
+
+.tabular-nums
+  font-variant-numeric: tabular-nums !important
+
+// Letter Spacing
+.tracking-tighter
+  letter-spacing: -0.05em !important
+
+.tracking-tight
+  letter-spacing: -0.025em !important
+
+.tracking-normal
+  letter-spacing: 0em !important
+
+.tracking-wide
+  letter-spacing: 0.025em !important
+
+.tracking-wider
+  letter-spacing: 0.05em !important
+
+.tracking-widest
+  letter-spacing: 0.1em !important
+
+// Word Spacing
+.word-spacing-normal
+  word-spacing: normal !important
+
+.word-spacing-wide
+  word-spacing: 0.1em !important
+
+.word-spacing-wider
+  word-spacing: 0.2em !important
+
+// Additional Interaction Utilities
+.resize-none
+  resize: none !important
+
+.resize-y
+  resize: vertical !important
+
+.resize-x
+  resize: horizontal !important
+
+.resize
+  resize: both !important
+
+// Appearance Utilities
+.appearance-none
+  appearance: none !important
+
+.appearance-auto
+  appearance: auto !important
+
+// Outline Utilities
+.outline-none
+  outline: 2px solid transparent !important
+  outline-offset: 2px !important
+
+.outline-white
+  outline: 2px solid white !important
+  outline-offset: 2px !important
+
+.outline-black
+  outline: 2px solid black !important
+  outline-offset: 2px !important
+
+.outline-primary
+  outline: 2px solid $color-primary !important
+  outline-offset: 2px !important
+
+// Ring Utilities (Modern Focus Rings)
+.ring
+  box-shadow: 0 0 0 3px rgba($color-primary, 0.5) !important
+
+.ring-primary
+  box-shadow: 0 0 0 3px rgba($color-primary, 0.5) !important
+
+.ring-success
+  box-shadow: 0 0 0 3px rgba($color-success, 0.5) !important
+
+.ring-warning
+  box-shadow: 0 0 0 3px rgba($color-warning, 0.5) !important
+
+.ring-error
+  box-shadow: 0 0 0 3px rgba($color-error, 0.5) !important
+
+// Modern Backdrop Utilities
+.backdrop-blur-sm
+  backdrop-filter: blur(4px) !important
+
+.backdrop-blur
+  backdrop-filter: blur(8px) !important
+
+.backdrop-blur-md
+  backdrop-filter: blur(12px) !important
+
+.backdrop-blur-lg
+  backdrop-filter: blur(16px) !important
+
+.backdrop-blur-xl
+  backdrop-filter: blur(24px) !important
+
+.backdrop-brightness-50
+  backdrop-filter: brightness(0.5) !important
+
+.backdrop-brightness-75
+  backdrop-filter: brightness(0.75) !important
+
+.backdrop-brightness-100
+  backdrop-filter: brightness(1) !important
+
+.backdrop-brightness-125
+  backdrop-filter: brightness(1.25) !important
+
+.backdrop-brightness-150
+  backdrop-filter: brightness(1.5) !important
+
+.backdrop-contrast-50
+  backdrop-filter: contrast(0.5) !important
+
+.backdrop-contrast-75
+  backdrop-filter: contrast(0.75) !important
+
+.backdrop-contrast-100
+  backdrop-filter: contrast(1) !important
+
+.backdrop-contrast-125
+  backdrop-filter: contrast(1.25) !important
+
+.backdrop-contrast-150
+  backdrop-filter: contrast(1.5) !important
+
+.backdrop-grayscale
+  backdrop-filter: grayscale(100%) !important
+
+.backdrop-grayscale-0
+  backdrop-filter: grayscale(0) !important
+
+.backdrop-invert
+  backdrop-filter: invert(100%) !important
+
+.backdrop-invert-0
+  backdrop-filter: invert(0) !important
+
+.backdrop-opacity-50
+  backdrop-filter: opacity(0.5) !important
+
+.backdrop-opacity-75
+  backdrop-filter: opacity(0.75) !important
+
+.backdrop-opacity-100
+  backdrop-filter: opacity(1) !important
+
+.backdrop-saturate-50
+  backdrop-filter: saturate(0.5) !important
+
+.backdrop-saturate-100
+  backdrop-filter: saturate(1) !important
+
+.backdrop-saturate-150
+  backdrop-filter: saturate(1.5) !important
+
+.backdrop-saturate-200
+  backdrop-filter: saturate(2) !important
+
+.backdrop-sepia
+  backdrop-filter: sepia(100%) !important
+
+.backdrop-sepia-0
+  backdrop-filter: sepia(0) !important
+
+// Filter Utilities
+.blur-none
+  filter: blur(0) !important
+
+.blur-sm
+  filter: blur(4px) !important
+
+.blur
+  filter: blur(8px) !important
+
+.blur-md
+  filter: blur(12px) !important
+
+.blur-lg
+  filter: blur(16px) !important
+
+.blur-xl
+  filter: blur(24px) !important
+
+.brightness-0
+  filter: brightness(0) !important
+
+.brightness-50
+  filter: brightness(0.5) !important
+
+.brightness-75
+  filter: brightness(0.75) !important
+
+.brightness-90
+  filter: brightness(0.9) !important
+
+.brightness-95
+  filter: brightness(0.95) !important
+
+.brightness-100
+  filter: brightness(1) !important
+
+.brightness-105
+  filter: brightness(1.05) !important
+
+.brightness-110
+  filter: brightness(1.1) !important
+
+.brightness-125
+  filter: brightness(1.25) !important
+
+.brightness-150
+  filter: brightness(1.5) !important
+
+.brightness-200
+  filter: brightness(2) !important
+
+.contrast-0
+  filter: contrast(0) !important
+
+.contrast-50
+  filter: contrast(0.5) !important
+
+.contrast-75
+  filter: contrast(0.75) !important
+
+.contrast-100
+  filter: contrast(1) !important
+
+.contrast-125
+  filter: contrast(1.25) !important
+
+.contrast-150
+  filter: contrast(1.5) !important
+
+.contrast-200
+  filter: contrast(2) !important
+
+.drop-shadow-sm
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05)) !important
+
+.drop-shadow
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.06)) !important
+
+.drop-shadow-md
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.06)) !important
+
+.drop-shadow-lg
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1)) !important
+
+.drop-shadow-xl
+  filter: drop-shadow(0 20px 13px rgba(0, 0, 0, 0.03)) drop-shadow(0 8px 5px rgba(0, 0, 0, 0.08)) !important
+
+.drop-shadow-2xl
+  filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.15)) !important
+
+.drop-shadow-none
+  filter: drop-shadow(0 0 #0000) !important
+
+.grayscale-0
+  filter: grayscale(0) !important
+
+.grayscale
+  filter: grayscale(100%) !important
+
+.hue-rotate-0
+  filter: hue-rotate(0deg) !important
+
+.hue-rotate-15
+  filter: hue-rotate(15deg) !important
+
+.hue-rotate-30
+  filter: hue-rotate(30deg) !important
+
+.hue-rotate-60
+  filter: hue-rotate(60deg) !important
+
+.hue-rotate-90
+  filter: hue-rotate(90deg) !important
+
+.hue-rotate-180
+  filter: hue-rotate(180deg) !important
+
+.invert-0
+  filter: invert(0) !important
+
+.invert
+  filter: invert(100%) !important
+
+.saturate-0
+  filter: saturate(0) !important
+
+.saturate-50
+  filter: saturate(0.5) !important
+
+.saturate-100
+  filter: saturate(1) !important
+
+.saturate-150
+  filter: saturate(1.5) !important
+
+.saturate-200
+  filter: saturate(2) !important
+
+.sepia-0
+  filter: sepia(0) !important
+
+.sepia
+  filter: sepia(100%) !important
+
+// Modern Layout Utilities
+.place-content-center
+  place-content: center !important
+
+.place-content-start
+  place-content: start !important
+
+.place-content-end
+  place-content: end !important
+
+.place-content-between
+  place-content: space-between !important
+
+.place-content-around
+  place-content: space-around !important
+
+.place-content-evenly
+  place-content: space-evenly !important
+
+.place-content-stretch
+  place-content: stretch !important
+
+.place-items-start
+  place-items: start !important
+
+.place-items-end
+  place-items: end !important
+
+.place-items-center
+  place-items: center !important
+
+.place-items-stretch
+  place-items: stretch !important
+
+.place-self-auto
+  place-self: auto !important
+
+.place-self-start
+  place-self: start !important
+
+.place-self-end
+  place-self: end !important
+
+.place-self-center
+  place-self: center !important
+
+.place-self-stretch
+  place-self: stretch !important
+
+// Additional Responsive Utilities
+@include mobile-only
+  .mobile-hidden
+    display: none !important
+
+@include tablet-up
+  .tablet-visible
+    display: block !important
+
+@include laptop-up
+  .laptop-visible
+    display: block !important
+
+@include desktop-up
+  .desktop-visible
+    display: block !important
+
+// Will Change Utilities (Performance)
+.will-change-auto
+  will-change: auto !important
+
+.will-change-scroll
+  will-change: scroll-position !important
+
+.will-change-contents
+  will-change: contents !important
+
+.will-change-transform
+  will-change: transform !important

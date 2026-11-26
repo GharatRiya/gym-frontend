@@ -1,0 +1,754 @@
+// Import modular SASS system - includes all variables, mixins, utilities
+@use '../../../styles/_all' as *
+
+// =============================================================================
+// HOME PAGE COMPONENT - Modern, Responsive, Theme-aware
+// =============================================================================
+
+.home-page
+  position: relative
+  background: $surface-primary
+  min-height: 100vh
+  overflow-x: hidden
+  
+  // Page-level animations
+  &.animate-load
+    animation: fadeIn 800ms ease-out
+
+// =============================================================================
+// HERO SECTION - Full viewport with gradient background
+// =============================================================================
+
+.hero-section
+  position: relative
+  min-height: 100vh
+  display: flex
+  align-items: center
+  overflow: hidden
+  background: linear-gradient(135deg, 
+    rgba($color-primary, 0.95) 0%, 
+    rgba($color-secondary, 0.9) 100%)
+  color: white
+  
+  @include mobile-only
+    min-height: 80vh
+    @include padding-y-lg
+    
+  // Background pattern overlay
+  &::before
+    content: ''
+    position: absolute
+    inset: 0
+    background-image: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 1px, transparent 1px)
+    background-size: 40px 40px
+    opacity: 0.3
+    pointer-events: none
+
+.hero-container
+  position: relative
+  z-index: 2
+  max-width: 1200px
+  margin: 0 auto
+  @include padding-x-lg
+  width: 100%
+
+.hero-content
+  display: grid
+  grid-template-columns: 1fr 1fr
+  @include gap-xl
+  align-items: center
+  
+  @include tablet-down
+    grid-template-columns: 1fr
+    text-align: center
+    @include gap-lg
+
+.hero-text
+  display: flex
+  flex-direction: column
+  @include gap-md
+  
+  @include mobile-only
+    order: 1
+
+.hero-badge
+  display: inline-flex
+  align-items: center
+  @include gap-xs
+  @include padding-sm
+  @include padding-x-md
+  background: rgba(255, 255, 255, 0.15)
+  border: 1px solid rgba(255, 255, 255, 0.25)
+  border-radius: $border-radius-full
+  font-size: $font-size-sm
+  font-weight: $font-weight-medium
+  width: fit-content
+  backdrop-filter: blur(10px)
+  
+  @include mobile-only
+    margin: 0 auto
+    
+  .badge-icon
+    font-size: 16px
+
+.hero-title
+  font-size: clamp(2.5rem, 5vw, 4rem)
+  font-weight: $font-weight-bold
+  @include margin-y-md
+  line-height: 1.1
+  margin: 0
+
+.hero-subtitle
+  font-size: clamp(1.2rem, 3vw, 1.8rem)
+  font-weight: $font-weight-medium
+  @include margin-y-md
+  opacity: 0.95
+  line-height: 1.3
+  margin: 0
+
+.hero-description
+  font-size: clamp(1rem, 2vw, 1.2rem)
+  @include margin-y-lg
+  opacity: 0.85
+  line-height: 1.6
+  max-width: 500px
+  margin: 0
+  
+  @include tablet-down
+    margin: 0 auto
+
+.hero-actions
+  display: flex
+  @include gap-md
+  flex-wrap: wrap
+  @include margin-top-xl
+  
+  @include tablet-down
+    justify-content: center
+    
+  @include mobile-only
+    flex-direction: column
+    align-items: center
+
+.hero-primary-btn,
+.hero-secondary-btn
+  @include padding-lg
+  font-size: 1.1rem
+  font-weight: $font-weight-medium
+  border-radius: $border-radius-md
+  min-width: 180px
+  transition: all $transition-normal
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  @include gap-sm
+  
+  &:hover
+    transform: translateY(-2px)
+    box-shadow: $shadow-lg
+
+.hero-primary-btn
+  background: white
+  color: $color-primary
+  border: 2px solid white
+  
+  &:hover
+    background: rgba(255, 255, 255, 0.95)
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3)
+
+.hero-secondary-btn
+  background: transparent
+  color: white
+  border: 2px solid rgba(255, 255, 255, 0.5)
+  
+  &:hover
+    background: rgba(255, 255, 255, 0.1)
+    border-color: white
+
+.hero-image
+  display: flex
+  align-items: center
+  justify-content: center
+  position: relative
+  
+  @include mobile-only
+    order: 0
+    @include margin-bottom-lg
+
+.hero-img
+  max-width: 100%
+  height: auto
+  max-height: 450px
+  border-radius: $border-radius-lg
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3)
+  transition: transform $transition-normal
+  
+  &:hover
+    transform: translateY(-8px) scale(1.02)
+
+// =============================================================================
+// STATS SECTION - Achievement metrics
+// =============================================================================
+
+.stats-section
+  background: $surface-secondary
+  @include padding-y-xl
+  border-bottom: 1px solid $border-primary
+
+.stats-container
+  max-width: 1200px
+  margin: 0 auto
+  @include padding-x-lg
+
+.stats-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+  @include gap-lg
+  
+  @include mobile-only
+    grid-template-columns: repeat(2, 1fr)
+    @include gap-md
+
+.stat-item
+  background: $surface-primary
+  @include padding-xl
+  border-radius: $border-radius-lg
+  text-align: center
+  box-shadow: $shadow-sm
+  transition: all $transition-normal
+  border: 1px solid $border-secondary
+  
+  &:hover
+    transform: translateY(-5px)
+    box-shadow: $shadow-md
+    border-color: $color-primary
+
+.stat-icon
+  color: $color-primary
+  font-size: 3rem
+  @include margin-bottom-md
+  
+  @include mobile-only
+    font-size: 2.5rem
+
+.stat-value
+  font-size: 2.5rem
+  font-weight: $font-weight-bold
+  color: $text-primary
+  @include margin-bottom-sm
+  
+  @include mobile-only
+    font-size: 2rem
+
+.stat-label
+  color: $text-secondary
+  font-size: 1.1rem
+  font-weight: $font-weight-medium
+
+// =============================================================================
+// SERVICES SECTION - Service offerings grid
+// =============================================================================
+
+.services-section
+  @include padding-y-xxl
+  background: $surface-primary
+
+.services-container
+  max-width: 1200px
+  margin: 0 auto
+  @include padding-x-lg
+
+.section-header
+  text-align: center
+  @include margin-bottom-xxl
+  max-width: 600px
+  margin-left: auto
+  margin-right: auto
+
+.section-title
+  font-size: clamp(2rem, 4vw, 2.8rem)
+  font-weight: $font-weight-bold
+  color: $text-primary
+  @include margin-bottom-md
+
+.section-subtitle
+  font-size: 1.2rem
+  color: $text-secondary
+  line-height: 1.6
+
+.services-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr))
+  @include gap-xl
+  
+  @include mobile-only
+    grid-template-columns: 1fr
+    @include gap-lg
+
+.service-card
+  background: $surface-primary
+  border: 1px solid $border-secondary
+  border-radius: $border-radius-lg
+  overflow: hidden
+  transition: all $transition-normal
+  height: 100%
+  display: flex
+  flex-direction: column
+  
+  &:hover
+    transform: translateY(-8px)
+    box-shadow: $shadow-lg
+    border-color: $color-primary
+
+.service-header
+  background: linear-gradient(135deg, $color-primary, rgba($color-primary, 0.8))
+  color: white
+  @include padding-lg
+  position: relative
+  
+  &::after
+    content: ''
+    position: absolute
+    bottom: 0
+    left: 0
+    right: 0
+    height: 3px
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent)
+
+.service-icon-wrapper
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 60px
+  height: 60px
+  background: rgba(255, 255, 255, 0.2)
+  border-radius: 50%
+  @include margin-bottom-md
+  backdrop-filter: blur(10px)
+
+.service-icon
+  font-size: 2rem
+  color: white
+
+.service-title
+  font-size: 1.4rem
+  font-weight: $font-weight-semibold
+  line-height: 1.3
+  margin: 0
+
+.service-content
+  @include padding-lg
+  flex: 1
+  display: flex
+  flex-direction: column
+
+.service-description
+  @include margin-bottom-lg
+  color: $text-secondary
+  line-height: 1.6
+  flex: 1
+
+.service-features
+  list-style: none
+  padding: 0
+  margin: 0
+  display: flex
+  flex-direction: column
+  @include gap-sm
+
+.service-feature
+  display: flex
+  align-items: center
+  @include gap-sm
+  color: $text-secondary
+  
+  .feature-icon
+    color: $color-success
+    font-size: 18px
+    flex-shrink: 0
+
+.service-actions
+  @include padding-lg
+  padding-top: 0
+  
+  .service-btn
+    width: 100%
+    @include padding-md
+    font-weight: $font-weight-medium
+    border-radius: $border-radius-sm
+    transition: all $transition-normal
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    @include gap-sm
+
+// =============================================================================
+// TESTIMONIALS SECTION - Client feedback
+// =============================================================================
+
+.testimonials-section
+  background: $surface-secondary
+  @include padding-y-xxl
+
+.testimonials-container
+  max-width: 1200px
+  margin: 0 auto
+  @include padding-x-lg
+
+.testimonials-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr))
+  @include gap-xl
+  
+  @include mobile-only
+    grid-template-columns: 1fr
+    @include gap-lg
+
+.testimonial-card
+  background: $surface-primary
+  border-radius: $border-radius-lg
+  box-shadow: $shadow-sm
+  transition: all $transition-normal
+  border: 1px solid $border-secondary
+  @include padding-xl
+  position: relative
+  
+  &:hover
+    transform: translateY(-5px)
+    box-shadow: $shadow-md
+    
+  &::before
+    content: '"'
+    font-size: 4rem
+    color: $color-primary
+    opacity: 0.2
+    position: absolute
+    top: 10px
+    left: 20px
+    line-height: 1
+    font-family: Georgia, serif
+
+.testimonial-rating
+  display: flex
+  @include gap-xs
+  @include margin-bottom-md
+
+.star
+  color: $color-warning
+  font-size: 1.2rem
+  
+  &:not(.filled)
+    color: $border-secondary
+
+.testimonial-content
+  font-style: italic
+  color: $text-secondary
+  line-height: 1.7
+  @include margin-bottom-lg
+  font-size: 1.1rem
+  position: relative
+  z-index: 1
+
+.testimonial-author
+  display: flex
+  align-items: center
+  @include gap-md
+
+.author-avatar
+  width: 60px
+  height: 60px
+  border-radius: 50%
+  overflow: hidden
+  flex-shrink: 0
+  background: $color-primary
+  display: flex
+  align-items: center
+  justify-content: center
+  
+  img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    
+  &:not(:has(img))
+    background: linear-gradient(135deg, $color-primary, $color-secondary)
+    color: white
+    font-size: 1.5rem
+    font-weight: $font-weight-bold
+
+.author-info
+  flex: 1
+
+.author-name
+  font-weight: $font-weight-semibold
+  color: $text-primary
+  @include margin-bottom-xs
+
+.author-position
+  color: $text-secondary
+  font-size: 0.9rem
+
+// =============================================================================
+// CTA SECTION - Call to action
+// =============================================================================
+
+.cta-section
+  background: linear-gradient(135deg, $color-primary 0%, rgba($color-secondary, 0.9) 100%)
+  color: white
+  @include padding-y-xxl
+  text-align: center
+  position: relative
+  overflow: hidden
+  
+  &::before
+    content: ''
+    position: absolute
+    inset: 0
+    background-image: radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.1) 1px, transparent 1px)
+    background-size: 30px 30px
+    opacity: 0.4
+
+.cta-container
+  max-width: 800px
+  margin: 0 auto
+  @include padding-x-lg
+  position: relative
+  z-index: 2
+
+.cta-title
+  font-size: clamp(2rem, 4vw, 2.8rem)
+  font-weight: $font-weight-bold
+  @include margin-bottom-md
+
+.cta-subtitle
+  font-size: 1.3rem
+  @include margin-bottom-xl
+  opacity: 0.95
+  line-height: 1.6
+
+.cta-actions
+  display: flex
+  @include gap-md
+  justify-content: center
+  flex-wrap: wrap
+  
+  @include mobile-only
+    flex-direction: column
+    align-items: center
+
+.cta-primary-btn,
+.cta-secondary-btn
+  @include padding-lg
+  font-size: 1.1rem
+  font-weight: $font-weight-medium
+  border-radius: $border-radius-md
+  min-width: 200px
+  transition: all $transition-normal
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  @include gap-sm
+
+.cta-primary-btn
+  background: white
+  color: $color-primary
+  border: 2px solid white
+  
+  &:hover
+    background: rgba(255, 255, 255, 0.95)
+    transform: translateY(-2px)
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3)
+
+.cta-secondary-btn
+  background: transparent
+  color: white
+  border: 2px solid rgba(255, 255, 255, 0.5)
+  
+  &:hover
+    background: rgba(255, 255, 255, 0.1)
+    border-color: white
+    transform: translateY(-2px)
+
+// =============================================================================
+// ANIMATIONS - Enhanced interactive animations
+// =============================================================================
+
+// Page entrance animation
+@keyframes fadeIn
+  from
+    opacity: 0
+    transform: translateY(20px)
+  to
+    opacity: 1
+    transform: translateY(0)
+
+// Hero elements entrance with stagger
+.hero-text > *
+  animation: slideInLeft 800ms ease-out both
+  
+  &:nth-child(1) 
+    animation-delay: 100ms
+  &:nth-child(2) 
+    animation-delay: 200ms
+  &:nth-child(3) 
+    animation-delay: 300ms
+  &:nth-child(4) 
+    animation-delay: 400ms
+
+@keyframes slideInLeft
+  from
+    opacity: 0
+    transform: translateX(-30px)
+  to
+    opacity: 1
+    transform: translateX(0)
+
+// Floating animation for hero image
+.hero-img
+  animation: floating 6s ease-in-out infinite
+
+@keyframes floating
+  0%, 100%
+    transform: translateY(0px)
+  50%
+    transform: translateY(-10px)
+
+// Stats counter animation on scroll
+.stat-item
+  &.animate-on-scroll
+    .stat-value
+      animation: counterUp 1s ease-out
+
+@keyframes counterUp
+  from
+    opacity: 0
+    transform: scale(0.8)
+  to
+    opacity: 1
+    transform: scale(1)
+
+// Service cards hover animations
+.service-card
+  &:hover .service-icon
+    animation: bounceIn 0.6s ease-out
+    
+@keyframes bounceIn
+  0%
+    transform: scale(0.3)
+  50%
+    transform: scale(1.05)
+  70%
+    transform: scale(0.9)
+  100%
+    transform: scale(1)
+
+// Button hover effects
+.hero-primary-btn,
+.cta-primary-btn
+  &:hover
+    animation: pulse 1s infinite
+
+@keyframes pulse
+  0%
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4)
+  70%
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0)
+  100%
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0)
+
+// =============================================================================
+// RESPONSIVE DESIGN - Mobile-first approach
+// =============================================================================
+
+@include mobile-only
+  .hero-title
+    font-size: 2.5rem
+    
+  .hero-subtitle  
+    font-size: 1.2rem
+    
+  .section-title
+    font-size: 2rem
+    
+  .stat-item
+    @include padding-lg
+    
+  .stat-value
+    font-size: 2rem
+    
+  .service-card,
+  .testimonial-card
+    @include margin-bottom-lg
+    
+  .services-grid,
+  .testimonials-grid
+    @include gap-lg
+
+@include tablet-only
+  .services-grid
+    grid-template-columns: repeat(2, 1fr)
+    
+  .testimonials-grid  
+    grid-template-columns: repeat(2, 1fr)
+
+// =============================================================================
+// THEME SUPPORT - Dark mode compatibility
+// =============================================================================
+
+[data-theme="dark"]
+  .stats-section
+    background: rgba($surface-secondary, 0.5)
+    
+  .testimonials-section
+    background: rgba($surface-secondary, 0.3)
+    
+  .service-card,
+  .testimonial-card
+    background: rgba($surface-primary, 0.8)
+    border-color: rgba($border-secondary, 0.5)
+    
+    &:hover
+      border-color: $color-primary
+
+// =============================================================================
+// ACCESSIBILITY - Enhanced accessibility support
+// =============================================================================
+
+// Focus management
+.service-card,
+.testimonial-card,
+.hero-primary-btn,
+.hero-secondary-btn,
+.cta-primary-btn,
+.cta-secondary-btn
+  &:focus
+    outline: 2px solid $color-primary
+    outline-offset: 2px
+
+// High contrast support
+@media (prefers-contrast: high)
+  .hero-badge,
+  .service-card,
+  .testimonial-card
+    border-width: 2px
+    
+  .service-card:hover,
+  .testimonial-card:hover
+    border-color: $color-primary
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce)
+  *,
+  *::before,
+  *::after
+    animation-duration: 0.01ms !important
+    animation-iteration-count: 1 !important
+    transition-duration: 0.01ms !important
+    
+  .hero-img
+    animation: none
+    
+  .service-card:hover,
+  .testimonial-card:hover,
+  .stat-item:hover
+    transform: none

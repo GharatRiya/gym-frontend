@@ -1,0 +1,109 @@
+<nav class="modern-navbar" [class.navbar-scrolled]="isScrolled">
+    <div class="navbar-container">
+        <!-- Smart Brand Section -->
+        <div class="navbar-brand animate-load slidefadein-left-load">
+            <a [routerLink]="'/home'" class="brand-link">
+                <div class="brand-icon">
+                    <mat-icon class="brand-logo-icon">rocket_launch</mat-icon>
+                </div>
+                <span class="brand-text">{{ translateKey('NAVBAR.BRAND_NAME') }}</span>
+                <div class="brand-badge">SMART</div>
+            </a>
+        </div>
+
+        <!-- Modern Desktop Navigation -->
+        <div class="navbar-nav desktop-nav">
+            <ul class="nav-list">
+                <li
+                    *ngFor="let item of navigationItems; trackBy: trackByRoute; index as i"
+                    class="nav-item animate-view slidedown-view"
+                    [style.animation-delay.ms]="(i + 1) * 100"
+                >
+                    <a
+                        [routerLink]="item.route"
+                        routerLinkActive="active"
+                        class="nav-link"
+                        (click)="closeMenu()"
+                    >
+                        <div class="nav-link-content">
+                            <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+                            <span class="nav-text">{{ translateKey(item.label) }}</span>
+                            <div class="nav-indicator"></div>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Smart Action Buttons -->
+        <div class="navbar-actions animate-load slidefadein-right-load">
+            <button mat-stroked-button class="action-btn login-btn" [routerLink]="'/login'">
+                <mat-icon>login</mat-icon>
+                <span>{{ translateKey('NAVBAR.LOGIN') }}</span>
+            </button>
+
+            <button mat-raised-button class="action-btn primary-btn" [routerLink]="'/registration'">
+                <mat-icon>person_add</mat-icon>
+                <span>{{ translateKey('NAVBAR.REGISTER') }}</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+
+        <!-- Smart Mobile Menu Toggle -->
+        <button
+            mat-icon-button
+            class="mobile-menu-toggle"
+            (click)="toggleMenu()"
+            [attr.aria-label]="'NAVBAR.MENU_TOGGLE' | translate"
+            [attr.aria-expanded]="isMenuOpen"
+        >
+            <div class="menu-icon-wrapper">
+                <mat-icon [class.rotate-icon]="isMenuOpen">
+                    {{ isMenuOpen ? 'close' : 'menu' }}
+                </mat-icon>
+            </div>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" [class.visible]="isMenuOpen">
+    <div class="mobile-menu-content">
+        <ul class="mobile-nav-list">
+            <li *ngFor="let item of navigationItems; trackBy: trackByRoute" class="mobile-nav-item">
+                <a
+                    [routerLink]="item.route"
+                    routerLinkActive="active"
+                    class="mobile-nav-link"
+                    (click)="closeMenu()"
+                >
+                    <mat-icon>{{ item.icon }}</mat-icon>
+                    <span>{{ translateKey(item.label) }}</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="mobile-actions">
+            <button
+                mat-stroked-button
+                class="mobile-action-btn"
+                [routerLink]="'/login'"
+                (click)="closeMenu()"
+            >
+                <mat-icon>login</mat-icon>
+                <span>{{ translateKey('NAVBAR.LOGIN') }}</span>
+            </button>
+
+            <button
+                mat-raised-button
+                color="primary"
+                class="mobile-action-btn"
+                [routerLink]="'/registration'"
+                (click)="closeMenu()"
+            >
+                <mat-icon>person_add</mat-icon>
+                <span>{{ translateKey('NAVBAR.REGISTER') }}</span>
+            </button>
+        </div>
+    </div>
+</div>

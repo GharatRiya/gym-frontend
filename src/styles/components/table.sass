@@ -1,0 +1,713 @@
+// =============================================================================
+// FILE: table.sass
+// DESCRIPTION: Table component styles with responsive behavior, sorting,
+//              filtering, and comprehensive theming support
+// =============================================================================
+
+@use '../_all' as *
+
+// =============================================================================
+// 1. BASE TABLE STYLES
+// =============================================================================
+
+.table
+  width: 100%
+  margin-bottom: $spacing-lg
+  background: $bg-primary
+  border-collapse: separate
+  border-spacing: 0
+  border-radius: $border-radius-md
+  overflow: hidden
+  box-shadow: $shadow-sm
+  
+  // Base cell styling
+  th,
+  td
+    @include padding-y-md
+    @include padding-x-lg
+    vertical-align: top
+    border-bottom: 1px solid $border-primary
+    @include text-align-start
+    font-size: $font-size-sm
+    line-height: $line-height-normal
+    
+    @include mobile-only
+      @include padding-y-sm
+      @include padding-x-md
+      font-size: $font-size-xs
+  
+  // Header styling
+  thead
+    th
+      background: $bg-secondary
+      color: $text-grey
+      font-weight: $font-weight-semibold
+      border-bottom: 2px solid $border-primary
+      position: sticky
+      top: 0
+      z-index: $z-sticky
+      
+      &:first-child
+        @include border-start-radius($border-radius-md)
+        
+      &:last-child
+        @include border-end-radius($border-radius-md)
+  
+  // Body styling
+  tbody
+    tr
+      transition: $transition-normal
+      
+      &:last-child
+        td
+          border-bottom: none
+          
+          &:first-child
+            @include border-start-radius(0 0 $border-radius-md 0)
+            
+          &:last-child
+            @include border-end-radius(0 0 0 $border-radius-md)
+  
+  // Footer styling
+  tfoot
+    th,
+    td
+      background: $table-foot-bg
+      color: $table-foot-text
+      font-weight: $font-weight-medium
+      border-top: 2px solid $table-border
+      border-bottom: none
+
+// =============================================================================
+// 2. TABLE SIZES
+// =============================================================================
+
+.table-sm
+  th,
+  td
+    @include padding-y-sm
+    @include padding-x-md
+    font-size: $font-size-xs
+    
+    @include mobile-only
+      @include padding-y-xs
+      @include padding-x-sm
+
+.table-lg
+  th,
+  td
+    @include padding-y-lg
+    @include padding-x-xl
+    font-size: $font-size-base
+    
+    @include mobile-only
+      @include padding-y-md
+      @include padding-x-lg
+
+// =============================================================================
+// 3. TABLE VARIANTS
+// =============================================================================
+
+.table-bordered
+  border: 1px solid $table-border
+  
+  th,
+  td
+    border: 1px solid $table-border
+
+.table-borderless
+  th,
+  td
+    border: none
+
+.table-striped
+  tbody
+    tr:nth-of-type(odd)
+      background: $table-striped-bg
+
+.table-hover
+  tbody
+    tr:hover
+      background: $table-hover-bg
+      cursor: pointer
+      transform: translateY(-1px)
+      box-shadow: $shadow-sm
+
+.table-dark
+  background: $table-dark-bg
+  color: $table-dark-text
+  
+  th,
+  td
+    border-color: $table-dark-border
+    
+  thead th
+    background: $table-dark-head-bg
+    color: $table-dark-head-text
+    
+  tbody tr:hover
+    background: $table-dark-hover-bg
+
+.table-light
+  background: $table-light-bg
+  color: $table-light-text
+  
+  th,
+  td
+    border-color: $table-light-border
+    
+  thead th
+    background: $table-light-head-bg
+    color: $table-light-head-text
+
+// =============================================================================
+// 4. TABLE HEADER VARIANTS
+// =============================================================================
+
+.table-head
+  th
+    background: $table-head-bg
+    color: $table-head-text
+    
+.table-head-dark
+  th
+    background: $table-dark-head-bg
+    color: $table-dark-head-text
+    
+.table-head-light
+  th
+    background: $table-light-head-bg
+    color: $table-light-head-text
+
+// =============================================================================
+// 5. ROW STATES & VARIANTS
+// =============================================================================
+
+.table-row
+  // Base row class - extends default tr styles
+
+.row-active
+  background: rgba($color-primary, 0.1) !important
+  color: $color-primary
+  font-weight: $font-weight-medium
+
+.row-selected
+  background: rgba($color-primary, 0.15) !important
+  border-left: 4px solid $color-primary
+  
+  @include mobile-only
+    border-left-width: 2px
+
+.row-hover
+  &:hover
+    background: $table-hover-bg
+    cursor: pointer
+
+.row-muted
+  opacity: 0.6
+  color: $text-secondary
+
+.row-success
+  background: rgba($color-success, 0.1) !important
+  border-left: 4px solid $color-success
+
+.row-warning
+  background: rgba($color-warning, 0.1) !important
+  border-left: 4px solid $color-warning
+
+.row-error, .row-danger
+  background: rgba($color-error, 0.1) !important
+  border-left: 4px solid $color-error
+
+.row-info
+  background: rgba($color-info, 0.1) !important
+  border-left: 4px solid $color-info
+
+// =============================================================================
+// 6. CELL VARIANTS
+// =============================================================================
+
+.table-cell
+  // Base cell class - extends default td styles
+
+.cell-highlight
+  background: rgba($color-primary, 0.1)
+  font-weight: $font-weight-semibold
+  color: $color-primary
+
+.cell-muted
+  color: $text-secondary
+  font-size: $font-size-xs
+
+.cell-success
+  background: rgba($color-success, 0.1)
+  color: $color-success
+  
+  &::before
+    content: "✓ "
+    font-weight: bold
+
+.cell-warning
+  background: rgba($color-warning, 0.1)
+  color: $color-warning
+  
+  &::before
+    content: "⚠ "
+    font-weight: bold
+
+.cell-error, .cell-danger
+  background: rgba($color-error, 0.1)
+  color: $color-error
+  
+  &::before
+    content: "✗ "
+    font-weight: bold
+
+.cell-info
+  background: rgba($color-info, 0.1)
+  color: $color-info
+  
+  &::before
+    content: "ℹ "
+    font-weight: bold
+
+// =============================================================================
+// 7. CELL ALIGNMENT
+// =============================================================================
+
+.text-left
+  @include text-align-start
+
+.text-center
+  text-align: center !important
+
+.text-right
+  @include text-align-end
+
+.align-top
+  vertical-align: top !important
+
+.align-middle
+  vertical-align: middle !important
+
+.align-bottom
+  vertical-align: bottom !important
+
+// =============================================================================
+// 8. RESPONSIVE TABLES
+// =============================================================================
+
+.table-responsive
+  display: block
+  width: 100%
+  overflow-x: auto
+  -webkit-overflow-scrolling: touch
+  
+  .table
+    margin-bottom: 0
+    min-width: 600px
+    
+    @include mobile-only
+      min-width: 500px
+
+// =============================================================================
+// 9. TABLE UTILITIES
+// =============================================================================
+
+.table-fixed
+  table-layout: fixed
+  
+  th,
+  td
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+.table-condensed
+  th,
+  td
+    @include padding-y-xs
+    @include padding-x-sm
+
+.table-no-wrap
+  th,
+  td
+    white-space: nowrap
+
+.table-break-words
+  th,
+  td
+    word-break: break-word
+    white-space: normal
+
+// =============================================================================
+// 10. SORTABLE TABLES
+// =============================================================================
+
+.table-sortable
+  th
+    cursor: pointer
+    user-select: none
+    position: relative
+    @include padding-end(2rem)
+    
+    &:hover
+      background: var(--color-gray-200)
+      
+    &::after
+      content: ""
+      position: absolute
+      @include end($spacing-sm)
+      top: 50%
+      transform: translateY(-50%)
+      width: 0
+      height: 0
+      border-left: 4px solid transparent
+      border-right: 4px solid transparent
+      border-bottom: 4px solid $text-secondary
+      opacity: 0.3
+      
+    &.sort-asc::after
+      border-bottom: 4px solid $color-primary
+      border-top: none
+      opacity: 1
+      
+    &.sort-desc::after
+      border-top: 4px solid $color-primary
+      border-bottom: none
+      opacity: 1
+
+// =============================================================================
+// 11. TABLE ACTIONS & CONTROLS
+// =============================================================================
+
+.table-actions
+  display: flex
+  @include gap-xs
+  align-items: center
+  
+  .btn
+    @include padding-y-xs
+    @include padding-x-sm
+    font-size: $font-size-xs
+    min-height: auto
+    min-width: auto
+    
+  @include mobile-only
+    flex-direction: column
+    @include gap-xs
+
+.table-toolbar
+  display: flex
+  justify-content: space-between
+  align-items: center
+  @include margin-bottom-md
+  @include padding-y-sm
+  @include padding-x-md
+  background: $surface-secondary
+  border-radius: $border-radius-md
+  
+  @include mobile-only
+    flex-direction: column
+    @include gap-sm
+    align-items: stretch
+    
+  &__left,
+  &__right
+    display: flex
+    @include gap-sm
+    align-items: center
+    
+    @include mobile-only
+      justify-content: center
+
+// =============================================================================
+// 12. TABLE PAGINATION
+// =============================================================================
+
+.table-pagination
+  display: flex
+  justify-content: space-between
+  align-items: center
+  @include margin-top-lg
+  @include padding-y-md
+  border-top: 1px solid $border-primary
+  
+  @include mobile-only
+    flex-direction: column
+    @include gap-sm
+    text-align: center
+    
+  &__info
+    font-size: $font-size-sm
+    color: $text-secondary
+    
+  &__controls
+    display: flex
+    @include gap-xs
+    
+    .btn
+      @include padding-y-xs
+      @include padding-x-sm
+      font-size: $font-size-xs
+
+// =============================================================================
+// 13. TABLE LOADING STATES
+// =============================================================================
+
+.table-loading
+  position: relative
+  
+  &::after
+    content: ""
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background: rgba($surface-primary, 0.8)
+    display: flex
+    align-items: center
+    justify-content: center
+    z-index: $z-modal
+    
+  &::before
+    content: "Loading..."
+    position: absolute
+    top: 50%
+    left: 50%
+    transform: translate(-50%, -50%)
+    z-index: $z-modal + 1
+    font-size: $font-size-sm
+    color: $text-secondary
+
+.table-empty
+  td
+    text-align: center !important
+    @include padding-y-xl
+    color: $text-secondary
+    font-style: italic
+    
+    &::before
+      content: "No data available"
+      font-size: $font-size-base
+
+// =============================================================================
+// 14. TABLE FILTERS
+// =============================================================================
+
+.table-filters
+  display: flex
+  flex-wrap: wrap
+  @include gap-sm
+  @include margin-bottom-md
+  @include padding-md
+  background: $surface-secondary
+  border-radius: $border-radius-md
+  
+  @include mobile-only
+    flex-direction: column
+    
+  &__item
+    display: flex
+    align-items: center
+    @include gap-xs
+    
+    label
+      font-size: $font-size-xs
+      color: $text-secondary
+      white-space: nowrap
+      
+    .form-control
+      min-width: 120px
+      font-size: $font-size-xs
+      
+      @include mobile-only
+        min-width: 100%
+
+// =============================================================================
+// 15. EXPANDABLE ROWS
+// =============================================================================
+
+.table-expandable
+  .row-expandable
+    cursor: pointer
+    
+    td:first-child
+      position: relative
+      @include padding-start(2rem)
+      
+      &::before
+        content: "▶"
+        position: absolute
+        @include start($spacing-sm)
+        top: 50%
+        transform: translateY(-50%)
+        transition: $transition-normal
+        color: $text-secondary
+        
+    &.expanded
+      td:first-child::before
+        transform: translateY(-50%) rotate(90deg)
+        
+  .row-expanded-content
+    td
+      @include padding-y-lg
+      background: $surface-secondary
+      border-top: 1px solid $border-primary
+
+// =============================================================================
+// 16. TABLE SELECTION
+// =============================================================================
+
+.table-selectable
+  .table-checkbox
+    width: 40px
+    text-align: center
+    
+    .form-check
+      margin: 0
+      @include padding-start(0)
+      
+    .form-check-input
+      position: static
+      margin: 0
+
+// =============================================================================
+// 17. MOBILE RESPONSIVE TABLES
+// =============================================================================
+
+@include mobile-only
+  .table-mobile-stack
+    thead
+      display: none
+      
+    tbody
+      tr
+        display: block
+        border: 1px solid $border-primary
+        border-radius: $border-radius-md
+        @include margin-bottom-md
+        @include padding-md
+        
+      td
+        display: block
+        border: none
+        @include padding-y-xs
+        @include padding-x-0
+        text-align: left !important
+        
+        &::before
+          content: attr(data-label) ": "
+          font-weight: $font-weight-semibold
+          color: $text-primary
+          display: inline-block
+          min-width: 100px
+
+// =============================================================================
+// 18. TABLE SCROLL CONTAINERS
+// =============================================================================
+
+.table-scroll-x
+  overflow-x: auto
+  -webkit-overflow-scrolling: touch
+  
+  .table
+    min-width: 600px
+
+.table-scroll-y
+  max-height: 400px
+  overflow-y: auto
+  
+  .table
+    margin-bottom: 0
+    
+  thead th
+    position: sticky
+    top: 0
+    z-index: $z-sticky
+
+// =============================================================================
+// 19. TABLE ANIMATIONS
+// =============================================================================
+
+.table-animate
+  tbody tr
+    opacity: 0
+    transform: translateY(10px)
+    animation: table-row-fade-in 0.3s ease-out forwards
+    
+    @for $i from 1 through 10
+      &:nth-child(#{$i})
+        animation-delay: #{$i * 0.05}s
+
+@keyframes table-row-fade-in
+  to
+    opacity: 1
+    transform: translateY(0)
+
+// =============================================================================
+// 20. ACCESSIBILITY ENHANCEMENTS
+// =============================================================================
+
+.table
+  th
+    &[aria-sort]
+      cursor: pointer
+      
+    &[aria-sort="ascending"]::after
+      content: " ↑"
+      
+    &[aria-sort="descending"]::after
+      content: " ↓"
+
+// Screen reader improvements
+.sr-table-caption
+  @extend .sr-only !optional
+
+// High contrast mode
+@media (prefers-contrast: high)
+  .table
+    border: 2px solid currentColor
+    
+    th,
+    td
+      border-width: 2px
+
+// =============================================================================
+// 21. PRINT STYLES
+// =============================================================================
+
+@media print
+  .table
+    background: white !important
+    color: black !important
+    border-collapse: collapse !important
+    box-shadow: none !important
+    
+    th,
+    td
+      background: white !important
+      color: black !important
+      border: 1px solid black !important
+      
+  .table-actions,
+  .table-toolbar,
+  .table-pagination
+    display: none !important
+
+// =============================================================================
+// 22. DARK THEME OVERRIDES
+// =============================================================================
+
+[data-theme="dark"]
+  .table-loading::after
+    background: rgba($surface-primary, 0.9)
+    
+  .table-sortable th::after
+    border-bottom-color: $text-secondary
+    
+    &.sort-asc,
+    &.sort-desc
+      border-top-color: $color-primary
+      border-bottom-color: $color-primary

@@ -1,0 +1,311 @@
+<app-page-wrapper
+    class="registration-page"
+    [state]="pageState"
+    [title]="translateKey('AUTH.REGISTRATION.TITLE')"
+    [showBreadcrumb]="false"
+>
+    <div loaded class="registration-container">
+        <mat-card
+            class="registration-card"
+            role="main"
+            [attr.aria-label]="translateKey('AUTH.REGISTRATION.CARD_LABEL')"
+        >
+            <mat-card-header class="registration-header">
+                <mat-card-title>{{
+                    translateKey('AUTH.REGISTRATION.CREATE_ACCOUNT')
+                }}</mat-card-title>
+                <mat-card-subtitle>{{
+                    translateKey('AUTH.REGISTRATION.SUBTITLE')
+                }}</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content class="registration-content">
+                <form
+                    [formGroup]="registrationForm"
+                    (ngSubmit)="onSubmit()"
+                    class="registration-form"
+                    novalidate
+                    [attr.aria-label]="translateKey('AUTH.REGISTRATION.FORM_LABEL')"
+                >
+                    <!-- Name Fields Row -->
+                    <div class="name-row">
+                        <mat-form-field appearance="outline" class="half-width">
+                            <mat-label>{{
+                                translateKey('AUTH.REGISTRATION.FIRST_NAME_LABEL')
+                            }}</mat-label>
+                            <input
+                                matInput
+                                type="text"
+                                formControlName="firstName"
+                                [placeholder]="
+                                    translateKey('AUTH.REGISTRATION.FIRST_NAME_PLACEHOLDER')
+                                "
+                                autocomplete="given-name"
+                                [attr.aria-describedby]="
+                                    registrationForm.get('firstName')?.invalid &&
+                                    registrationForm.get('firstName')?.touched
+                                        ? 'firstName-error'
+                                        : null
+                                "
+                                required
+                            />
+                            <mat-icon matPrefix>person</mat-icon>
+                            <mat-error
+                                id="firstName-error"
+                                *ngIf="registrationForm.get('firstName')?.hasError('required')"
+                            >
+                                {{ translateKey('VALIDATION.FIRST_NAME_REQUIRED') }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="registrationForm.get('firstName')?.hasError('minlength')"
+                            >
+                                {{ translateKey('VALIDATION.FIRST_NAME_MIN_LENGTH') }}
+                            </mat-error>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="half-width">
+                            <mat-label>{{
+                                translateKey('AUTH.REGISTRATION.LAST_NAME_LABEL')
+                            }}</mat-label>
+                            <input
+                                matInput
+                                type="text"
+                                formControlName="lastName"
+                                [placeholder]="
+                                    translateKey('AUTH.REGISTRATION.LAST_NAME_PLACEHOLDER')
+                                "
+                                autocomplete="family-name"
+                                [attr.aria-describedby]="
+                                    registrationForm.get('lastName')?.invalid &&
+                                    registrationForm.get('lastName')?.touched
+                                        ? 'lastName-error'
+                                        : null
+                                "
+                                required
+                            />
+                            <mat-icon matPrefix>person</mat-icon>
+                            <mat-error
+                                id="lastName-error"
+                                *ngIf="registrationForm.get('lastName')?.hasError('required')"
+                            >
+                                {{ translateKey('VALIDATION.LAST_NAME_REQUIRED') }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="registrationForm.get('lastName')?.hasError('minlength')"
+                            >
+                                {{ translateKey('VALIDATION.LAST_NAME_MIN_LENGTH') }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Email Field -->
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>{{ translateKey('AUTH.REGISTRATION.EMAIL_LABEL') }}</mat-label>
+                        <input
+                            matInput
+                            type="email"
+                            formControlName="email"
+                            [placeholder]="translateKey('AUTH.REGISTRATION.EMAIL_PLACEHOLDER')"
+                            autocomplete="email"
+                            [attr.aria-describedby]="
+                                registrationForm.get('email')?.invalid &&
+                                registrationForm.get('email')?.touched
+                                    ? 'email-error'
+                                    : null
+                            "
+                            required
+                        />
+                        <mat-icon matPrefix>email</mat-icon>
+                        <mat-error
+                            id="email-error"
+                            *ngIf="registrationForm.get('email')?.hasError('required')"
+                        >
+                            {{ translateKey('VALIDATION.EMAIL_REQUIRED') }}
+                        </mat-error>
+                        <mat-error *ngIf="registrationForm.get('email')?.hasError('email')">
+                            {{ translateKey('VALIDATION.EMAIL_INVALID') }}
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Password Field -->
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>{{
+                            translateKey('AUTH.REGISTRATION.PASSWORD_LABEL')
+                        }}</mat-label>
+                        <input
+                            matInput
+                            [type]="hidePassword ? 'password' : 'text'"
+                            formControlName="password"
+                            [placeholder]="translateKey('AUTH.REGISTRATION.PASSWORD_PLACEHOLDER')"
+                            autocomplete="new-password"
+                            [attr.aria-describedby]="
+                                registrationForm.get('password')?.invalid &&
+                                registrationForm.get('password')?.touched
+                                    ? 'password-error'
+                                    : null
+                            "
+                            required
+                        />
+                        <mat-icon matPrefix>lock</mat-icon>
+                        <button
+                            type="button"
+                            matSuffix
+                            mat-icon-button
+                            (click)="hidePassword = !hidePassword"
+                            [attr.aria-label]="
+                                translateKey(
+                                    hidePassword
+                                        ? 'AUTH.REGISTRATION.SHOW_PASSWORD'
+                                        : 'AUTH.REGISTRATION.HIDE_PASSWORD'
+                                )
+                            "
+                            [attr.aria-pressed]="!hidePassword"
+                        >
+                            <mat-icon>{{
+                                hidePassword ? 'visibility' : 'visibility_off'
+                            }}</mat-icon>
+                        </button>
+                        <mat-error
+                            id="password-error"
+                            *ngIf="registrationForm.get('password')?.hasError('required')"
+                        >
+                            {{ translateKey('VALIDATION.PASSWORD_REQUIRED') }}
+                        </mat-error>
+                        <mat-error *ngIf="registrationForm.get('password')?.hasError('minlength')">
+                            {{ translateKey('VALIDATION.PASSWORD_MIN_LENGTH_8') }}
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Confirm Password Field -->
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>{{
+                            translateKey('AUTH.REGISTRATION.CONFIRM_PASSWORD_LABEL')
+                        }}</mat-label>
+                        <input
+                            matInput
+                            [type]="hideConfirmPassword ? 'password' : 'text'"
+                            formControlName="confirmPassword"
+                            [placeholder]="
+                                translateKey('AUTH.REGISTRATION.CONFIRM_PASSWORD_PLACEHOLDER')
+                            "
+                            autocomplete="new-password"
+                            [attr.aria-describedby]="
+                                registrationForm.get('confirmPassword')?.invalid &&
+                                registrationForm.get('confirmPassword')?.touched
+                                    ? 'confirmPassword-error'
+                                    : null
+                            "
+                            required
+                        />
+                        <mat-icon matPrefix>lock</mat-icon>
+                        <button
+                            type="button"
+                            matSuffix
+                            mat-icon-button
+                            (click)="hideConfirmPassword = !hideConfirmPassword"
+                            [attr.aria-label]="
+                                translateKey(
+                                    hideConfirmPassword
+                                        ? 'AUTH.REGISTRATION.SHOW_CONFIRM_PASSWORD'
+                                        : 'AUTH.REGISTRATION.HIDE_CONFIRM_PASSWORD'
+                                )
+                            "
+                            [attr.aria-pressed]="!hideConfirmPassword"
+                        >
+                            <mat-icon>{{
+                                hideConfirmPassword ? 'visibility' : 'visibility_off'
+                            }}</mat-icon>
+                        </button>
+                        <mat-error
+                            id="confirmPassword-error"
+                            *ngIf="registrationForm.get('confirmPassword')?.hasError('required')"
+                        >
+                            {{ translateKey('VALIDATION.CONFIRM_PASSWORD_REQUIRED') }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="
+                                registrationForm
+                                    .get('confirmPassword')
+                                    ?.hasError('passwordMismatch')
+                            "
+                        >
+                            {{ translateKey('VALIDATION.PASSWORDS_DONT_MATCH') }}
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Terms Agreement -->
+                    <div class="terms-agreement">
+                        <mat-checkbox
+                            formControlName="agreeToTerms"
+                            [attr.aria-label]="translateKey('AUTH.REGISTRATION.TERMS_LABEL')"
+                            required
+                        >
+                            <span [innerHTML]="translateKey('AUTH.REGISTRATION.TERMS_TEXT')"></span>
+                        </mat-checkbox>
+                        <mat-error
+                            *ngIf="
+                                registrationForm.get('agreeToTerms')?.hasError('required') &&
+                                registrationForm.get('agreeToTerms')?.touched
+                            "
+                            class="terms-error"
+                        >
+                            {{ translateKey('VALIDATION.TERMS_REQUIRED') }}
+                        </mat-error>
+                    </div>
+
+                    <!-- Registration Button -->
+                    <button
+                        type="submit"
+                        mat-raised-button
+                        color="primary"
+                        class="registration-button full-width"
+                        [disabled]="registrationForm.invalid || pageState.status === 'loading'"
+                        [attr.aria-label]="translateKey('AUTH.REGISTRATION.SUBMIT_BUTTON_LABEL')"
+                    >
+                        <mat-icon *ngIf="pageState.status === 'loading'">refresh</mat-icon>
+                        {{
+                            translateKey(
+                                pageState.status === 'loading'
+                                    ? 'AUTH.REGISTRATION.CREATING_ACCOUNT'
+                                    : 'AUTH.REGISTRATION.CREATE_ACCOUNT_BUTTON'
+                            )
+                        }}
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div
+                    class="divider"
+                    role="separator"
+                    [attr.aria-label]="translateKey('AUTH.REGISTRATION.OR_DIVIDER')"
+                >
+                    <span>{{ translateKey('AUTH.REGISTRATION.OR') }}</span>
+                </div>
+
+                <!-- Google Sign Up -->
+                <button
+                    type="button"
+                    mat-stroked-button
+                    class="google-button full-width"
+                    [attr.aria-label]="translateKey('AUTH.REGISTRATION.GOOGLE_SIGNUP_LABEL')"
+                >
+                    <mat-icon svgIcon="google" class="google-icon"></mat-icon>
+                    {{ translateKey('AUTH.REGISTRATION.GOOGLE_SIGNUP') }}
+                </button>
+
+                <!-- Login Link -->
+                <div class="login-link">
+                    <span>{{ translateKey('AUTH.REGISTRATION.HAVE_ACCOUNT') }}</span>
+                    <a
+                        mat-button
+                        color="primary"
+                        routerLink="/login"
+                        [attr.aria-label]="translateKey('AUTH.REGISTRATION.SIGN_IN_LABEL')"
+                    >
+                        {{ translateKey('AUTH.REGISTRATION.SIGN_IN') }}
+                    </a>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</app-page-wrapper>

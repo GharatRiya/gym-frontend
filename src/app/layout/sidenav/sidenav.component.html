@@ -1,0 +1,172 @@
+<div
+    class="sidenav-wrapper animate-load slidefadein-left-load"
+    [ngClass]="{ collapsed: isCollapsed }"
+>
+    <nav class="sidenav" role="navigation" aria-label="Main navigation">
+        <!-- Sidenav Header -->
+        <div class="sidenav-header animate-view fadein-view">
+            <div class="brand-section">
+                <mat-icon class="brand-icon">dashboard</mat-icon>
+                <span class="brand-text" *ngIf="!isCollapsed">{{
+                    'SIDENAV.BRAND_NAME' | translate
+                }}</span>
+            </div>
+            <button
+                mat-icon-button
+                class="collapse-toggle"
+                (click)="toggleCollapse()"
+                [matTooltip]="(isCollapsed ? 'SIDENAV.EXPAND' : 'SIDENAV.COLLAPSE') | translate"
+                matTooltipPosition="right"
+            >
+                <mat-icon>{{
+                    isCollapsed ? 'keyboard_arrow_right' : 'keyboard_arrow_left'
+                }}</mat-icon>
+            </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="sidenav-content">
+            <mat-nav-list class="navigation-list">
+                @for(item of menu; track trackByRoute($index, item)) {
+                <ng-container>
+                    <!-- Divider -->
+                    @if(item.divider) {
+                    <mat-divider class="nav-divider animate-view fadein-view"></mat-divider>
+                    }
+
+                    <!-- Menu Item without Children -->
+                    @if(!item.divider && !hasChildren(item) && !item.hidden) {
+                    <a
+                        mat-list-item
+                        class="sidenav-item animate-view slidefadein-left-view"
+                        [routerLink]="!item.disabled && !item.openInNewTab ? item.route : null"
+                        [href]="item.openInNewTab ? item.route : null"
+                        [target]="item.openInNewTab ? '_blank' : undefined"
+                        [class.active]="activeRoute === item.route"
+                        [class.disabled]="item.disabled"
+                        (click)="!item.disabled && setActive(item.route!)"
+                        [matTooltip]="isCollapsed ? (item.label | translate) : ''"
+                        matTooltipPosition="right"
+                        [appAuthorize]="item.userTypes ?? []"
+                    >
+                        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+                        <span matListItemTitle *ngIf="!isCollapsed" class="nav-label">
+                            {{ item.label | translate }}
+                        </span>
+                        @if(item.badge && !isCollapsed) {
+                        <span
+                            class="nav-badge"
+                            [style.background-color]="item.badgeColor ?? '#ff4757'"
+                        >
+                            {{ item.badge }}
+                        </span>
+                        }
+                    </a>
+                    }
+
+                    <!-- Menu Item with Children -->
+                    @if(!item.divider && hasChildren(item) && !item.hidden) {
+                    <div
+                        class="sidenav-group animate-view slidefadein-left-view"
+                        [appAuthorize]="item.userTypes ?? []"
+                    >
+                        <a
+                            mat-list-item
+                            class="sidenav-item group-header"
+                            [class.parent-active]="getParentActiveState(item)"
+                            (click)="toggleSubmenu(item)"
+                            [matTooltip]="isCollapsed ? (item.label | translate) : ''"
+                            matTooltipPosition="right"
+                        >
+                            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+                            @if(!isCollapsed) {
+                            <!-- <span matListItemTitle class="nav-label">
+                                {{ item.label | translate }}
+                            </span> -->
+                            <mat-icon class="expand-icon" [class.expanded]="isExpanded(item)">
+                                expand_more
+                            </mat-icon>
+                            } @if(item.badge && !isCollapsed) {
+                            <span
+                                class="nav-badge"
+                                [style.background-color]="item.badgeColor ?? '#ff4757'"
+                            >
+                                {{ item.badge }}
+                            </span>
+                            }
+                        </a>
+
+                        <!-- Submenu Items -->
+                        @if(!isCollapsed && isExpanded(item)) {
+                        <div class="submenu-items animate-view slidedown-view">
+                            @for(child of item.children; track child.route) {
+                            <a
+                                mat-list-item
+                                class="sidenav-item submenu-item animate-view slidefadein-right-view"
+                                [routerLink]="!child.disabled ? child.route : null"
+                                [class.active]="activeRoute === child.route"
+                                [class.disabled]="child.disabled"
+                                (click)="!child.disabled && setActive(child.route!)"
+                                [appAuthorize]="child.userTypes ?? []"
+                            >
+                                <mat-icon matListItemIcon class="submenu-icon">
+                                    {{ child.icon || 'radio_button_unchecked' }}
+                                </mat-icon>
+                                <span matListItemTitle class="nav-label">
+                                    {{ child.label | translate }}
+                                </span>
+                            </a>
+                            }
+                        </div>
+                        }
+                    </div>
+                    }
+                </ng-container>
+                }
+            </mat-nav-list>
+        </div>
+
+        <!-- Sidenav Footer -->
+        <div class="sidenav-footer animate-view fadein-view">
+            @if(!isCollapsed) {
+            <div class="user-profile">
+                <mat-icon>account_circle</mat-icon>
+                <div class="user-info">
+                    <span class="user-name">{{ 'SIDENAV.USER_NAME' | translate }}</span>
+                    <span class="user-role">{{ 'SIDENAV.USER_ROLE' | translate }}</span>
+                </div>
+            </div>
+            } @else {
+            <button
+                mat-icon-button
+                [matTooltip]="'SIDENAV.USER_PROFILE' | translate"
+                matTooltipPosition="right"
+            >
+                <mat-icon>account_circle</mat-icon>
+            </button>
+            }
+        </div>
+    </nav>
+
+    <!-- Collapsed Popup Menu -->
+    @if(popupVisible && isCollapsed) {
+    <div
+        class="submenu-popup animate-view scalefadein-view"
+        [style.top.px]="popupTop"
+        (mouseenter)="cancelHide()"
+        (mouseleave)="hidePopup()"
+    >
+        @for(child of popupChildren; track child.route) {
+        <a
+            class="popup-item"
+            [routerLink]="child.route"
+            [class.active]="activeRoute === child.route"
+            (click)="setActive(child.route!)"
+        >
+            <mat-icon>{{ child.icon || 'radio_button_unchecked' }}</mat-icon>
+            <span>{{ child.label | translate }}</span>
+        </a>
+        }
+    </div>
+    }
+</div>

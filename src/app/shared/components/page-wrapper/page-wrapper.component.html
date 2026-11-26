@@ -1,0 +1,235 @@
+<div class="page-wrapper" [ngClass]="responsive.screenClass | async" [class]="containerClass">
+    <!-- Loading State -->
+    <ng-container *ngIf="isLoading">
+        <div class="m-auto flex-center status-page">
+            <div class="center">
+                <!-- Legacy loading content slot -->
+                <ng-content select="[loading]"></ng-content>
+
+                <div
+                    class="state-container text-center loading-state"
+                    [attr.aria-label]="translateKey(loadingMessage)"
+                    role="status"
+                >
+                    <!-- Shimmer Loading (when showShimmer is true) -->
+                    <div *ngIf="showShimmer" class="shimmer-container">
+                        <div class="shimmer-header"></div>
+                        <div class="shimmer-content">
+                            <div class="shimmer-line" *ngFor="let line of shimmerLines"></div>
+                        </div>
+                        <div class="shimmer-actions"></div>
+                    </div>
+
+                    <!-- Traditional Loading Animation (when showShimmer is false) -->
+                    <div *ngIf="!showShimmer">
+                        <div *ngIf="!state.illustration" class="loading">
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                            <div class="obj"></div>
+                        </div>
+                        <img
+                            *ngIf="state.illustration"
+                            [src]="state.illustration"
+                            class="illustration"
+                            [alt]="translateKey(loadingMessage)"
+                        />
+                    </div>
+
+                    <div class="message">
+                        <h3>{{ translateKey(loadingMessage) }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Error State -->
+    <ng-container *ngIf="isError">
+        <div class="m-auto flex-center status-page">
+            <div class="center">
+                <!-- Legacy error content slot -->
+                <ng-content select="[error]"></ng-content>
+
+                <div
+                    class="state-container text-center error card bg-light"
+                    role="alert"
+                    [attr.aria-label]="translateKey(errorTitle)"
+                >
+                    <div class="flex-center">
+                        <mat-icon class="error-icon" color="warn" aria-hidden="true"
+                            >error_outline</mat-icon
+                        >
+                    </div>
+
+                    <h2>{{ translateKey(errorTitle) }}</h2>
+                    <p class="font-regular">
+                        {{ translateKey(state.errorMessage || errorMessage) }}
+                    </p>
+
+                    <div class="action-bar" *ngIf="showRetry && (state.retry || onRetry)">
+                        <button
+                            mat-raised-button
+                            color="primary"
+                            (click)="onRetry()"
+                            [attr.aria-label]="translateKey('COMMON.RETRY')"
+                        >
+                            <mat-icon>refresh</mat-icon>
+                            {{ translateKey('COMMON.RETRY') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Internet Error State -->
+    <ng-container *ngIf="isInternetError">
+        <div class="m-auto flex-center status-page">
+            <div class="center">
+                <!-- Legacy internet error content slot -->
+                <ng-content select="[internetError]"></ng-content>
+
+                <div
+                    class="state-container text-center error card bg-light"
+                    role="alert"
+                    [attr.aria-label]="translateKey('ERRORS.NETWORK_ERROR.TITLE')"
+                >
+                    <div class="flex-center">
+                        <mat-icon class="error-icon" color="warn" aria-hidden="true"
+                            >wifi_off</mat-icon
+                        >
+                    </div>
+
+                    <h2 class="text-error">{{ translateKey('ERRORS.NETWORK_ERROR.TITLE') }}</h2>
+                    <p>
+                        {{
+                            state.internetErrorMessage ||
+                                translateKey('ERRORS.NETWORK_ERROR.MESSAGE')
+                        }}
+                    </p>
+
+                    <div class="action-bar" *ngIf="state.retry">
+                        <button
+                            mat-raised-button
+                            color="primary"
+                            (click)="onRetry()"
+                            [attr.aria-label]="translateKey('ERRORS.NETWORK_ERROR.ACTION')"
+                        >
+                            <mat-icon>refresh</mat-icon>
+                            {{ translateKey('ERRORS.NETWORK_ERROR.ACTION') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Empty State -->
+    <ng-container *ngIf="isEmpty">
+        <div class="m-auto flex-center status-page">
+            <div class="center">
+                <div
+                    class="state-container text-center empty-state"
+                    role="status"
+                    [attr.aria-label]="translateKey(emptyTitle)"
+                >
+                    <div class="flex-center">
+                        <mat-icon class="empty-icon" aria-hidden="true">{{ emptyIcon }}</mat-icon>
+                    </div>
+
+                    <h2>{{ translateKey(emptyTitle) }}</h2>
+                    <p>{{ translateKey(emptyMessage) }}</p>
+
+                    <div class="action-bar" *ngIf="showEmptyAction">
+                        <button
+                            mat-raised-button
+                            color="primary"
+                            (click)="onEmptyAction()"
+                            [attr.aria-label]="translateKey(emptyActionText)"
+                        >
+                            <mat-icon>{{ emptyActionIcon }}</mat-icon>
+                            {{ translateKey(emptyActionText) }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Loaded State -->
+    <ng-container *ngIf="isLoaded">
+        <div class="loaded" [class.with-header]="showHeader" [class.with-footer]="showFooter">
+            <!-- Page Header -->
+            <header *ngIf="showHeader" class="page-header">
+                <div class="header-content">
+                    <!-- Title Section -->
+                    <div class="title-section">
+                        <h1 *ngIf="title" class="page-title">{{ translateKey(title) }}</h1>
+                        <p *ngIf="subtitle" class="page-subtitle">
+                            {{ translateKey(subtitle) }}
+                        </p>
+                    </div>
+
+                    <!-- Header Actions -->
+                    <div *ngIf="headerActions" class="header-actions">
+                        <ng-container *ngTemplateOutlet="headerActions"></ng-container>
+                    </div>
+                </div>
+
+                <!-- Breadcrumb -->
+                <nav
+                    *ngIf="showBreadcrumb"
+                    class="breadcrumb-nav"
+                    [attr.aria-label]="translateKey('LAYOUT.BREADCRUMB')"
+                >
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a
+                                href="/"
+                                [attr.aria-label]="translateKey('NAVIGATION.BREADCRUMB_HOME')"
+                            >
+                                {{ translateKey('NAVIGATION.HOME') }}
+                            </a>
+                        </li>
+                        <li *ngFor="let crumb of breadcrumbs" class="breadcrumb-item">
+                            <a
+                                *ngIf="crumb.link"
+                                [href]="crumb.link"
+                                [attr.aria-label]="translateKey(crumb.label)"
+                            >
+                                {{ translateKey(crumb.label) }}
+                            </a>
+                            <span
+                                *ngIf="!crumb.link"
+                                [attr.aria-current]="crumb.current ? 'page' : null"
+                            >
+                                {{ translateKey(crumb.label) }}
+                            </span>
+                        </li>
+                    </ol>
+                </nav>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="main-content" [attr.aria-label]="translateKey('LAYOUT.MAIN_CONTENT')">
+                <!-- Legacy loaded content slot -->
+                <ng-content select="[loaded]"></ng-content>
+
+                <!-- Default content projection -->
+                <ng-content></ng-content>
+            </main>
+
+            <!-- Page Footer -->
+            <footer *ngIf="showFooter" class="page-footer">
+                <div class="footer-content">
+                    <ng-container *ngTemplateOutlet="footerContent"></ng-container>
+                </div>
+            </footer>
+        </div>
+    </ng-container>
+</div>

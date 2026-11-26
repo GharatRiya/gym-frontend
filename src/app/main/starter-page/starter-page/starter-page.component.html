@@ -1,0 +1,63 @@
+<!-- Template References -->
+<ng-template #imagePreview let-row let-col="column">
+    <img
+        [src]="imagePath(row[col.internalName])"
+        [alt]="translateKey('STARTER_PAGE.IMAGE_ALT', { title: row.title })"
+        class="content-image"
+        loading="lazy"
+        [attr.aria-label]="translateKey('STARTER_PAGE.IMAGE_DESCRIPTION', { title: row.title })"
+    />
+</ng-template>
+
+<ng-template #toggleTemplate let-row let-col="column">
+    <mat-slide-toggle
+        [(ngModel)]="row[col.internalName]"
+        (change)="handleToggleChange(row, col)"
+        [disabled]="col.disabled"
+        color="primary"
+        [attr.aria-label]="translateKey('STARTER_PAGE.TOGGLE_PUBLISHED', { title: row.title })"
+        [attr.aria-describedby]="'toggle-help-' + row.id"
+    >
+    </mat-slide-toggle>
+    <span [id]="'toggle-help-' + row.id" class="sr-only">
+        {{ translateKey('STARTER_PAGE.TOGGLE_HELP') }}
+    </span>
+</ng-template>
+
+<app-page-wrapper
+    [state]="pageState"
+    [title]="translateKey('STARTER_PAGE.TITLE')"
+    [subtitle]="translateKey('STARTER_PAGE.SUBTITLE')"
+    [showBreadcrumb]="true"
+>
+    <div loaded class="starter-page-content">
+        <!-- Page Header Actions -->
+        <div class="page-header-actions">
+            <button
+                mat-raised-button
+                color="primary"
+                (click)="onAddBlog()"
+                [attr.aria-label]="translateKey('STARTER_PAGE.ADD_BLOG_LABEL')"
+            >
+                <mat-icon>add</mat-icon>
+                {{ translateKey('STARTER_PAGE.ADD_BLOG') }}
+            </button>
+        </div>
+
+        <!-- Data Table -->
+        <div
+            class="table-container"
+            role="region"
+            [attr.aria-label]="translateKey('STARTER_PAGE.TABLE_LABEL')"
+        >
+            <app-dynamic-table
+                [schema]="tableSchema"
+                [tableDataSource]="apiDataSource"
+                [componentService]="this"
+                [templateRefs]="{ imagePreview: imagePreview, toggleTemplate: toggleTemplate }"
+                [attr.aria-label]="translateKey('STARTER_PAGE.TABLE_DESCRIPTION')"
+            >
+            </app-dynamic-table>
+        </div>
+    </div>
+</app-page-wrapper>

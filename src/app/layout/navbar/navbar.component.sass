@@ -1,0 +1,260 @@
+@use '../../../styles/_all' as *
+
+.modern-navbar
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  z-index: 1000
+  height: 80px
+  background: rgba($surface-primary, 0.95)
+  backdrop-filter: blur(10px)
+  border-bottom: 1px solid $border-primary
+  transition: $transition-normal
+  box-shadow: $shadow-sm
+  
+  &.navbar-scrolled
+    height: 60px
+    background: rgba($surface-primary, 0.98)
+    box-shadow: $shadow-md
+    
+  .navbar-container
+    display: flex
+    align-items: center
+    justify-content: space-between
+    height: 100%
+    max-width: 1200px
+    margin: 0 auto
+    @include padding-x-lg
+    
+    @include mobile-only
+      @include padding-x-md
+      
+  // Brand Section - using our variables and mixins
+  .navbar-brand
+    display: flex
+    align-items: center
+    @include text-align-start
+    
+    .brand-link
+      display: flex
+      align-items: center
+      text-decoration: none
+      color: $text-primary
+      transition: $transition-fast
+      @include gap-sm
+      
+      &:hover
+        transform: scale(1.05)
+        
+    .brand-icon
+      display: flex
+      align-items: center
+      justify-content: center
+      width: 48px
+      height: 48px
+      background: linear-gradient(135deg, $color-primary, $color-secondary)
+      border-radius: $border-radius-full
+      box-shadow: $shadow-sm
+      
+      .brand-logo-icon
+        color: white
+        font-size: 24px
+        
+    .brand-text
+      font-size: $font-size-xl
+      font-weight: $font-weight-bold
+      color: $text-primary
+      
+      @include mobile-only
+        display: none
+        
+    .brand-badge
+      background: $color-success
+      color: white
+      font-size: $font-size-xs
+      font-weight: $font-weight-bold
+      @include padding-x-xs
+      @include padding-y-xs
+      border-radius: $border-radius-sm
+      
+      @include mobile-only
+        display: none
+        
+  // Desktop Navigation - reusing our layout utilities
+  .desktop-nav
+    @include mobile-only
+      display: none
+      
+  .nav-list
+    display: flex
+    list-style: none
+    margin: 0
+    padding: 0
+    @include gap-lg
+    
+  .nav-item
+    position: relative
+    
+  .nav-link
+    display: block
+    text-decoration: none
+    color: $text-secondary
+    font-weight: $font-weight-medium
+    font-size: $font-size-base
+    transition: $transition-fast
+    @include padding-sm
+    border-radius: $border-radius-md
+    
+    &:hover, &.active
+      color: $color-primary
+      background: rgba($color-primary, 0.1)
+      transform: translateY(-2px)
+      
+    &.active
+      .nav-indicator
+        opacity: 1
+        transform: scaleX(1)
+        
+  .nav-link-content
+    display: flex
+    align-items: center
+    @include gap-xs
+    position: relative
+    
+  .nav-icon
+    font-size: 18px
+    
+  .nav-indicator
+    position: absolute
+    bottom: -8px
+    left: 0
+    right: 0
+    height: 2px
+    background: $color-primary
+    opacity: 0
+    transform: scaleX(0)
+    transition: $transition-fast
+    border-radius: $border-radius-sm
+    
+  // Action Buttons - using our button system
+  .navbar-actions
+    display: flex
+    align-items: center
+    @include gap-sm
+    
+    @include mobile-only
+      display: none
+      
+  .action-btn
+    position: relative
+    overflow: hidden
+    font-weight: $font-weight-medium
+    transition: $transition-fast
+    border-radius: $border-radius-md
+    
+    &:hover
+      transform: translateY(-2px)
+      box-shadow: $shadow-md
+      
+    .btn-glow
+      position: absolute
+      inset: 0
+      background: linear-gradient(45deg, transparent, rgba(white, 0.2), transparent)
+      transform: translateX(-100%)
+      transition: transform 0.6s ease
+      
+    &:hover .btn-glow
+      transform: translateX(100%)
+      
+  .primary-btn
+    background: linear-gradient(135deg, $color-primary, $color-secondary)
+    color: white
+    
+  // Mobile Menu Toggle
+  .mobile-menu-toggle
+    display: none
+    
+    @include mobile-only
+      display: flex
+      
+  .menu-icon-wrapper
+    display: flex
+    align-items: center
+    justify-content: center
+    
+  .rotate-icon
+    transform: rotate(180deg)
+    transition: transform 0.3s ease
+
+// Mobile Menu - reusing our theme variables
+.mobile-menu
+  position: fixed
+  top: 80px
+  left: 0
+  right: 0
+  background: $surface-primary
+  border-bottom: 1px solid $border-primary
+  box-shadow: $shadow-lg
+  transform: translateY(-100%)
+  opacity: 0
+  visibility: hidden
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+  z-index: 999
+  
+  &.visible
+    transform: translateY(0)
+    opacity: 1
+    visibility: visible
+    
+  .mobile-menu-content
+    @include padding-md
+    
+  .mobile-nav-list
+    list-style: none
+    margin: 0
+    padding: 0
+    @include margin-bottom-md
+    
+  .mobile-nav-item
+    border-bottom: 1px solid $border-secondary
+    
+    &:last-child
+      border-bottom: none
+      
+  .mobile-nav-link
+    display: flex
+    align-items: center
+    @include padding-md
+    text-decoration: none
+    color: $text-secondary
+    font-weight: $font-weight-medium
+    transition: $transition-fast
+    @include gap-sm
+    
+    &:hover, &.active
+      background: rgba($color-primary, 0.1)
+      color: $color-primary
+      
+  .mobile-actions
+    border-top: 1px solid $border-secondary
+    @include padding-top-md
+    display: flex
+    flex-direction: column
+    @include gap-sm
+    
+  .mobile-action-btn
+    width: 100%
+    justify-content: center
+    @include gap-xs
+
+// Responsive enhancements
+@include tablet-up
+  .modern-navbar
+    .navbar-container
+      @include padding-x-xl
+      
+@include desktop-up
+  .modern-navbar
+    .navbar-container
+      @include padding-x-xxl

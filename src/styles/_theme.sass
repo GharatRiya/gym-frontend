@@ -1,0 +1,312 @@
+// =============================================================================
+// FILE: _theme.sass
+// DESCRIPTION: Core Theming System using Sass Maps for token management and
+//              CSS Custom Properties for dynamic light/dark mode switching.
+// =============================================================================
+@use "sass:map"
+// -----------------------------------------------------------------------------
+// 1. HELPER FUNCTIONS & MIXIN
+// -----------------------------------------------------------------------------
+
+/// Mixin to convert a Sass map of tokens into CSS Custom Properties
+@mixin generate-theme-tokens($tokens)
+  @each $key, $value in $tokens
+    --#{$key}: #{$value}
+
+/// Function to generate transparent color from an opaque color
+@function alpha-color($color, $alpha)
+  @return rgba($color, $alpha)
+
+// -----------------------------------------------------------------------------
+// 2. CORE THEME DATA (Sass Maps)
+// -----------------------------------------------------------------------------
+
+// 2.1. UNIVERSAL TOKENS (Shared by all themes)
+$universal-tokens: (
+  // Typography
+  'font-family-primary': 'Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+  'font-family-secondary': 'Roboto Condensed, Roboto, sans-serif',
+  'font-family-mono': 'Roboto Mono, "SF Mono", Monaco, Consolas, monospace',
+  'font-weight-light': 300, 'font-weight-normal': 400, 'font-weight-medium': 500,
+  'font-weight-semibold': 600, 'font-weight-bold': 700,
+  'line-height-tight': 1.25, 'line-height-normal': 1.5, 'line-height-relaxed': 1.75,
+  // Responsive font sizes
+  'font-size-xs': 'clamp(0.75rem, 0.9vw, 0.875rem)',
+  'font-size-sm': 'clamp(0.875rem, 1.1vw, 1rem)',
+  'font-size-base': 'clamp(1rem, 1.3vw, 1.125rem)',
+  'font-size-lg': 'clamp(1.125rem, 1.5vw, 1.25rem)',
+  'font-size-xl': 'clamp(1.25rem, 1.8vw, 1.5rem)',
+  'font-size-2xl': 'clamp(1.5rem, 2.2vw, 2rem)',
+  'font-size-3xl': 'clamp(2rem, 2.8vw, 2.5rem)',
+  'font-size-4xl': 'clamp(2.5rem, 3.5vw, 3rem)',
+  // Border radius
+  'border-radius-xs': 2px, 'border-radius-sm': 4px, 'border-radius': 8px,
+  'border-radius-md': 12px, 'border-radius-lg': 16px, 'border-radius-xl': 24px,
+  'border-radius-full': 50%,
+  // Transitions
+  'transition-fast': 150ms ease, 'transition-normal': 300ms ease,
+  'transition-slow': 500ms ease, 'transition-all': all 300ms ease,
+  'cubic-in': cubic-bezier(0.4, 0, 1, 1), 'cubic-out': cubic-bezier(0, 0, 0.2, 1),
+  'cubic-in-out': cubic-bezier(0.4, 0, 0.2, 1),
+  // Neutral colors
+  'color-white': #ffffff, 'color-black': #000000,
+  'color-gray-50': #fafafa, 'color-gray-100': #f5f5f5, 'color-gray-200': #eeeeee,
+  'color-gray-300': #e0e0e0, 'color-gray-400': #bdbdbd, 'color-gray-500': #9e9e9e,
+  'color-gray-600': #757575, 'color-gray-700': #616161, 'color-gray-800': #424242,
+  'color-gray-900': #212121,
+) !default
+
+// 2.2. COLOR SCALES
+$color-scales: (
+  'primary': (50: #f3e5f5, 100: #e1bee7, 200: #ce93d8, 300: #ba68c8, 400: #ab47bc, 500: #9c27b0, 600: #8e24aa, 700: #7b1fa2, 800: #6a1b9a, 900: #4a148c),
+  'secondary': (50: #f1f8e9, 100: #dcedc8, 200: #c5e1a5, 300: #aed581, 400: #9ccc65, 500: #8bc34a, 600: #7cb342, 700: #689f38, 800: #558b2f, 900: #33691e),
+  'accent': (base: #ff4081, light: #ff80ab, dark: #f50057),
+  'success': (base: #4caf50, light: #c8e6c9, dark: #388e3c),
+  'warning': (base: #ff9800, light: #ffcc02, dark: #f57c00),
+  'error': (base: #f44336, light: #ffcdd2, dark: #d32f2f),
+  'info': (base: #2196f3, light: #bbdefb, dark: #1976d2),
+) !default
+
+// 2.3. LIGHT THEME
+$theme-light-definition: (
+  // Brand
+  'color-primary': var(--color-primary-500), 
+  'color-primary-light': var(--color-primary-100), 
+  'color-primary-dark': var(--color-primary-700),
+  'color-secondary': var(--color-secondary-500), 
+  'color-secondary-light': var(--color-secondary-100), 
+  'color-secondary-dark': var(--color-secondary-700),
+  'color-accent': var(--color-accent-base), 
+  'color-accent-light': var(--color-accent-light), 
+  'color-accent-dark': var(--color-accent-dark),
+  // Semantic
+  'color-success': var(--color-success-base), 
+  'color-success-light': var(--color-success-light), 
+  'color-success-dark': var(--color-success-dark),
+  'color-warning': var(--color-warning-base), 
+  'color-warning-light': var(--color-warning-light), 
+  'color-warning-dark': var(--color-warning-dark),
+  'color-error': var(--color-error-base), 
+  'color-error-light': var(--color-error-light), 
+  'color-error-dark': var(--color-error-dark),
+  'color-info': var(--color-info-base), 
+  'color-info-light': var(--color-info-light), 
+  'color-info-dark': var(--color-info-dark),
+  // Backgrounds
+  'bg-primary': var(--color-white), 
+  'bg-secondary': var(--color-gray-50), 
+  'bg-tertiary': var(--color-gray-100), 
+  'bg-dark': var(--color-gray-900), 
+  'bg-overlay': rgba(0, 0, 0, 0.6),
+  'surface-primary': var(--color-white), 
+  'surface-secondary': var(--color-gray-50), 
+  'surface-raised': var(--color-white), 
+  'surface-overlay': var(--color-white),
+  'dashboard-bg': var(--color-gray-50), 
+  'sidebar-bg': var(--color-white), 
+  'navbar-bg': var(--color-white), 
+  'card-bg': var(--color-white),
+  // Text
+  'text-primary': var(--color-gray-900), 
+  'text-secondary': var(--color-gray-600), 
+  'text-tertiary': var(--color-gray-500), 
+  'text-muted': var(--color-gray-400), 
+  'text-disabled': var(--color-gray-300),
+  'text-on-primary': var(--color-white), 
+  'text-on-secondary': var(--color-black), 
+  'text-on-dark': var(--color-white),
+  'text-on-success': var(--color-white), 
+  'text-on-warning': var(--color-white), 
+  'text-on-error': var(--color-white), 
+  'text-on-info': var(--color-white),
+  // Borders
+  'border-primary': var(--color-gray-200), 
+  'border-secondary': var(--color-gray-300), 
+  'border-focus': var(--color-primary), 
+  'border-error': var(--color-error), 
+  'border-success': var(--color-success), 
+  'border-dark': var(--color-gray-700),
+  // Interactive
+  'hover-primary': rgba(var(--color-primary-500), 0.04), 
+  'hover-secondary': rgba(var(--color-secondary-500), 0.04), 
+  'focus-ring': 0 0 0 2px rgba(var(--color-primary-500), 0.2), 
+  'active-primary': rgba(var(--color-primary-500), 0.12),
+  // Buttons
+  'btn-primary-bg': var(--color-primary), 
+  'btn-primary-hover': var(--color-primary-600), 
+  'btn-primary-active': var(--color-primary-700), 
+  'btn-primary-text': var(--color-white),
+  'btn-secondary-bg': var(--color-gray-200), 
+  'btn-secondary-hover': var(--color-gray-300), 
+  'btn-secondary-active': var(--color-gray-400), 
+  'btn-secondary-text': var(--color-gray-800),
+  // Button disabled states
+  'btn-disabled-bg': var(--color-gray-200), 
+  'btn-disabled-text': var(--color-gray-400), 
+  'btn-disabled-border': var(--color-gray-300),
+  // Button borders
+  'btn-primary-border': var(--color-primary), 
+  'btn-secondary-border': var(--color-gray-300),
+  'btn-primary-hover-border': var(--color-primary-600), 
+  'btn-secondary-hover-border': var(--color-gray-400),
+  'btn-primary-active-border': var(--color-primary-700), 
+  'btn-secondary-active-border': var(--color-gray-500),
+  // Form validation
+  'form-valid-border': var(--color-success), 
+  'form-invalid-border': var(--color-error), 
+  'form-valid-bg': var(--color-success-light), 
+  'form-invalid-bg': var(--color-error-light),
+  'form-valid-text': var(--color-success-dark), 
+  'form-invalid-text': var(--color-error-dark),
+  // Status
+  'status-success': var(--color-success), 
+  'status-success-bg': var(--color-success-light),
+  'status-warning': var(--color-warning), 
+  'status-warning-bg': var(--color-warning-light),
+  'status-error': var(--color-error), 
+  'status-error-bg': var(--color-error-light),
+  'status-info': var(--color-info), 
+  'status-info-bg': var(--color-info-light),
+  'status-pending': #ff9800, 
+  'status-pending-bg': #fff3e0,
+  // Form
+  'form-bg': var(--color-white), 
+  'form-border': var(--color-gray-300), 
+  'form-border-focus': var(--color-primary), 
+  'form-border-error': var(--color-error),
+  'form-text': var(--color-gray-800), 
+  'form-placeholder': var(--color-gray-500), 
+  'form-label': var(--color-gray-700), 
+  'form-disabled-bg': var(--color-gray-100), 
+  'form-disabled-text': var(--color-gray-400),
+  // Input states
+  'input-bg': var(--color-white), 
+  'input-shadow': 0 1px 2px rgba(0, 0, 0, 0.05), 
+  'input-placeholder': var(--color-gray-500), 
+  'input-focus-border': var(--color-primary), 
+  'input-focus-shadow': 0 0 0 2px rgba(var(--color-primary-500), 0.2), 
+  'input-focus-bg': var(--color-white),
+  'input-disabled-bg': var(--color-gray-100), 
+  'input-disabled-border': var(--color-gray-300), 
+  'input-disabled-text': var(--color-gray-400), 
+  'input-disabled-placeholder': var(--color-gray-300),
+  'input-readonly-bg': var(--color-gray-50), 
+  'input-readonly-border': var(--color-gray-200), 
+  'input-addon-bg': var(--color-gray-100), 
+  'input-addon-text': var(--color-gray-700),
+  // Table
+  'table-bg': var(--color-white), 
+  'table-border': var(--color-gray-200), 
+  'table-striped-bg': var(--color-gray-50), 
+  'table-hover-bg': var(--color-gray-100),
+  'table-head-bg': var(--color-gray-100), 
+  'table-head-text': var(--color-gray-900), 
+  'table-foot-bg': var(--color-gray-100), 
+  'table-foot-text': var(--color-gray-900),
+  'table-dark-bg': var(--color-gray-800), 
+  'table-dark-text': var(--color-gray-100), 
+  'table-dark-border': var(--color-gray-600), 
+  'table-dark-head-bg': var(--color-gray-700), 
+  'table-dark-head-text': var(--color-gray-100), 
+  'table-dark-hover-bg': var(--color-gray-700),
+  'table-light-bg': var(--color-white), 
+  'table-light-text': var(--color-gray-900), 
+  'table-light-border': var(--color-gray-200), 
+  'table-light-head-bg': var(--color-gray-50), 
+  'table-light-head-text': var(--color-gray-900),
+  // Shadows
+  'shadow-xs': 0 1px 2px 0 rgba(0,0,0,0.05), 
+  'shadow-sm': 0 1px 3px 0 rgba(0,0,0,0.1), 
+  'shadow': 0 4px 6px -1px rgba(0,0,0,0.1), 
+  'shadow-md': 0 10px 15px -3px rgba(0,0,0,0.1), 
+  'shadow-lg': 0 20px 25px -5px rgba(0,0,0,0.1), 
+  'shadow-xl': 0 25px 50px -12px rgba(0,0,0,0.25),
+  // Legacy aliases
+  'primary': var(--color-primary), 
+  'secondary': var(--color-secondary), 
+  'accent': var(--color-accent), 
+  'bg-color': var(--bg-primary), 
+  'text-color': var(--text-primary),
+) !default
+
+// 2.4. DARK THEME (Overrides)
+$theme-dark-definition: map.merge($theme-light-definition, (
+  'bg-primary': var(--color-gray-900), 
+  'bg-secondary': var(--color-gray-800), 
+  'bg-tertiary': var(--color-gray-700),
+  'text-primary': var(--color-gray-50), 
+  'text-secondary': var(--color-gray-300), 
+  'text-tertiary': var(--color-gray-400),
+  'sidebar-bg': var(--color-gray-900), 
+  'navbar-bg': var(--color-gray-900), 
+  'card-bg': var(--color-gray-800),
+  'btn-secondary-bg': var(--color-gray-700), 
+  'btn-secondary-hover': var(--color-gray-600), 
+  'btn-secondary-active': var(--color-gray-500), 
+  'btn-secondary-text': var(--color-gray-50),
+  'form-bg': var(--color-gray-800), 
+  'form-border': var(--color-gray-600), 
+  'form-border-focus': var(--color-primary-500), 
+  'form-border-error': var(--color-error),
+  'form-text': var(--color-gray-100), 
+  'form-placeholder': var(--color-gray-400), 
+  'form-label': var(--color-gray-200), 
+  'form-disabled-bg': var(--color-gray-700), 
+  'form-disabled-text': var(--color-gray-500),
+  // Table dark theme overrides
+  'table-bg': var(--color-gray-800), 
+  'table-border': var(--color-gray-600), 
+  'table-striped-bg': var(--color-gray-700), 
+  'table-hover-bg': var(--color-gray-600),
+  'table-head-bg': var(--color-gray-700), 
+  'table-head-text': var(--color-gray-100), 
+  'table-foot-bg': var(--color-gray-700), 
+  'table-foot-text': var(--color-gray-100),
+  // Input dark theme overrides
+  'input-bg': var(--color-gray-800), 
+  'input-shadow': 0 1px 2px rgba(0, 0, 0, 0.3), 
+  'input-placeholder': var(--color-gray-400), 
+  'input-focus-bg': var(--color-gray-800),
+  'input-disabled-bg': var(--color-gray-700), 
+  'input-disabled-border': var(--color-gray-600), 
+  'input-disabled-text': var(--color-gray-500), 
+  'input-disabled-placeholder': var(--color-gray-600),
+  'input-readonly-bg': var(--color-gray-700), 
+  'input-readonly-border': var(--color-gray-600), 
+  'input-addon-bg': var(--color-gray-700), 
+  'input-addon-text': var(--color-gray-200),
+  'shadow-xs': 0 1px 2px 0 rgba(0,0,0,0.3), 
+  'shadow-sm': 0 1px 3px 0 rgba(0,0,0,0.4), 
+  'shadow': 0 4px 6px -1px rgba(0,0,0,0.5), 
+  'shadow-md': 0 10px 15px -3px rgba(0,0,0,0.5),
+))
+
+// -----------------------------------------------------------------------------
+// 2.5. GENERATE COLOR SCALE TOKENS
+// -----------------------------------------------------------------------------
+
+/// Generate color scale CSS custom properties
+@mixin generate-color-scales($scales)
+  @each $scale-name, $scale-map in $scales
+    @each $shade, $value in $scale-map
+      --color-#{$scale-name}-#{$shade}: #{$value}
+
+// -----------------------------------------------------------------------------
+// 3. APPLY THEMES AS CSS VARIABLES
+// -----------------------------------------------------------------------------
+
+:root
+  @include generate-theme-tokens($universal-tokens)
+  @include generate-color-scales($color-scales)
+  @include generate-theme-tokens($theme-light-definition)
+
+@media (prefers-color-scheme: dark)
+  :root
+    @include generate-theme-tokens($theme-dark-definition)
+
+// Optional: user-controlled theme switching
+[data-theme='light']
+  @include generate-theme-tokens($theme-light-definition)
+
+[data-theme='dark']
+  @include generate-theme-tokens($theme-dark-definition)

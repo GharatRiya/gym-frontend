@@ -1,0 +1,33 @@
+<!-- Modern Smart Website Layout -->
+<div class="smart-website-layout animate-load fadein-load">
+    <!-- Fixed Navbar Container -->
+    <header class="navbar-header">
+        <app-navbar class="animate-load slidedown-load" />
+    </header>
+
+    <!-- Main Content Area with Dynamic Spacing -->
+    <main class="main-content-area" role="main">
+        <!-- Content Container with Smart Spacing -->
+        <div class="content-container animate-view slidefadein-up-view">
+            <router-outlet />
+        </div>
+    </main>
+
+    <!-- Smart Footer with Enhanced Design -->
+    <footer class="footer-section">
+        <app-footer class="animate-view slidefadein-up-view" />
+    </footer>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-indicator"></div>
+
+    <!-- Back to Top Button -->
+    <button
+        class="back-to-top-btn animate-view scalefadein-view"
+        type="button"
+        aria-label="Back to top"
+        [class.visible]="showBackToTop"
+    >
+        <mat-icon>keyboard_arrow_up</mat-icon>
+    </button>
+</div>

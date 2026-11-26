@@ -1,0 +1,210 @@
+<div>
+    <!-- Table -->
+    <div class="table-container">
+        <table
+            mat-table
+            [dataSource]="tableService.uiState == 'loaded' ? tableService.dataSource : []"
+            [multiTemplateDataRows]="true"
+            matSort
+            class="mat-table"
+            [class.dense]="schema.dense"
+            [class.sticky-header]="schema.stickyHeader"
+            (matSortChange)="onSortChange($event)"
+        >
+            <ng-container matColumnDef="select" *ngIf="schema.showCheckbox">
+                <th mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox
+                        (change)="toggleAllSelection()"
+                        [checked]="isAllSelected()"
+                    ></mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-checkbox [(ngModel)]="row.selected"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="srNo" *ngIf="schema.showSrNo">
+                <th mat-header-cell *matHeaderCellDef [style.width]="'65px'">#</th>
+                <td mat-cell *matCellDef="let row; let rowIndex = dataIndex">
+                    {{ paginator.pageIndex * paginator.pageSize + rowIndex + 1 }}
+                </td>
+            </ng-container>
+
+            <ng-container
+                *ngFor="let column of schema.columns"
+                [matColumnDef]="column.internalName"
+            >
+                <ng-container *ngIf="column.sortable; else noSort">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        mat-sort-header="{{ column.internalName }}"
+                    >
+                        {{ translateKey(column.label) }}
+                    </th>
+                </ng-container>
+                <ng-template #noSort>
+                    <th mat-header-cell *matHeaderCellDef>{{ translateKey(column.label) }}</th>
+                </ng-template>
+                <td
+                    mat-cell
+                    *matCellDef="let row; let rowIndex = dataIndex"
+                    [style.width]="column.width || 'auto'"
+                    class="cell-container"
+                >
+                    <div class="cell-content">
+                        <ng-container *ngIf="!column.templateRefKey; else customTpl">
+                            {{ getCellValue(rowIndex, column, row) }}
+                        </ng-container>
+                        <ng-template #customTpl>
+                            <ng-container
+                                *ngTemplateOutlet="
+                                    templateRefs[column.templateRefKey ?? ''];
+                                    context: { $implicit: row, column: column, index: rowIndex }
+                                "
+                            >
+                            </ng-container>
+                        </ng-template>
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions" *ngIf="schema.actions?.length">
+                <th
+                    mat-header-cell
+                    *matHeaderCellDef
+                    [style.width]="(schema.actions?.length ?? 0) * 40 + 24 + 'px'"
+                >
+                    {{ translateKey('TABLE.ACTIONS') }}
+                </th>
+                <td
+                    mat-cell
+                    *matCellDef="let row; let rowIndex = dataIndex"
+                    class="flex-center"
+                    [style.width]="(schema.actions?.length ?? 0) * 40 + 24 + 'px'"
+                >
+                    <ng-container *ngFor="let action of schema.actions">
+                        <button
+                            *ngIf="!action.visible || action.visible(row)"
+                            class="icon"
+                            [disabled]="evaluateCondition(action.disabled)"
+                            [matTooltip]="action.tooltip || action.label"
+                            [ngClass]="action.cssClass"
+                            (click)="handleRowAction(rowIndex, action, row)"
+                        >
+                            <i
+                                *ngIf="action.icon"
+                                [ngClass]="[action.icon, getColorClass(action.color)]"
+                                class="input-icon"
+                            ></i>
+                        </button>
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="menus" *ngIf="schema.rowMenus?.length">
+                <th mat-header-cell *matHeaderCellDef [style.width]="'65px'">
+                    {{ translateKey('TABLE.MENU') }}
+                </th>
+                <td
+                    mat-cell
+                    *matCellDef="let row; let i = dataIndex"
+                    [style.width]="'65px'"
+                    class="flex-center"
+                >
+                    <button mat-icon-button [matMenuTriggerFor]="rowMenu" matTooltip="More actions">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+                    <mat-menu #rowMenu="matMenu">
+                        <ng-container *ngFor="let menu of schema.rowMenus">
+                            <mat-divider *ngIf="menu.dividerBefore ?? false"></mat-divider>
+                            <button
+                                *ngIf="!menu.visible || menu.visible(row)"
+                                mat-menu-item
+                                [disabled]="evaluateCondition(menu.disabled)"
+                                [ngClass]="menu.cssClass"
+                                (click)="handleRowAction(i, menu, row)"
+                            >
+                                <i *ngIf="menu.icon" [ngClass]="menu.icon" class="input-icon"></i>
+                                <span>{{ translateKey(menu.label ?? '') }}</span>
+                            </button>
+                        </ng-container>
+                    </mat-menu>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="expand">
+                <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                <td mat-cell *matCellDef="let element">
+                    <button
+                        matIconButton
+                        aria-label="expand row"
+                        (click)="toggleExpandedRow(element); $event.stopPropagation()"
+                        class="example-toggle-button"
+                        [class.example-toggle-button-expanded]="isExpanded(element)"
+                    >
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr
+                mat-row
+                *matRowDef="let row; let rowIndex = index; columns: displayedColumns"
+                (click)="schema.expandableRows ? toggleExpandedRow(row) : null"
+                class="clickable"
+            ></tr>
+
+            <tr
+                mat-row
+                *matRowDef="let row; columns: ['expandedDetail']"
+                class="expandable-row"
+            ></tr>
+            <ng-container matColumnDef="expandedDetail">
+                <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length">
+                    <div
+                        class="expandable-wrapper"
+                        [class.expandable-wrapper-expanded]="isExpanded(row)"
+                    >
+                        <div class="expandable-detail">
+                            <ng-container
+                                *ngTemplateOutlet="expandedRowTemplate; context: { $implicit: row }"
+                            ></ng-container>
+                        </div>
+                    </div>
+                </td>
+            </ng-container>
+        </table>
+        <!-- Loader -->
+        <div class="loader text-center p-2" *ngIf="tableService.uiState == 'loading'">
+            <div class="table-loader loader-wheel flex-center" style="align-self: center"></div>
+            <h5 class="loader-text"></h5>
+        </div>
+        <!-- Error Message -->
+        <div class="table-error text-center" *ngIf="tableService.uiState == 'error'">
+            <div class="flex-center">
+                <img class="w-35" src="../../../../../assets/images/error.png" alt="" />
+            </div>
+            <h4 class="error">{{ tableService.errorMessage }}</h4>
+            <p>Something went wrong</p>
+        </div>
+        <div class="table-error text-center" *ngIf="tableService.uiState == 'empty'">
+            <div class="flex-center">
+                <img class="w-35" src="../../../../../assets/images/error.png" alt="" />
+            </div>
+            <h4 class="error">No data Found</h4>
+            <p>There is no data to show you right now</p>
+        </div>
+    </div>
+
+    <!-- Table Footer: Pagination + Actions -->
+    <div class="table-footer" style="display: flex; justify-content: flex-end; align-items: center">
+        <mat-paginator
+            [length]="schema.pagination?.total || tableService.total"
+            [pageSizeOptions]="schema.pagination?.pageSizeOptions || [5, 10, 25]"
+            [pageSize]="schema.pagination?.pageSize || tableService.pageSize"
+            (page)="onPageChange($event)"
+            showFirstLastButtons
+        ></mat-paginator>
+    </div>
+</div>

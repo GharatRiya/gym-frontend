@@ -1,0 +1,730 @@
+// =============================================================================
+// FILE: layout.sass
+// DESCRIPTION: Layout system styles, containers, sections, and structural
+//              components using the established variables and mixins system
+// =============================================================================
+
+@use "sass:math"
+@use './_all' as *
+
+// =============================================================================
+// 1. CONTAINER SYSTEM
+// =============================================================================
+
+.container
+  width: 100%
+  margin-left: auto
+  margin-right: auto
+  @include padding-x-md
+  
+  @include tablet-up
+    max-width: $container-sm
+    
+  @include laptop-up
+    max-width: $container-md
+    
+  @include desktop-up
+    max-width: $container-lg
+    
+  @include large-up
+    max-width: $container-xl
+
+.container-sm
+  @extend .container
+  max-width: $container-sm
+
+.container-md
+  @extend .container
+  max-width: $container-md
+
+.container-lg
+  @extend .container
+  max-width: $container-lg
+
+.container-xl
+  @extend .container
+  max-width: $container-xl
+
+.container-fluid
+  width: 100%
+  @include padding-x-md
+
+// =============================================================================
+// 2. WRAPPER SYSTEM
+// =============================================================================
+
+.wrapper
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+  background: $bg-primary
+
+.app-wrapper
+  display: flex
+  min-height: 100vh
+  background: $dashboard-bg
+
+.content-wrapper
+  flex: 1
+  display: flex
+  flex-direction: column
+  @include padding-md
+  
+  @include tablet-up
+    @include padding-lg
+    
+  @include desktop-up
+    @include padding-xl
+
+.main-content
+  flex: 1
+  @include padding-lg
+  background: $surface-primary
+  border-radius: $border-radius-lg
+  box-shadow: $shadow-sm
+  
+  @include mobile-only
+    @include padding-md
+    border-radius: 0
+    box-shadow: none
+
+// =============================================================================
+// 3. HEADER SYSTEM
+// =============================================================================
+
+.header
+  background: $navbar-bg
+  border-bottom: 1px solid $border-primary
+  box-shadow: $shadow-sm
+  z-index: $z-sticky
+  
+  &__container
+    display: flex
+    align-items: center
+    justify-content: space-between
+    height: $nav-height
+    @include padding-x-lg
+    
+    @include mobile-only
+      @include padding-x-md
+
+.header-fixed
+  @extend .header
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  z-index: $z-fixed
+
+// =============================================================================
+// 4. NAVBAR SYSTEM
+// =============================================================================
+
+.navbar
+  display: flex
+  align-items: center
+  @include gap-lg
+  
+  &__brand
+    display: flex
+    align-items: center
+    font-size: $font-size-xl
+    font-weight: $font-weight-bold
+    color: $text-primary
+    text-decoration: none
+    @include gap-sm
+    
+    &:hover
+      color: $color-primary
+      
+  &__nav
+    display: flex
+    align-items: center
+    @include gap-md
+    
+    @include mobile-only
+      display: none
+      
+  &__toggle
+    display: none
+    background: none
+    border: none
+    font-size: $font-size-lg
+    color: $text-primary
+    cursor: pointer
+    @include padding-sm
+    
+    @include mobile-only
+      display: block
+    
+    &:hover
+      color: $color-primary
+
+.nav-item
+  list-style: none
+  
+  &__link
+    display: flex
+    align-items: center
+    @include padding-y-sm
+    @include padding-x-md
+    color: $text-secondary
+    text-decoration: none
+    border-radius: $border-radius-md
+    transition: $transition-normal
+    @include gap-xs
+    
+    &:hover
+      color: $text-primary
+      background: $hover-primary
+      
+    &--active
+      color: $color-primary
+      background: rgba($color-primary, 0.1)
+      font-weight: $font-weight-medium
+
+// =============================================================================
+// 5. SIDEBAR SYSTEM
+// =============================================================================
+
+.sidebar
+  width: $sidebar-width
+  background: $sidebar-bg
+  border-right: 1px solid $border-primary
+  display: flex
+  flex-direction: column
+  transition: $transition-normal
+  z-index: $z-sticky
+  
+  @include mobile-only
+    position: fixed
+    top: 0
+    @include start(0)
+    height: 100vh
+    transform: translateX(-100%)
+    z-index: $z-modal
+    
+    &.is-open
+      transform: translateX(0)
+      
+  &--collapsed
+    width: 60px
+    
+    .sidebar__menu-text
+      display: none
+      
+    .sidebar__brand-text
+      display: none
+
+.sidebar__header
+  @include padding-lg
+  border-bottom: 1px solid $border-primary
+  
+  @include mobile-only
+    @include padding-md
+
+.sidebar__brand
+  display: flex
+  align-items: center
+  font-size: $font-size-lg
+  font-weight: $font-weight-bold
+  color: $text-primary
+  text-decoration: none
+  @include gap-sm
+  
+  &:hover
+    color: $color-primary
+
+.sidebar__menu
+  flex: 1
+  @include padding-y-md
+  overflow-y: auto
+  
+  &-item
+    display: block
+    @include padding-y-sm
+    @include padding-x-lg
+    color: $text-secondary
+    text-decoration: none
+    transition: $transition-normal
+    border-radius: 0 $border-radius-lg 0 0
+    @include margin-end-md
+    
+    &:hover
+      color: $text-primary
+      background: $hover-primary
+      
+    &--active
+      color: $color-primary
+      background: rgba($color-primary, 0.1)
+      font-weight: $font-weight-medium
+      
+    &-icon
+      @include margin-end-sm
+      font-size: $font-size-lg
+      
+    &-text
+      font-size: $font-size-sm
+
+.sidebar__footer
+  @include padding-lg
+  border-top: 1px solid $border-primary
+  
+  @include mobile-only
+    @include padding-md
+
+// =============================================================================
+// 6. SECTION SYSTEM
+// =============================================================================
+
+.section
+  @include margin-bottom-xl
+  
+  &__header
+    @include margin-bottom-lg
+    @include padding-bottom-md
+    border-bottom: 1px solid $border-primary
+    
+  &__title
+    font-size: $font-size-2xl
+    font-weight: $font-weight-semibold
+    color: $text-primary
+    @include margin-bottom-xs
+    
+    @include mobile-only
+      font-size: $font-size-xl
+      
+  &__subtitle
+    color: $text-secondary
+    font-size: $font-size-base
+    
+  &__actions
+    display: flex
+    @include gap-sm
+    
+    @include mobile-only
+      flex-direction: column
+      @include gap-xs
+      margin-top: $spacing-md
+      
+  &__body
+    // Content area styles
+
+// =============================================================================
+// 7. PAGE SYSTEM
+// =============================================================================
+
+.page
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+  
+  &__header
+    background: $surface-primary
+    border-bottom: 1px solid $border-primary
+    @include padding-lg
+    
+    @include mobile-only
+      @include padding-md
+      
+  &__title
+    font-size: $font-size-3xl
+    font-weight: $font-weight-bold
+    color: $text-primary
+    @include margin-bottom-sm
+    
+    @include mobile-only
+      font-size: $font-size-2xl
+      
+  &__subtitle
+    color: $text-secondary
+    font-size: $font-size-lg
+    
+  &__breadcrumb
+    @include margin-bottom-md
+    
+  &__actions
+    display: flex
+    @include gap-sm
+    align-items: center
+    
+    @include mobile-only
+      flex-direction: column
+      align-items: stretch
+      @include gap-xs
+      
+  &__content
+    flex: 1
+    @include padding-lg
+    
+    @include mobile-only
+      @include padding-md
+      
+  &__footer
+    background: $surface-secondary
+    border-top: 1px solid $border-primary
+    @include padding-md
+    @include text-align-center
+
+// =============================================================================
+// 8. GRID SYSTEM
+// =============================================================================
+
+.row
+  display: flex
+  flex-wrap: wrap
+  @include margin-x-md
+  
+  &--no-gutters
+    margin: 0
+    
+    > .col
+      padding: 0
+
+.col
+  flex: 1
+  @include padding-x-md
+  min-width: 0
+
+// Generate responsive column classes
+@for $i from 1 through 12
+  .col-#{$i}
+    flex: 0 0 math.percentage(math.div($i, 12))
+    max-width: math.percentage(math.div($i, 12))
+
+@include tablet-up
+  @for $i from 1 through 12
+    .col-tablet-#{$i}
+      flex: 0 0 math.percentage(math.div($i, 12))
+      max-width: math.percentage(math.div($i, 12))
+
+@include laptop-up
+  @for $i from 1 through 12
+    .col-laptop-#{$i}
+      flex: 0 0 math.percentage(math.div($i, 12))
+      max-width: math.percentage(math.div($i, 12))
+
+@include desktop-up
+  @for $i from 1 through 12
+    .col-desktop-#{$i}
+      flex: 0 0 math.percentage(math.div($i, 12))
+      max-width: math.percentage(math.div($i, 12))
+
+// =============================================================================
+// 9. MODERN CSS GRID
+// =============================================================================
+
+.grid
+  display: grid
+
+.grid-cols-1
+  grid-template-columns: repeat(1, minmax(0, 1fr))
+
+.grid-cols-2
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+
+.grid-cols-3
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+
+.grid-cols-4
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+
+.grid-cols-6
+  grid-template-columns: repeat(6, minmax(0, 1fr))
+
+.grid-cols-12
+  grid-template-columns: repeat(12, minmax(0, 1fr))
+
+// Responsive grid columns
+@include tablet-up
+  .grid-tablet-cols-1
+    grid-template-columns: repeat(1, minmax(0, 1fr))
+    
+  .grid-tablet-cols-2
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    
+  .grid-tablet-cols-3
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    
+  .grid-tablet-cols-4
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+
+@include laptop-up
+  .grid-laptop-cols-1
+    grid-template-columns: repeat(1, minmax(0, 1fr))
+    
+  .grid-laptop-cols-2
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    
+  .grid-laptop-cols-3
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    
+  .grid-laptop-cols-4
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+    
+  .grid-laptop-cols-6
+    grid-template-columns: repeat(6, minmax(0, 1fr))
+
+@include desktop-up
+  .grid-desktop-cols-1
+    grid-template-columns: repeat(1, minmax(0, 1fr))
+    
+  .grid-desktop-cols-2
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    
+  .grid-desktop-cols-3
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    
+  .grid-desktop-cols-4
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+    
+  .grid-desktop-cols-6
+    grid-template-columns: repeat(6, minmax(0, 1fr))
+    
+  .grid-desktop-cols-12
+    grid-template-columns: repeat(12, minmax(0, 1fr))
+
+// =============================================================================
+// 10. CARD SYSTEM
+// =============================================================================
+
+.card
+  background: $surface-primary
+  border: 1px solid $border-primary
+  border-radius: $border-radius-lg
+  box-shadow: $shadow-sm
+  overflow: hidden
+  transition: $transition-normal
+  
+  &:hover
+    box-shadow: $shadow-md
+    transform: translateY(-2px)
+    
+  &__header
+    @include padding-lg
+    border-bottom: 1px solid $border-primary
+    background: $surface-secondary
+    
+    @include mobile-only
+      @include padding-md
+      
+  &__title
+    font-size: $font-size-lg
+    font-weight: $font-weight-semibold
+    color: $text-primary
+    @include margin-bottom-xs
+    
+  &__subtitle
+    color: $text-secondary
+    font-size: $font-size-sm
+    
+  &__body
+    @include padding-lg
+    
+    @include mobile-only
+      @include padding-md
+      
+  &__footer
+    @include padding-lg
+    border-top: 1px solid $border-primary
+    background: $surface-secondary
+    
+    @include mobile-only
+      @include padding-md
+      
+  &__actions
+    display: flex
+    @include gap-sm
+    
+    @include mobile-only
+      flex-direction: column
+      @include gap-xs
+
+// =============================================================================
+// 11. DASHBOARD LAYOUTS
+// =============================================================================
+
+.dashboard-layout
+  display: grid
+  grid-template-columns: $sidebar-width 1fr
+  grid-template-rows: auto 1fr
+  grid-template-areas: "sidebar header" "sidebar main"
+  min-height: 100vh
+
+  .dashboard-sidebar
+    grid-area: sidebar
+
+  .dashboard-header
+    grid-area: header
+    height: $nav-height
+
+  .dashboard-main
+    grid-area: main
+
+  @include tablet-down
+    grid-template-columns: 1fr
+    grid-template-areas: "header" "main"
+
+    .dashboard-sidebar
+      display: none
+
+// Website layout
+.website-layout
+  display: flex
+  flex-direction: column
+  min-height: 100vh
+
+  .website-header
+    flex-shrink: 0
+
+  .website-main
+    flex: 1
+
+  .website-footer
+    flex-shrink: 0
+
+// =============================================================================
+// 12. UTILITY LAYOUTS
+// =============================================================================
+
+.d-flex
+  display: flex !important
+
+.d-grid
+  display: grid !important
+
+.d-block
+  display: block !important
+
+.d-inline
+  display: inline !important
+
+.d-inline-block
+  display: inline-block !important
+
+.d-none
+  display: none !important
+
+// Flexbox utilities
+.flex-row
+  flex-direction: row !important
+
+.flex-column
+  flex-direction: column !important
+
+.flex-wrap
+  flex-wrap: wrap !important
+
+.flex-nowrap
+  flex-wrap: nowrap !important
+
+.justify-start
+  justify-content: flex-start !important
+
+.justify-center
+  justify-content: center !important
+
+.justify-end
+  justify-content: flex-end !important
+
+.justify-between
+  justify-content: space-between !important
+
+.justify-around
+  justify-content: space-around !important
+
+.justify-evenly
+  justify-content: space-evenly !important
+
+.align-start
+  align-items: flex-start !important
+
+.align-center
+  align-items: center !important
+
+.align-end
+  align-items: flex-end !important
+
+.align-stretch
+  align-items: stretch !important
+
+.align-baseline
+  align-items: baseline !important
+
+// Position utilities
+.position-relative
+  position: relative !important
+
+.position-absolute
+  position: absolute !important
+
+.position-fixed
+  position: fixed !important
+
+.position-sticky
+  position: sticky !important
+
+.position-static
+  position: static !important
+
+// =============================================================================
+// 13. RESPONSIVE VISIBILITY
+// =============================================================================
+
+.hidden-mobile
+  @include mobile-only
+    display: none !important
+
+.hidden-tablet
+  @include tablet-only
+    display: none !important
+
+.hidden-laptop
+  @include laptop-only
+    display: none !important
+
+.hidden-desktop
+  @include desktop-only
+    display: none !important
+
+.visible-mobile
+  display: none !important
+  
+  @include mobile-only
+    display: block !important
+
+.visible-tablet
+  display: none !important
+  
+  @include tablet-only
+    display: block !important
+
+.visible-laptop
+  display: none !important
+  
+  @include laptop-only
+    display: block !important
+
+.visible-desktop
+  display: none !important
+  
+  @include desktop-only
+    display: block !important
+
+// 🔹 Footer
+
+// .footer → global footer
+
+// .footer-fixed → sticky footer
+
+// 🔹 Special Layouts
+
+// .two-column → sidebar + content
+
+// .three-column → sidebar + content + aside
+
+// .auth-layout → login/register layout
+
+// .dashboard-layout → admin/dashboard wrapper
+
+// .grid-layout → grid-based multi-section layout

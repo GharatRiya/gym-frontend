@@ -1,0 +1,399 @@
+// @use '../../../../styles/_all' as *
+
+// // =============================================================================
+// // PAGE WRAPPER COMPONENT STYLES
+// // =============================================================================
+
+// .page-wrapper
+//     min-height: 100vh
+//     width: 100%
+//     position: relative
+//     background-color: var(--bg-primary)
+//     color: var(--text-primary)
+//     transition: var(--transition-all)
+
+//     // Theme-specific adjustments
+//     &[data-theme="dark"]
+//         background-color: var(--bg-primary)
+//         color: var(--text-primary)
+
+//     &[data-theme="high-contrast"]
+//         background-color: var(--bg-primary)
+//         color: var(--text-primary)
+
+// // =============================================================================
+// // STATUS PAGES (Loading, Error, Empty)
+// // =============================================================================
+
+// .status-page
+//     min-height: 100vh
+//     width: 100%
+//     display: flex
+//     align-items: center
+//     justify-content: center
+//     padding: var(--spacing-lg)
+
+//     .center
+//         text-align: center
+//         max-width: 500px
+//         width: 100%
+
+// .state-container
+//     padding: var(--spacing-2xl)
+//     border-radius: var(--border-radius-lg)
+//     background-color: var(--surface-primary)
+//     box-shadow: var(--shadow-md)
+//     border: 1px solid var(--border-primary)
+
+//     // Material Icons styling
+//     .mat-icon
+//         font-size: 48px
+//         width: 48px
+//         height: 48px
+//         margin-bottom: var(--spacing-lg)
+
+//     &.loading-state .mat-icon
+//         color: var(--color-primary)
+
+//     &.error .error-icon
+//         color: var(--color-error)
+
+//     &.empty-state .empty-icon
+//         color: var(--text-secondary)
+//         font-size: 64px
+//         width: 64px
+//         height: 64px
+
+//     h2
+//         font-size: var(--font-size-xl)
+//         font-weight: var(--font-weight-semibold)
+//         margin: var(--spacing-md) 0
+//         color: var(--text-primary)
+
+//     p
+//         font-size: var(--font-size-base)
+//         color: var(--text-secondary)
+//         line-height: var(--line-height-relaxed)
+//         margin-bottom: var(--spacing-lg)
+
+//     .action-bar
+//         margin-top: var(--spacing-xl)
+
+//         button
+//             min-width: 120px
+
+//             .mat-icon
+//                 font-size: 18px
+//                 width: 18px
+//                 height: 18px
+//                 margin-right: var(--spacing-xs)
+
+// // =============================================================================
+// // SHIMMER LOADING ANIMATION
+// // =============================================================================
+
+// .shimmer-container
+//     display: flex
+//     flex-direction: column
+//     gap: var(--spacing-md)
+//     width: 100%
+//     max-width: 400px
+//     margin: 0 auto
+
+// .shimmer-header,
+// .shimmer-line,
+// .shimmer-actions
+//     background: linear-gradient(90deg, var(--color-gray-200) 25%, var(--color-gray-100) 50%, var(--color-gray-200) 75%)
+//     background-size: 200% 100%
+//     animation: shimmer 1.5s infinite
+//     border-radius: var(--border-radius-sm)
+
+//     [data-theme="dark"] &,
+//     [data-theme="high-contrast"] &
+//         background: linear-gradient(90deg, var(--color-gray-800) 25%, var(--color-gray-700) 50%, var(--color-gray-800) 75%)
+
+// .shimmer-header
+//     height: 32px
+//     width: 60%
+
+// .shimmer-line
+//     height: 16px
+//     width: 100%
+
+//     &:nth-child(odd)
+//         width: 90%
+
+//     &:last-child
+//         width: 70%
+
+// .shimmer-actions
+//     height: 36px
+//     width: 120px
+//     margin-top: var(--spacing-md)
+
+// @keyframes shimmer
+//     0%
+//         background-position: -200% 0
+//     100%
+//         background-position: 200% 0
+
+// // =============================================================================
+// // TRADITIONAL LOADING ANIMATION
+// // =============================================================================
+
+// .loading
+//     height: 50px
+//     display: flex
+//     align-items: center
+//     justify-content: center
+//     margin: var(--spacing-lg) 0
+
+// .obj
+//     width: 6px
+//     height: 0px
+//     background: var(--color-primary)
+//     margin: 0 3px
+//     border-radius: 10px
+//     animation: loading 1.2s infinite
+
+//     @for $i from 2 through 8
+//         &:nth-child(#{$i})
+//             animation-delay: #{($i - 1) * 0.15}s
+
+// @keyframes loading
+//     0%
+//         height: 0
+//     50%
+//         height: 50px
+//     100%
+//         height: 0
+
+// // =============================================================================
+// // LOADED STATE LAYOUT
+// // =============================================================================
+
+// .loaded
+//     width: 100%
+//     min-height: 100vh
+//     display: flex
+//     flex-direction: column
+
+//     &.with-header
+//         .main-content
+//             flex: 1
+
+//     &.with-footer
+//         .main-content
+//             flex: 1
+
+// // =============================================================================
+// // PAGE HEADER
+// // =============================================================================
+
+// .page-header
+//     background-color: var(--surface-primary)
+//     border-bottom: 1px solid var(--border-primary)
+//     padding: var(--spacing-lg) var(--spacing-xl)
+
+//     @include mobile-only
+//         padding: var(--spacing-md) var(--spacing-lg)
+
+// .header-content
+//     display: flex
+//     align-items: flex-start
+//     justify-content: space-between
+//     gap: var(--spacing-lg)
+//     margin-bottom: var(--spacing-md)
+
+//     @include mobile-only
+//         flex-direction: column
+//         align-items: stretch
+
+// .title-section
+//     flex: 1
+
+// .page-title
+//     font-size: var(--font-size-3xl)
+//     font-weight: var(--font-weight-bold)
+//     margin: 0 0 var(--spacing-xs) 0
+//     color: var(--text-primary)
+//     line-height: var(--line-height-tight)
+
+//     @include mobile-only
+//         font-size: var(--font-size-2xl)
+
+// .page-subtitle
+//     font-size: var(--font-size-lg)
+//     color: var(--text-secondary)
+//     margin: 0
+//     line-height: var(--line-height-normal)
+
+//     @include mobile-only
+//         font-size: var(--font-size-base)
+
+// .header-actions
+//     display: flex
+//     align-items: center
+//     gap: var(--spacing-sm)
+//     flex-shrink: 0
+
+//     @include mobile-only
+//         justify-content: flex-end
+
+// // =============================================================================
+// // BREADCRUMB NAVIGATION
+// // =============================================================================
+
+// .breadcrumb-nav
+//     margin-top: var(--spacing-md)
+
+// .breadcrumb
+//     display: flex
+//     align-items: center
+//     gap: var(--spacing-xs)
+//     margin: 0
+//     padding: 0
+//     list-style: none
+//     font-size: var(--font-size-sm)
+
+// .breadcrumb-item
+//     display: flex
+//     align-items: center
+
+//     &:not(:last-child)::after
+//         content: '›'
+//         margin-left: var(--spacing-xs)
+//         color: var(--text-secondary)
+//         font-weight: var(--font-weight-medium)
+
+//     a
+//         color: var(--color-primary)
+//         text-decoration: none
+//         transition: var(--transition-fast)
+
+//         &:hover
+//             text-decoration: underline
+
+//     span
+//         color: var(--text-secondary)
+
+//         &[aria-current="page"]
+//             color: var(--text-primary)
+//             font-weight: var(--font-weight-medium)
+
+// // =============================================================================
+// // MAIN CONTENT AREA
+// // =============================================================================
+
+// .main-content
+//     flex: 1
+//     padding: var(--spacing-xl)
+//     background-color: var(--bg-secondary)
+
+//     @include mobile-only
+//         padding: var(--spacing-lg)
+
+//     @include tablet-only
+//         padding: var(--spacing-xl) var(--spacing-lg)
+
+// // =============================================================================
+// // PAGE FOOTER
+// // =============================================================================
+
+// .page-footer
+//     background-color: var(--surface-primary)
+//     border-top: 1px solid var(--border-primary)
+//     padding: var(--spacing-lg) var(--spacing-xl)
+
+//     @include mobile-only
+//         padding: var(--spacing-md) var(--spacing-lg)
+
+// .footer-content
+//     display: flex
+//     align-items: center
+//     justify-content: space-between
+//     gap: var(--spacing-lg)
+
+//     @include mobile-only
+//         flex-direction: column
+//         align-items: stretch
+
+// // =============================================================================
+// // UTILITY CLASSES
+// // =============================================================================
+
+// .illustration
+//     max-width: 200px
+//     width: 100%
+//     height: auto
+//     margin: var(--spacing-lg) auto
+//     display: block
+//     border-radius: var(--border-radius)
+
+// .message
+//     margin-top: var(--spacing-lg)
+
+//     h3
+//         font-size: var(--font-size-lg)
+//         font-weight: var(--font-weight-medium)
+//         color: var(--text-primary)
+//         margin: 0
+
+// // =============================================================================
+// // RESPONSIVE ADJUSTMENTS
+// // =============================================================================
+
+// @include mobile-only
+//     .state-container
+//         padding: var(--spacing-xl)
+//         margin: var(--spacing-md)
+
+//         .mat-icon
+//             font-size: 40px
+//             width: 40px
+//             height: 40px
+
+//         h2
+//             font-size: var(--font-size-lg)
+
+// @include tablet-only
+//     .shimmer-container
+//         max-width: 500px
+
+// @include laptop-only
+//     .header-content
+//         align-items: center
+
+// // =============================================================================
+// // ACCESSIBILITY ENHANCEMENTS
+// // =============================================================================
+
+// @media (prefers-reduced-motion: reduce)
+//     .shimmer-line,
+//     .shimmer-header,
+//     .shimmer-actions,
+//     .obj
+//         animation: none
+
+//     .shimmer-line,
+//     .shimmer-header,
+//     .shimmer-actions
+//         background: var(--color-gray-200)
+
+//         [data-theme="dark"] &,
+//         [data-theme="high-contrast"] &
+//             background: var(--color-gray-700)
+
+//     .obj
+//         background: var(--color-primary)
+//         height: 20px
+
+// // Focus styles for interactive elements
+// button:focus-visible
+//     outline: 2px solid var(--color-primary)
+//     outline-offset: 2px
+
+// a:focus-visible
+//     outline: 2px solid var(--color-primary)
+//     outline-offset: 2px
+//     border-radius: var(--border-radius-xs)

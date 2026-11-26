@@ -1,0 +1,94 @@
+<div class="dashboard-layout page-layout animate-load slideup-load">
+    <!-- Top Navigation -->
+    <header class="dashboard-header layout-header">
+        <app-nav
+            class="dashboard-nav animate-load slidefadein-down-load"
+            [isCollapsed]="isCollapsed"
+            (collapseChanged)="onSidenavToggle()"
+        >
+        </app-nav>
+    </header>
+
+    <!-- Main Layout Container -->
+    <div class="dashboard-container layout-container">
+        <mat-sidenav-container class="dashboard-sidenav-container h-full">
+            <!-- Sidenav -->
+            <mat-sidenav
+                #sidenav
+                class="dashboard-sidenav sidebar"
+                [opened]="!isCollapsed"
+                [mode]="'side'"
+                [fixedInViewport]="true"
+                [fixedTopGap]="64"
+            >
+                <div class="sidenav-content animate-load slidefadein-left-load">
+                    <app-sidenav
+                        [isCollapsed]="isCollapsed"
+                        (collapsedChange)="isCollapseds($event)"
+                        class="animate-view fadein-view"
+                    >
+                    </app-sidenav>
+                </div>
+            </mat-sidenav>
+
+            <!-- Main Content -->
+            <mat-sidenav-content class="dashboard-content main-content">
+                <div
+                    class="content-wrapper page-wrapper"
+                    [ngClass]="{
+                        'content-expanded': isCollapsed,
+                        'content-collapsed': !isCollapsed
+                    }"
+                >
+                    <!-- Page Header Section -->
+                    <header class="page-header content-header animate-view slidedown-view">
+                        <div class="header-content flex justify-between items-center">
+                            <div class="header-text">
+                                <h1 class="page-title text-xl font-bold text-primary mb-xs">
+                                    {{ translateKey(pageTitle) }}
+                                </h1>
+                                <div
+                                    class="page-breadcrumb flex items-center gap-xs text-secondary"
+                                >
+                                    <!-- Breadcrumb can be added here -->
+                                    <span class="breadcrumb-item">{{
+                                        translateKey('DASHBOARD.HOME')
+                                    }}</span>
+                                    <mat-icon class="breadcrumb-separator">chevron_right</mat-icon>
+                                    <span class="breadcrumb-current">{{
+                                        translateKey(pageTitle)
+                                    }}</span>
+                                </div>
+                            </div>
+
+                            <div class="header-actions flex gap-sm">
+                                <button
+                                    mat-icon-button
+                                    class="btn btn--ghost btn--sm pulse-hover"
+                                    [matTooltip]="translateKey('ACTION.REFRESH')"
+                                    (click)="onRefreshPage()"
+                                >
+                                    <mat-icon>refresh</mat-icon>
+                                </button>
+                                <button
+                                    mat-icon-button
+                                    class="btn btn--ghost btn--sm pulse-hover"
+                                    [matTooltip]="translateKey('COMMON.SETTINGS')"
+                                >
+                                    <mat-icon>settings</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Router Outlet for Page Content -->
+                    <main class="page-content content-main animate-view slidefadein-up-view">
+                        <div class="content-container p-lg">
+                            <router-outlet></router-outlet>
+                        </div>
+                    </main>
+                </div>
+            </mat-sidenav-content>
+        </mat-sidenav-container>
+    </div>
+</div>

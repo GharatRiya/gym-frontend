@@ -1,0 +1,319 @@
+// =============================================================================
+// FILE: _direction.sass
+// DESCRIPTION: Directional (RTL/LTR) system leveraging CSS Logical Properties
+//              and reusable mixins.
+// =============================================================================
+
+// Imports are assumed to happen in the main style sheet, but we mock the usage
+// of the shared Sass variables defined in the central _variables.sass file.
+// We assume access to: $dir-start, $dir-end, $spacing-xs, $border-radius-sm, etc.
+
+// -----------------------------------------------------------------------------
+// 1. DIRECTIONAL CSS CUSTOM PROPERTIES (Minimal Core)
+// -----------------------------------------------------------------------------
+@use './variables' as *
+
+:root
+    // LTR defaults (The foundation for aliasing in _variables.sass)
+    --dir-start: left
+    --dir-end: right
+    --text-align-start: left
+    --text-align-end: right
+
+// RTL specific values
+:root[dir="rtl"], [dir="rtl"]
+    --dir-start: right
+    --dir-end: left
+    --text-align-start: right
+    --text-align-end: left
+
+// -----------------------------------------------------------------------------
+// 2. BASE DIRECTION STYLES
+// -----------------------------------------------------------------------------
+
+body[dir="rtl"]
+    direction: rtl
+    // text-align can be set globally in styles.sass using $text-align-start
+    
+body[dir="ltr"], body:not([dir])
+    direction: ltr
+
+// -----------------------------------------------------------------------------
+// 3. REUSABLE DIRECTIONAL MIXINS (Abstracting Repetitive Logic)
+// -----------------------------------------------------------------------------
+
+/// Creates a directional property (e.g., margin-start, padding-end).
+/// Prefer this for properties that lack full logical property browser support.
+/// @param $property (string) - The CSS property (e.g., 'margin', 'padding').
+/// @param $direction (string) - 'start' or 'end'.
+/// @param $value (value) - The CSS value.
+@mixin directional-prop($property, $direction, $value)
+    // Use Logical Property as the primary instruction
+    #{$property}-inline-#{$direction}: $value
+
+    // LTR/RTL Fallbacks for maximum compatibility
+    @if $direction == start
+        [dir="ltr"] &
+            #{$property}-left: $value
+        [dir="rtl"] &
+            #{$property}-right: $value
+    @else if $direction == end
+        [dir="ltr"] &
+            #{$property}-right: $value
+        [dir="rtl"] &
+            #{$property}-left: $value
+
+// Direction-aware margin/padding/border mixins using the abstraction above
+@mixin margin-start($value)
+    @include directional-prop(margin, start, $value)
+@mixin margin-end($value)
+    @include directional-prop(margin, end, $value)
+
+@mixin padding-start($value)
+    @include directional-prop(padding, start, $value)
+@mixin padding-end($value)
+    @include directional-prop(padding, end, $value)
+
+// Convenience mixins for responsive spacing with direction awareness
+@mixin padding-start-xs
+    @include padding-start($spacing-xs)
+@mixin padding-start-sm
+    @include padding-start($spacing-sm)
+@mixin padding-start-md
+    @include padding-start($spacing-md)
+@mixin padding-start-lg
+    @include padding-start($spacing-lg)
+@mixin padding-start-xl
+    @include padding-start($spacing-xl)
+
+@mixin padding-end-xs
+    @include padding-end($spacing-xs)
+@mixin padding-end-sm
+    @include padding-end($spacing-sm)
+@mixin padding-end-md
+    @include padding-end($spacing-md)
+@mixin padding-end-lg
+    @include padding-end($spacing-lg)
+@mixin padding-end-xl
+    @include padding-end($spacing-xl)
+
+@mixin margin-start-xs
+    @include margin-start($spacing-xs)
+@mixin margin-start-sm
+    @include margin-start($spacing-sm)
+@mixin margin-start-md
+    @include margin-start($spacing-md)
+@mixin margin-start-lg
+    @include margin-start($spacing-lg)
+@mixin margin-start-xl
+    @include margin-start($spacing-xl)
+
+@mixin margin-end-xs
+    @include margin-end($spacing-xs)
+@mixin margin-end-sm
+    @include margin-end($spacing-sm)
+@mixin margin-end-md
+    @include margin-end($spacing-md)
+@mixin margin-end-lg
+    @include margin-end($spacing-lg)
+@mixin margin-end-xl
+    @include margin-end($spacing-xl)
+
+@mixin margin-end-0
+    @include margin-end(0)
+
+@mixin border-start($width, $style: solid, $color: currentColor)
+    @include directional-prop(border, start, $width $style $color)
+@mixin border-end($width, $style: solid, $color: currentColor)
+    @include directional-prop(border, end, $width $style $color)
+
+// Border width mixins
+@mixin border-start-width($width)
+    border-inline-start-width: $width
+    [dir="ltr"] &
+        border-left-width: $width
+    [dir="rtl"] &
+        border-right-width: $width
+
+@mixin border-end-width($width)
+    border-inline-end-width: $width
+    [dir="ltr"] &
+        border-right-width: $width
+    [dir="rtl"] &
+        border-left-width: $width
+
+@mixin border-x-width($width)
+    border-left-width: $width
+    border-right-width: $width
+
+// Direction-aware border radius mixins
+@mixin border-start-radius($value)
+    border-start-start-radius: $value
+    border-end-start-radius: $value
+    // Fallbacks for browsers without logical property support
+    [dir="ltr"] &
+        border-top-left-radius: $value
+        border-bottom-left-radius: $value
+    [dir="rtl"] &
+        border-top-right-radius: $value
+        border-bottom-right-radius: $value
+
+@mixin border-end-radius($value)
+    border-start-end-radius: $value
+    border-end-end-radius: $value
+    // Fallbacks for browsers without logical property support
+    [dir="ltr"] &
+        border-top-right-radius: $value
+        border-bottom-right-radius: $value
+    [dir="rtl"] &
+        border-top-left-radius: $value
+        border-bottom-left-radius: $value
+
+@mixin border-top-start-radius($value)
+    border-start-start-radius: $value
+    // Fallback
+    [dir="ltr"] &
+        border-top-left-radius: $value
+    [dir="rtl"] &
+        border-top-right-radius: $value
+
+@mixin border-top-end-radius($value)
+    border-start-end-radius: $value
+    // Fallback
+    [dir="ltr"] &
+        border-top-right-radius: $value
+    [dir="rtl"] &
+        border-top-left-radius: $value
+
+@mixin border-bottom-start-radius($value)
+    border-end-start-radius: $value
+    // Fallback
+    [dir="ltr"] &
+        border-bottom-left-radius: $value
+    [dir="rtl"] &
+        border-bottom-right-radius: $value
+
+@mixin border-bottom-end-radius($value)
+    border-end-end-radius: $value
+    // Fallback
+    [dir="ltr"] &
+        border-bottom-right-radius: $value
+    [dir="rtl"] &
+        border-bottom-left-radius: $value
+
+
+// Direction-aware positioning
+@mixin start($value)
+    left: $value
+    right: auto // Ensure the opposite is unset in LTR
+    [dir="rtl"] &
+        left: auto
+        right: $value
+
+@mixin end($value)
+    right: $value
+    left: auto
+    [dir="rtl"] &
+        right: auto
+        left: $value
+
+// Direction-aware text alignment (using aliased variables)
+@mixin text-align-start
+    text-align: $text-align-start
+
+@mixin text-align-end
+    text-align: $text-align-end
+
+@mixin text-align-center
+    text-align: center
+
+@mixin text-align-left
+    text-align: left
+
+@mixin text-align-right
+    text-align: right
+
+
+// -----------------------------------------------------------------------------
+// 4. DIRECTIONAL UTILITY CLASSES (Atomic Naming)
+// -----------------------------------------------------------------------------
+
+.u-text-start
+    @include text-align-start
+
+.u-text-end
+    @include text-align-end
+
+.u-float-start
+    float: $dir-start // Uses aliased $variable
+
+.u-float-end
+    float: $dir-end // Uses aliased $variable
+
+.u-ms-auto // Margin Start Auto
+    margin-inline-start: auto !important
+
+.u-me-auto // Margin End Auto
+    margin-inline-end: auto !important
+
+// Border radius directional utilities
+.u-border-start-radius-sm
+    @include border-start-radius($border-radius-sm)
+
+.u-border-start-radius-md
+    @include border-start-radius($border-radius-md)
+
+.u-border-start-radius-lg
+    @include border-start-radius($border-radius-lg)
+
+.u-border-end-radius-sm
+    @include border-end-radius($border-radius-sm)
+
+.u-border-end-radius-md
+    @include border-end-radius($border-radius-md)
+
+.u-border-end-radius-lg
+    @include border-end-radius($border-radius-lg)
+
+// -----------------------------------------------------------------------------
+// 5. ICON & VISUAL DIRECTIONAL MIXINS (Reusability)
+// -----------------------------------------------------------------------------
+
+/// Mixin to flip an element horizontally in RTL mode.
+@mixin flip-rtl
+    [dir="rtl"] &
+        transform: scaleX(-1)
+
+// Example of reuse in global styles or specific components:
+// Global: Rotate all back/left-facing icons in RTL
+.u-flip-rtl
+    @include flip-rtl
+    
+// The specific component and icon styles (e.g., .navbar, .icon-arrow-left) 
+// should be refactored into the main styles.sass or their respective component files, 
+// using the new mixins. For instance:
+// IN _styles.sass:
+// .icon-arrow-left, .icon-back
+//     @include flip-rtl
+
+// Button Group Fix (Highly reusable logic)
+@mixin button-group-rtl-fix($radius)
+    // Targeting the immediate children buttons
+    > .btn:first-child
+        border-top-left-radius: 0
+        border-bottom-left-radius: 0
+        border-top-right-radius: $radius // Use $radius-sm from variables
+        border-bottom-right-radius: $radius
+
+    > .btn:last-child
+        border-top-right-radius: 0
+        border-bottom-right-radius: 0
+        border-top-left-radius: $radius
+        border-bottom-left-radius: $radius
+
+// IN component/_buttons.sass:
+// .c-btn-group
+//   [dir="rtl"] &
+//     // Using the border-radius from the shared variables
+//     @include direction.button-group-rtl-fix($border-radius-sm) 
+// */

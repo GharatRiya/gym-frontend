@@ -1,0 +1,223 @@
+<div class="home-page animate-load fadein-load">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text animate-stagger">
+                    <div class="hero-badge animate-view slidefadein-up-view">
+                        <mat-icon class="badge-icon">star</mat-icon>
+                        <span>{{ translateKey('HOME.HERO.BADGE_TEXT') }}</span>
+                    </div>
+
+                    <h1 class="hero-title hero-element animate-view slidefadein-up-view">
+                        {{ translateKey(heroSection.title) }}
+                    </h1>
+
+                    <h2 class="hero-subtitle hero-element animate-view slidefadein-up-view">
+                        {{ translateKey(heroSection.subtitle) }}
+                    </h2>
+
+                    <p class="hero-description hero-element animate-view slidefadein-up-view">
+                        {{ translateKey(heroSection.description) }}
+                    </p>
+
+                    <div class="hero-actions hero-element animate-view slidefadein-up-view">
+                        <button
+                            mat-raised-button
+                            class="hero-primary-btn pulse-hover"
+                            (click)="onGetStarted()"
+                        >
+                            <mat-icon>rocket_launch</mat-icon>
+                            {{ translateKey(heroSection.primaryAction) }}
+                        </button>
+
+                        <button
+                            mat-stroked-button
+                            class="hero-secondary-btn slideup-hover"
+                            (click)="onLearnMore()"
+                        >
+                            <mat-icon>play_circle</mat-icon>
+                            {{ translateKey(heroSection.secondaryAction) }}
+                        </button>
+                    </div>
+
+                    <div class="hero-stats hero-element animate-view fadein-view">
+                        <div *ngFor="let stat of heroStats" class="hero-stat">
+                            <div class="stat-number">{{ stat.value }}</div>
+                            <div class="stat-label">{{ translateKey(stat.label) }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image animate-view scalefadein-view">
+                    <div class="hero-image-wrapper">
+                        <img
+                            src="assets/images/home/hero-illustration.svg"
+                            alt="Hero Illustration"
+                            class="hero-img bounce-hover"
+                        />
+                        <div class="hero-image-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section animate-view slidefadein-up-view">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div
+                    *ngFor="let stat of stats; let i = index"
+                    class="stat-item animate-view scalefadein-view"
+                    [style.animation-delay.ms]="i * 100"
+                >
+                    <div class="stat-icon-wrapper">
+                        <mat-icon class="stat-icon">{{ stat.icon }}</mat-icon>
+                    </div>
+                    <div class="stat-value">{{ stat.value }}</div>
+                    <div class="stat-label">{{ stat.label }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section animate-view fadein-view">
+        <div class="services-container">
+            <div class="section-header animate-view slidedown-view">
+                <h2 class="section-title">{{ translateKey('HOME.SERVICES.TITLE') }}</h2>
+                <p class="section-subtitle">{{ translateKey('HOME.SERVICES.SUBTITLE') }}</p>
+            </div>
+
+            <div class="services-grid">
+                <div
+                    *ngFor="let service of services; let i = index; trackBy: trackByServiceId"
+                    class="service-card animate-view scalefadein-view slideup-hover"
+                    [style.animation-delay.ms]="i * 100"
+                >
+                    <div class="service-header">
+                        <div class="service-icon-wrapper">
+                            <div class="service-icon-bg">
+                                <mat-icon class="service-icon">{{ service.icon }}</mat-icon>
+                            </div>
+                        </div>
+                        <h3 class="service-title">{{ service.title }}</h3>
+                    </div>
+
+                    <div class="service-content">
+                        <p class="service-description">{{ service.description }}</p>
+
+                        <ul class="service-features">
+                            <li *ngFor="let feature of service.features" class="service-feature">
+                                <mat-icon class="feature-icon">check_circle</mat-icon>
+                                <span class="feature-text">{{ feature }}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="service-actions">
+                        <button
+                            mat-button
+                            class="service-btn slideup-hover"
+                            (click)="onServiceLearnMore(service)"
+                        >
+                            {{ translateKey('HOME.SERVICES.LEARN_MORE') }}
+                            <mat-icon>arrow_forward</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section animate-view fadein-view">
+        <div class="testimonials-container">
+            <div class="section-header animate-view slidedown-view">
+                <h2 class="section-title">{{ translateKey('HOME.TESTIMONIALS.TITLE') }}</h2>
+                <p class="section-subtitle">{{ translateKey('HOME.TESTIMONIALS.SUBTITLE') }}</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div
+                    *ngFor="
+                        let testimonial of testimonials;
+                        let i = index;
+                        trackBy: trackByTestimonialId
+                    "
+                    class="testimonial-card animate-view slidefadein-left-view slideup-hover"
+                    [style.animation-delay.ms]="i * 150"
+                >
+                    <div class="testimonial-content">
+                        <div class="testimonial-rating">
+                            <mat-icon
+                                *ngFor="let star of getStarArray(testimonial.rating)"
+                                class="star"
+                                [class.filled]="star === 1"
+                            >
+                                {{ star === 1 ? 'star' : 'star_border' }}
+                            </mat-icon>
+                        </div>
+
+                        <blockquote class="testimonial-quote">
+                            "{{ testimonial.content }}"
+                        </blockquote>
+
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img
+                                    *ngIf="testimonial.avatar; else defaultAvatar"
+                                    [src]="testimonial.avatar"
+                                    [alt]="testimonial.name"
+                                />
+                                <ng-template #defaultAvatar>
+                                    <mat-icon>account_circle</mat-icon>
+                                </ng-template>
+                            </div>
+                            <div class="author-info">
+                                <div class="author-name">{{ testimonial.name }}</div>
+                                <div class="author-position">
+                                    {{ testimonial.position }},
+                                    {{ testimonial.company }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section animate-view slidefadein-up-view">
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2 class="cta-title animate-view scalefadein-view">
+                    {{ translateKey('HOME.CTA.TITLE') }}
+                </h2>
+                <p class="cta-subtitle animate-view fadein-view">
+                    {{ translateKey('HOME.CTA.SUBTITLE') }}
+                </p>
+                <div class="cta-actions animate-view slidefadein-up-view">
+                    <button
+                        mat-raised-button
+                        class="cta-primary-btn pulse-hover"
+                        (click)="onContactUs()"
+                    >
+                        <mat-icon>contact_mail</mat-icon>
+                        {{ translateKey('HOME.CTA.CONTACT_US') }}
+                    </button>
+                    <button
+                        mat-stroked-button
+                        class="cta-secondary-btn slideup-hover"
+                        (click)="onLearnMore()"
+                    >
+                        <mat-icon>explore</mat-icon>
+                        {{ translateKey('HOME.CTA.EXPLORE_SERVICES') }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

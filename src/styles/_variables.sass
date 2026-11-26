@@ -1,0 +1,376 @@
+
+@function get-css-var($name)
+  @return var(--#{$name})
+
+/// Converts pixel values to rem units.
+@function rem($px)
+  @if unitless($px)
+    @warn "rem() function expects a unit value (e.g., 24px), but received unitless: #{$px}."
+  @return $px / 16px * 1rem
+
+/// Calculates size based on the core base-unit variable.
+@function size($multiplier)
+  @return $base-unit * $multiplier
+
+// -----------------------------------------------------------------------------
+// 2. CORE FOUNDATION (Sass Native Constants)
+// -----------------------------------------------------------------------------
+$base-unit: 8px !default
+$grid-columns: 12 !default
+
+// Z-index management
+$z-dropdown: 1000 !default
+$z-sticky: 1020 !default
+$z-fixed: 1030 !default
+$z-modal-backdrop: 1040 !default
+$z-modal: 1050 !default
+$z-popover: 1060 !default
+$z-tooltip: 1070 !default
+
+// -----------------------------------------------------------------------------
+// 3. DIRECTIONAL VARIABLES
+// -----------------------------------------------------------------------------
+$dir-start: get-css-var('dir-start')
+$dir-end: get-css-var('dir-end')
+$text-align-start: get-css-var('text-align-start')
+$text-align-end: get-css-var('text-align-end')
+
+// -----------------------------------------------------------------------------
+// 4. RESPONSIVE / LAYOUT VARIABLES
+// -----------------------------------------------------------------------------
+$breakpoint-phone: get-css-var('breakpoint-phone')
+$breakpoint-tablet: get-css-var('breakpoint-tablet')
+$breakpoint-laptop: get-css-var('breakpoint-laptop')
+$breakpoint-desktop: get-css-var('breakpoint-desktop')
+$breakpoint-large: get-css-var('breakpoint-large')
+
+$nav-height: get-css-var('nav-height')
+$sidebar-width: get-css-var('sidebar-width')
+$sidebar-expanded-width: get-css-var('sidebar-expanded-width')
+$page-padding: get-css-var('page-padding')
+
+$container-sm: get-css-var('container-sm')
+$container-md: get-css-var('container-md')
+$container-lg: get-css-var('container-lg')
+$container-xl: get-css-var('container-xl')
+$container-padding: get-css-var('container-padding')
+
+// Spacing
+$spacing-xs: get-css-var('spacing-xs')
+$spacing-sm: get-css-var('spacing-sm')
+$spacing-md: get-css-var('spacing-md')
+$spacing-lg: get-css-var('spacing-lg')
+$spacing-xl: get-css-var('spacing-xl')
+$spacing-xxl: get-css-var('spacing-xxl')
+
+// Component & Icon Sizes
+$component-size-xs: get-css-var('component-size-xs')
+$component-size-sm: get-css-var('component-size-sm')
+$component-size-md: get-css-var('component-size-md')
+$component-size-lg: get-css-var('component-size-lg')
+$component-size-xl: get-css-var('component-size-xl')
+
+$icon-size-xs: get-css-var('icon-size-xs')
+$icon-size-sm: get-css-var('icon-size-sm')
+$icon-size-md: get-css-var('icon-size-md')
+$icon-size-lg: get-css-var('icon-size-lg')
+$icon-size-xl: get-css-var('icon-size-xl')
+
+// -----------------------------------------------------------------------------
+// 5. TYPOGRAPHY
+// -----------------------------------------------------------------------------
+$font-family-primary: get-css-var('font-family-primary')
+$font-family-secondary: get-css-var('font-family-secondary')
+$font-family-mono: get-css-var('font-family-mono')
+
+$font-size-xs: get-css-var('font-size-xs')
+$font-size-sm: get-css-var('font-size-sm')
+$font-size-base: get-css-var('font-size-base')
+$font-size-lg: get-css-var('font-size-lg')
+$font-size-xl: get-css-var('font-size-xl')
+$font-size-2xl: get-css-var('font-size-2xl')
+$font-size-3xl: get-css-var('font-size-3xl')
+$font-size-4xl: get-css-var('font-size-4xl')
+
+$font-weight-light: get-css-var('font-weight-light')
+$font-weight-normal: get-css-var('font-weight-normal')
+$font-weight-medium: get-css-var('font-weight-medium')
+$font-weight-semibold: get-css-var('font-weight-semibold')
+$font-weight-bold: get-css-var('font-weight-bold')
+
+$line-height-tight: get-css-var('line-height-tight')
+$line-height-normal: get-css-var('line-height-normal')
+$line-height-relaxed: get-css-var('line-height-relaxed')
+
+// -----------------------------------------------------------------------------
+// 6. COLORS
+// -----------------------------------------------------------------------------
+$color-primary-50: get-css-var('color-primary-50')
+$color-primary-100: get-css-var('color-primary-100')
+$color-primary-200: get-css-var('color-primary-200')
+$color-primary-300: get-css-var('color-primary-300')
+$color-primary-400: get-css-var('color-primary-400')
+$color-primary-500: get-css-var('color-primary-500')
+$color-primary-600: get-css-var('color-primary-600')
+$color-primary-700: get-css-var('color-primary-dark')
+$color-primary-800: get-css-var('color-primary-800')
+$color-primary-900: get-css-var('color-primary-900')
+$color-primary: get-css-var('color-primary')
+$color-primary-light: get-css-var('color-primary-light')
+$color-primary-dark: get-css-var('color-primary-dark')
+
+$color-secondary-50: get-css-var('color-secondary-50')
+$color-secondary-100: get-css-var('color-secondary-100')
+$color-secondary-200: get-css-var('color-secondary-200')
+$color-secondary-300: get-css-var('color-secondary-300')
+$color-secondary-400: get-css-var('color-secondary-400')
+$color-secondary-500: get-css-var('color-secondary-500')
+$color-secondary-600: get-css-var('color-secondary-600')
+$color-secondary-700: get-css-var('color-secondary-dark')
+$color-secondary-800: get-css-var('color-secondary-800')
+$color-secondary-900: get-css-var('color-secondary-900')
+$color-secondary: get-css-var('color-secondary')
+$color-secondary-light: get-css-var('color-secondary-light')
+$color-secondary-dark: get-css-var('color-secondary-dark')
+
+$color-accent: get-css-var('color-accent')
+$color-accent-light: get-css-var('color-accent-light')
+$color-accent-dark: get-css-var('color-accent-dark')
+
+// Semantic / status
+$color-success: get-css-var('color-success')
+$color-success-light: get-css-var('color-success-light')
+$color-success-dark: get-css-var('color-success-dark')
+
+$color-warning: get-css-var('color-warning')
+$color-warning-light: get-css-var('color-warning-light')
+$color-warning-dark: get-css-var('color-warning-dark')
+
+$color-error: get-css-var('color-error')
+$color-error-light: get-css-var('color-error-light')
+$color-error-dark: get-css-var('color-error-dark')
+
+$color-info: get-css-var('color-info')
+$color-info-light: get-css-var('color-info-light')
+$color-info-dark: get-css-var('color-info-dark')
+
+// Grayscale
+$color-white: get-css-var('color-white')
+$color-black: get-css-var('color-black')
+$color-gray-50: get-css-var('color-gray-50')
+$color-gray-100: get-css-var('color-gray-100')
+$color-gray-200: get-css-var('color-gray-200')
+$color-gray-300: get-css-var('color-gray-300')
+$color-gray-400: get-css-var('color-gray-400')
+$color-gray-500: get-css-var('color-gray-500')
+$color-gray-600: get-css-var('color-gray-600')
+$color-gray-700: get-css-var('color-gray-700')
+$color-gray-800: get-css-var('color-gray-800')
+$color-gray-900: get-css-var('color-gray-900')
+
+// -----------------------------------------------------------------------------
+// 7. SURFACES, BACKGROUNDS, TEXT, BORDERS, BUTTONS
+// -----------------------------------------------------------------------------
+$bg-primary: get-css-var('bg-primary')
+$bg-secondary: get-css-var('bg-secondary')
+$bg-tertiary: get-css-var('bg-tertiary')
+$bg-dark: get-css-var('bg-dark')
+$bg-overlay: get-css-var('bg-overlay')
+
+$surface-primary: get-css-var('surface-primary')
+$surface-secondary: get-css-var('surface-secondary')
+$surface-raised: get-css-var('surface-raised')
+$surface-overlay: get-css-var('surface-overlay')
+
+$dashboard-bg: get-css-var('dashboard-bg')
+$sidebar-bg: get-css-var('sidebar-bg')
+$navbar-bg: get-css-var('navbar-bg')
+$card-bg: get-css-var('card-bg')
+
+$text-primary: get-css-var('text-primary')
+$text-secondary: get-css-var('text-secondary')
+$text-tertiary: get-css-var('text-tertiary')
+$text-muted: get-css-var('text-muted')
+$text-disabled: get-css-var('text-disabled')
+$text-on-primary: get-css-var('text-on-primary')
+$text-on-secondary: get-css-var('text-on-secondary')
+$text-on-dark: get-css-var('text-on-dark')
+$text-on-success: get-css-var('text-on-success')
+$text-on-warning: get-css-var('text-on-warning')
+$text-on-error: get-css-var('text-on-error')
+$text-on-info: get-css-var('text-on-info')
+
+$border-primary: get-css-var('border-primary')
+$border-secondary: get-css-var('border-secondary')
+$border-focus: get-css-var('border-focus')
+$border-error: get-css-var('border-error')
+$border-success: get-css-var('border-success')
+$border-dark: get-css-var('border-dark')
+
+$hover-primary: get-css-var('hover-primary')
+$hover-secondary: get-css-var('hover-secondary')
+$focus-ring: get-css-var('focus-ring')
+$active-primary: get-css-var('active-primary')
+
+$btn-primary-bg: get-css-var('btn-primary-bg')
+$btn-primary-hover: get-css-var('btn-primary-hover')
+$btn-primary-active: get-css-var('btn-primary-active')
+$btn-primary-text: get-css-var('btn-primary-text')
+
+$btn-secondary-bg: get-css-var('btn-secondary-bg')
+$btn-secondary-hover: get-css-var('btn-secondary-hover')
+$btn-secondary-active: get-css-var('btn-secondary-active')
+$btn-secondary-text: get-css-var('btn-secondary-text')
+
+$action-btn: get-css-var('action-btn')
+$highlight-color: get-css-var('highlight-color')
+$icon-button: get-css-var('icon-button')
+
+// Button disabled states
+$btn-disabled-bg: get-css-var('btn-disabled-bg')
+$btn-disabled-text: get-css-var('btn-disabled-text')
+$btn-disabled-border: get-css-var('btn-disabled-border')
+
+// Button border states
+$btn-primary-border: get-css-var('btn-primary-border')
+$btn-secondary-border: get-css-var('btn-secondary-border')
+$btn-primary-hover-border: get-css-var('btn-primary-hover-border')
+$btn-secondary-hover-border: get-css-var('btn-secondary-hover-border')
+$btn-primary-active-border: get-css-var('btn-primary-active-border')
+$btn-secondary-active-border: get-css-var('btn-secondary-active-border')
+
+// -----------------------------------------------------------------------------
+// 8. STATUS INDICATORS
+// -----------------------------------------------------------------------------
+$status-success: get-css-var('status-success')
+$status-success-bg: get-css-var('status-success-bg')
+$status-warning: get-css-var('status-warning')
+$status-warning-bg: get-css-var('status-warning-bg')
+$status-error: get-css-var('status-error')
+$status-error-bg: get-css-var('status-error-bg')
+$status-info: get-css-var('status-info')
+$status-info-bg: get-css-var('status-info-bg')
+$status-pending: get-css-var('status-pending')
+$status-pending-bg: get-css-var('status-pending-bg')
+
+// -----------------------------------------------------------------------------
+// 9. FORM ELEMENTS
+// -----------------------------------------------------------------------------
+$form-bg: get-css-var('form-bg')
+$form-border: get-css-var('form-border')
+$form-border-focus: get-css-var('form-border-focus')
+$form-border-error: get-css-var('form-border-error')
+$form-text: get-css-var('form-text')
+$form-placeholder: get-css-var('form-placeholder')
+$form-label: get-css-var('form-label')
+$form-disabled-bg: get-css-var('form-disabled-bg')
+$form-disabled-text: get-css-var('form-disabled-text')
+
+// Form validation states
+$form-valid-border: get-css-var('form-valid-border')
+$form-invalid-border: get-css-var('form-invalid-border')
+$form-valid-bg: get-css-var('form-valid-bg')
+$form-invalid-bg: get-css-var('form-invalid-bg')
+$form-valid-text: get-css-var('form-valid-text')
+$form-invalid-text: get-css-var('form-invalid-text')
+
+$input-light: get-css-var('input-light')
+$input-border: get-css-var('input-border')
+$input-focus: get-css-var('input-focus')
+$input-bg: get-css-var('input-bg')
+$input-shadow: get-css-var('input-shadow')
+$input-placeholder: get-css-var('input-placeholder')
+$input-focus-border: get-css-var('input-focus-border')
+$input-focus-shadow: get-css-var('input-focus-shadow')
+$input-focus-bg: get-css-var('input-focus-bg')
+$input-disabled-bg: get-css-var('input-disabled-bg')
+$input-disabled-border: get-css-var('input-disabled-border')
+$input-disabled-text: get-css-var('input-disabled-text')
+$input-disabled-placeholder: get-css-var('input-disabled-placeholder')
+$input-readonly-bg: get-css-var('input-readonly-bg')
+$input-readonly-border: get-css-var('input-readonly-border')
+$input-addon-bg: get-css-var('input-addon-bg')
+$input-addon-text: get-css-var('input-addon-text')
+
+// -----------------------------------------------------------------------------
+// 9.1. TABLE ELEMENTS
+// -----------------------------------------------------------------------------
+$table-bg: get-css-var('table-bg')
+$table-border: get-css-var('table-border')
+$table-striped-bg: get-css-var('table-striped-bg')
+$table-hover-bg: get-css-var('table-hover-bg')
+$table-head-bg: get-css-var('table-head-bg')
+$table-head-text: get-css-var('table-head-text')
+$table-foot-bg: get-css-var('table-foot-bg')
+$table-foot-text: get-css-var('table-foot-text')
+$table-dark-bg: get-css-var('table-dark-bg')
+$table-dark-text: get-css-var('table-dark-text')
+$table-dark-border: get-css-var('table-dark-border')
+$table-dark-head-bg: get-css-var('table-dark-head-bg')
+$table-dark-head-text: get-css-var('table-dark-head-text')
+$table-dark-hover-bg: get-css-var('table-dark-hover-bg')
+$table-light-bg: get-css-var('table-light-bg')
+$table-light-text: get-css-var('table-light-text')
+$table-light-border: get-css-var('table-light-border')
+$table-light-head-bg: get-css-var('table-light-head-bg')
+$table-light-head-text: get-css-var('table-light-head-text')
+
+// -----------------------------------------------------------------------------
+// 10. BORDER RADIUS
+// -----------------------------------------------------------------------------
+$border-radius-xs: get-css-var('border-radius-xs')
+$border-radius-sm: get-css-var('border-radius-sm')
+$border-radius: get-css-var('border-radius')
+$border-radius-md: get-css-var('border-radius-md')
+$border-radius-lg: get-css-var('border-radius-lg')
+$border-radius-xl: get-css-var('border-radius-xl')
+$border-radius-full: get-css-var('border-radius-full')
+
+// -----------------------------------------------------------------------------
+// 11. SHADOWS
+// -----------------------------------------------------------------------------
+$shadow-xs: get-css-var('shadow-xs')
+$shadow-sm: get-css-var('shadow-sm')
+$shadow: get-css-var('shadow')
+$shadow-md: get-css-var('shadow-md')
+$shadow-lg: get-css-var('shadow-lg')
+$shadow-xl: get-css-var('shadow-xl')
+$shadow-2xl: get-css-var('shadow-2xl')
+$shadow-inner: get-css-var('shadow-inner')
+
+// -----------------------------------------------------------------------------
+// 12. TRANSITIONS & ANIMATIONS
+// -----------------------------------------------------------------------------
+$transition-fast: get-css-var('transition-fast')
+$transition-normal: get-css-var('transition-normal')
+$transition-slow: get-css-var('transition-slow')
+$transition-all: get-css-var('transition-all')
+$cubic-in: get-css-var('cubic-in')
+$cubic-out: get-css-var('cubic-out')
+$cubic-in-out: get-css-var('cubic-in-out')
+
+// -----------------------------------------------------------------------------
+// 13. LEGACY / BACKWARD COMPATIBILITY
+// -----------------------------------------------------------------------------
+$primary: get-css-var('primary')
+$secondary: get-css-var('secondary')
+$accent: get-css-var('accent')
+$success: get-css-var('success')
+$warning: get-css-var('warning')
+$error: get-css-var('error')
+$info: get-css-var('info')
+$text-color: get-css-var('text-color')
+$bg-color: get-css-var('bg-color')
+$shadow-small: get-css-var('shadow-small')
+$shadow-medium: get-css-var('shadow-medium')
+$shadow-large: get-css-var('shadow-large')
+
+$bg-light: get-css-var('bg-light')
+$bg-grey: get-css-var('bg-grey')
+$text-light: get-css-var('text-light')
+$text-dark: get-css-var('text-dark')
+$text-grey: get-css-var('text-grey')
+$paragraph: get-css-var('paragraph')
+$toast-bg: get-css-var('toast-bg')
+$btn-bg: get-css-var('btn-bg')
+$btn-hover: get-css-var('btn-hover')

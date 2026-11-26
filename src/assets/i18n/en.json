@@ -1,0 +1,186 @@
+{
+    "TITLE": "Welcome to Dashboard",
+    "COMMON": {
+        "PAGE_OPEN_FAILED": "Failed to open the {{page}} page.",
+        "SETTINGS": "Settings"
+    },
+    "ACTION": {
+        "EDIT": "Edit",
+        "DELETE": "Delete",
+        "VIEW": "View",
+        "RETRY": "Retry",
+        "REFRESH": "Refresh"
+    },
+    "STATES": {
+        "LOADING": "Loading...",
+        "PROCESSING": "Processing...",
+        "ERROR": "An error occurred",
+        "SUCCESS": "Operation completed successfully",
+        "NO_DATA": "No data available"
+    },
+    "LAYOUT": {
+        "HEADER": "Header",
+        "BREADCRUMB": "Breadcrumb"
+    },
+    "THEME": {
+        "TITLE": "Theme Mode",
+        "LIGHT": "Light Theme",
+        "DARK": "Dark Theme",
+        "AUTO": "Auto (System Preference)"
+    },
+    "LANGUAGE": {
+        "ENGLISH": "English",
+        "FRENCH": "Français"
+    },
+    "VALIDATION": {
+        "REQUIRED": "This field is required",
+        "EMAIL_INVALID": "Please enter a valid email address",
+        "PASSWORD_MIN_LENGTH": "Password must be at least {{min}} characters",
+        "PASSWORDS_DONT_MATCH": "Passwords do not match",
+        "MIN_LENGTH": "Must be at least {{min}} characters",
+        "MAX_LENGTH": "Must be no more than {{max}} characters",
+        "PATTERN_MISMATCH": "Invalid format",
+        "NUMBER_INVALID": "Please enter a valid number",
+        "URL_INVALID": "Please enter a valid URL",
+        "DATE_INVALID": "Please enter a valid date",
+        "TIME_INVALID": "Please enter a valid time",
+        "PHONE_INVALID": "Please enter a valid phone number",
+        "POSTCODE_INVALID": "Please enter a valid postal code",
+        "CREDIT_CARD_INVALID": "Please enter a valid credit card number",
+        "RANGE_ERROR": "Value must be between {{min}} and {{max}}",
+        "FILE_SIZE_ERROR": "File size must be less than {{maxSize}}",
+        "FILE_TYPE_ERROR": "Invalid file type. Allowed types: {{allowedTypes}}",
+        "CUSTOM_ERROR": "{{message}}"
+    },
+    "API": {
+        "ERROR": {
+            "DEFAULT": "Something went wrong. Please try again later.",
+            "NETWORK": "Network error. Please check your internet connection.",
+            "TIMEOUT": "Request timed out. Please try again.",
+            "SERVER": "Server error. Please try again later.",
+            "NOT_FOUND": "The requested resource was not found.",
+            "UNAUTHORIZED": "You are not authorized to perform this action.",
+            "FORBIDDEN": "Access to this resource is forbidden.",
+            "BAD_REQUEST": "Bad request. Please check your input and try again.",
+            "CONFLICT": "This resource already exists or conflicts with existing data.",
+            "UNPROCESSABLE_ENTITY": "The data provided is invalid.",
+            "TOO_MANY_REQUESTS": "Too many requests. Please try again later.",
+            "SERVICE_UNAVAILABLE": "Service is temporarily unavailable. Please try again later.",
+            "VALIDATION_ERROR": "Validation failed. Please check your input.",
+            "AUTHENTICATION_FAILED": "Authentication failed. Please login again.",
+            "SESSION_EXPIRED": "Your session has expired. Please login again.",
+            "PERMISSION_DENIED": "You don't have permission to perform this action."
+        },
+        "SUCCESS": {
+            "DEFAULT": "Operation completed successfully.",
+            "CREATED": "{{item}} created successfully.",
+            "UPDATED": "{{item}} updated successfully.",
+            "DELETED": "{{item}} deleted successfully.",
+            "SAVED": "Changes saved successfully.",
+            "UPLOADED": "File uploaded successfully.",
+            "DOWNLOADED": "File downloaded successfully.",
+            "SENT": "Message sent successfully.",
+            "COPIED": "Copied to clipboard successfully.",
+            "SHARED": "Shared successfully.",
+            "EXPORTED": "Data exported successfully.",
+            "IMPORTED": "Data imported successfully.",
+            "RESET": "Reset completed successfully.",
+            "RESTORED": "Restored successfully.",
+            "SYNCHRONIZED": "Synchronized successfully."
+        }
+    },
+    "ERRORS": {
+        "PAGE_NOT_FOUND": {
+            "TITLE": "Page Not Found",
+            "MESSAGE": "The page you're looking for doesn't exist.",
+            "ACTION": "Go to Homepage"
+        },
+        "SERVER_ERROR": {
+            "TITLE": "Server Error",
+            "MESSAGE": "Something went wrong on our end. Please try again later.",
+            "ACTION": "Try Again"
+        },
+        "UNAUTHORIZED": {
+            "TITLE": "Unauthorized",
+            "MESSAGE": "You don't have permission to access this page.",
+            "ACTION": "Sign In"
+        },
+        "FORBIDDEN": {
+            "TITLE": "Access Forbidden",
+            "MESSAGE": "You don't have permission to access this resource.",
+            "ACTION": "Go Back"
+        },
+        "NETWORK_ERROR": {
+            "TITLE": "Network Error",
+            "MESSAGE": "Please check your internet connection and try again.",
+            "ACTION": "Retry"
+        },
+        "GENERIC": "An unexpected error occurred",
+        "NETWORK": "Network connection error",
+        "RETRY": "Please try again",
+        "CONTACT_SUPPORT": "Please contact support if the problem persists"
+    },
+    "NAVBAR": {
+        "BRAND_NAME": "MyApp"
+    },
+    "FOOTER": {
+        "BRAND_NAME": "MyApp",
+        "COMPANY_TAGLINE": "Innovating the Future",
+        "COMPANY_DESCRIPTION": "Connecting People, Empowering Innovation.",
+        "CONNECT_WITH_US": "Connect with us on social media:",
+        "NEWSLETTER_TITLE": "Subscribe to our Newsletter",
+        "NEWSLETTER_DESCRIPTION": "Get the latest updates and offers.",
+        "SUBSCRIBE": "Subscribe",
+        "ALL_RIGHTS_RESERVED": "All rights reserved.",
+        "COMPANY": "Company",
+        "ABOUT_US": "About Us",
+        "CAREERS": "Careers",
+        "TEAM": "Team",
+        "PRESS": "Press",
+        "BLOG": "Blog",
+        "SERVICES": "Services",
+        "WEB_DEVELOPMENT": "Web Development",
+        "MOBILE_DEVELOPMENT": "Mobile Development",
+        "CONSULTING": "Consulting",
+        "DIGITAL_MARKETING": "Digital Marketing",
+        "SUPPORT": "Support",
+        "RESOURCES": "Resources",
+        "DOCUMENTATION": "Documentation",
+        "API_REFERENCE": "API Reference",
+        "TUTORIALS": "Tutorials",
+        "FAQ": "Frequently Asked Questions",
+        "STATUS_PAGE": "Status Page",
+        "LEGAL": "Legal",
+        "PRIVACY_POLICY": "Privacy Policy",
+        "TERMS_OF_SERVICE": "Terms of Service",
+        "COOKIE_POLICY": "Cookie Policy",
+        "GDPR_COMPLIANCE": "GDPR Compliance",
+        "ACCESSIBILITY": "Accessibility",
+        "PRIVACY": "Privacy",
+        "TERMS": "Terms",
+        "COOKIES": "Cookies",
+        "SITEMAP": "Sitemap",
+        "EMAIL_PLACEHOLDER": "Enter your email address",
+        "TRUST": {
+            "SSL_SECURED": "SSL Secured",
+            "GDPR_COMPLIANT": "GDPR Compliant",
+            "SOC2_CERTIFIED": "SOC 2 Certified"
+        },
+        "NEWSLETTER": {
+            "EXCLUSIVE_UPDATES": "Exclusive Updates",
+            "INDUSTRY_INSIGHTS": "Industry Insights",
+            "NO_SPAM_GUARANTEE": "No Spam Guarantee"
+        }
+    },
+    "DASHBOARD": {
+        "TITLE": "Dashboard",
+        "HOME": "Home"
+    },
+    "HOME": {
+        "CTA": {
+            "TITLE": "Welcome to MyApp",
+            "SUBTITLE": "Your one-stop solution for all your needs.",
+            "CONTACT_US": "Contact Us"
+        }
+    }
+}

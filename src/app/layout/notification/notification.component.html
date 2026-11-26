@@ -1,0 +1,23 @@
+<!-- notification-panel.component.html -->
+<div class="notification-panel">
+    <div *ngFor="let n of notifications" class="notification-item">
+        <div class="avatar">
+            <img [src]="n.avatar" alt="user avatar" />
+        </div>
+        <div class="notification-content">
+            <p [innerHTML]="n.message"></p>
+            <img *ngIf="n.image" class="preview-image" [src]="n.image" />
+            <div *ngIf="n.actions" class="actions">
+                <button *ngFor="let action of n.actions" class="action-btn">
+                    {{ action }}
+                </button>
+            </div>
+            <small>{{ n.time }}</small>
+        </div>
+        <button class="more-btn">⋮</button>
+    </div>
+
+    <div class="load-more">
+        <button>Load more notifications</button>
+    </div>
+</div>

@@ -1,0 +1,234 @@
+<!-- Modern Smart Footer Design -->
+<footer class="modern-smart-footer">
+    <!-- Main Footer Content -->
+    <div class="footer-main-section animate-view slidefadein-up-view">
+        <div class="footer-container">
+            <!-- Enhanced Brand Section -->
+            <div class="footer-brand-section animate-stagger">
+                <!-- Smart Brand Header -->
+                <div class="smart-brand-header">
+                    <div class="brand-logo-container">
+                        <div class="brand-icon-wrapper">
+                            <div class="brand-smart-icon">
+                                <mat-icon class="brand-main-icon">rocket_launch</mat-icon>
+                                <div class="brand-icon-glow"></div>
+                            </div>
+                        </div>
+                        <div class="brand-text-container">
+                            <h3 class="brand-main-text">{{ translateKey('FOOTER.BRAND_NAME') }}</h3>
+                            <span class="brand-tagline">{{
+                                translateKey('FOOTER.COMPANY_TAGLINE')
+                            }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Description -->
+                <p class="footer-smart-description">
+                    {{ translateKey('FOOTER.COMPANY_DESCRIPTION') }}
+                </p>
+
+                <!-- Smart Contact Grid -->
+                <div class="smart-contact-grid">
+                    <div
+                        class="contact-smart-item"
+                        *ngFor="let contact of smartContactInfo; index as i"
+                    >
+                        <div class="contact-icon-wrapper">
+                            <mat-icon
+                                class="contact-smart-icon"
+                                [style.--contact-color]="contact.color"
+                            >
+                                {{ contact.icon }}
+                            </mat-icon>
+                        </div>
+                        <div class="contact-info-content">
+                            <span class="contact-label">{{ translateKey(contact.label) }}</span>
+                            <a
+                                *ngIf="contact.type === 'link'; else textContent"
+                                [href]="contact.href"
+                                class="contact-smart-link"
+                            >
+                                {{ contact.value }}
+                            </a>
+                            <ng-template #textContent>
+                                <span class="contact-smart-text">{{ contact.value }}</span>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Social Media -->
+                <div class="smart-social-section">
+                    <h4 class="social-section-title">
+                        {{ translateKey('FOOTER.CONNECT_WITH_US') }}
+                    </h4>
+                    <div class="smart-social-grid">
+                        <button
+                            *ngFor="let social of smartSocialLinks; index as i"
+                            mat-icon-button
+                            class="smart-social-btn"
+                            [style.--social-color]="social.color"
+                            [style.animation-delay.ms]="i * 100"
+                            (click)="openSocialLink(social.url)"
+                            [attr.aria-label]="social.name"
+                            [matTooltip]="social.name"
+                        >
+                            <mat-icon [fontIcon]="social.icon"></mat-icon>
+                            <div class="social-btn-glow"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Navigation Grid -->
+            <div class="footer-nav-grid">
+                <div
+                    *ngFor="let section of smartFooterSections; trackBy: trackByRoute; index as i"
+                    class="footer-nav-section"
+                    [style.animation-delay.ms]="(i + 1) * 150"
+                >
+                    <div class="nav-section-header">
+                        <mat-icon class="section-icon" [style.--section-color]="section.color">
+                            {{ section.icon }}
+                        </mat-icon>
+                        <h4 class="nav-section-title">{{ translateKey(section.title) }}</h4>
+                    </div>
+
+                    <ul class="smart-nav-links">
+                        <li
+                            *ngFor="let link of section.links; trackBy: trackByRoute; index as j"
+                            class="smart-nav-item"
+                            [style.animation-delay.ms]="(i + 1) * 150 + (j + 1) * 50"
+                        >
+                            <a
+                                [routerLink]="link.route"
+                                class="smart-nav-link"
+                                [class.external]="link.external"
+                            >
+                                <span class="link-text">{{ translateKey(link.label) }}</span>
+                                <mat-icon *ngIf="link.external" class="external-icon"
+                                    >open_in_new</mat-icon
+                                >
+                                <div class="link-underline"></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Enhanced Newsletter Section -->
+            <div class="smart-newsletter-section">
+                <div class="newsletter-header">
+                    <div class="newsletter-icon-wrapper">
+                        <mat-icon class="newsletter-icon">mail_outline</mat-icon>
+                        <div class="newsletter-icon-pulse"></div>
+                    </div>
+                    <div class="newsletter-text-content">
+                        <h4 class="newsletter-title">
+                            {{ translateKey('FOOTER.NEWSLETTER_TITLE') }}
+                        </h4>
+                        <p class="newsletter-subtitle">
+                            {{ translateKey('FOOTER.NEWSLETTER_DESCRIPTION') }}
+                        </p>
+                    </div>
+                </div>
+
+                <form
+                    class="smart-newsletter-form"
+                    (ngSubmit)="subscribeNewsletter()"
+                    #newsletterForm="ngForm"
+                >
+                    <div class="newsletter-input-container">
+                        <div class="input-wrapper">
+                            <mat-icon class="input-icon">email</mat-icon>
+                            <input
+                                type="email"
+                                class="smart-newsletter-input"
+                                [placeholder]="'FOOTER.EMAIL_PLACEHOLDER' | translate"
+                                [(ngModel)]="newsletterEmail"
+                                name="newsletterEmail"
+                                required
+                                email
+                                #emailInput="ngModel"
+                            />
+                            <div class="input-focus-ring"></div>
+                        </div>
+                        <button
+                            type="submit"
+                            mat-raised-button
+                            class="smart-newsletter-btn"
+                            [disabled]="!newsletterForm.valid || isSubscribing"
+                        >
+                            <span *ngIf="!isSubscribing">{{
+                                translateKey('FOOTER.SUBSCRIBE')
+                            }}</span>
+                            <span *ngIf="isSubscribing">{{
+                                translateKey('STATES.PROCESSING')
+                            }}</span>
+                            <mat-icon class="btn-icon">{{
+                                isSubscribing ? 'hourglass_empty' : 'send'
+                            }}</mat-icon>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+
+                    <!-- Newsletter Benefits -->
+                    <div class="newsletter-benefits">
+                        <div class="benefit-item" *ngFor="let benefit of newsletterBenefits">
+                            <mat-icon class="benefit-icon">{{ benefit.icon }}</mat-icon>
+                            <span class="benefit-text">{{ translateKey(benefit.text) }}</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Footer Bottom -->
+    <div class="footer-bottom-section animate-view slidefadein-up-view">
+        <div class="footer-container">
+            <div class="footer-bottom-content">
+                <!-- Enhanced Copyright -->
+                <div class="smart-copyright">
+                    <div class="copyright-main">
+                        <span class="copyright-symbol">©</span>
+                        <span class="copyright-year">{{ currentYear }}</span>
+                        <a [routerLink]="'/home'" class="copyright-brand">
+                            {{ translateKey('FOOTER.BRAND_NAME') }}
+                        </a>
+                    </div>
+                    <p class="copyright-text">{{ translateKey('FOOTER.ALL_RIGHTS_RESERVED') }}</p>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="legal-links">
+                    <a
+                        *ngFor="let legal of legalLinks; last as isLast"
+                        [routerLink]="legal.route"
+                        class="legal-link"
+                    >
+                        {{ translateKey(legal.label) }}
+                        <span *ngIf="!isLast" class="legal-separator">•</span>
+                    </a>
+                </div>
+
+                <!-- Smart Trust Indicators -->
+                <div class="trust-indicators">
+                    <div class="trust-item" *ngFor="let trust of trustIndicators">
+                        <mat-icon class="trust-icon" [style.--trust-color]="trust.color">
+                            {{ trust.icon }}
+                        </mat-icon>
+                        <span class="trust-text">{{ translateKey(trust.text) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="footer-decoration">
+        <div class="decoration-gradient"></div>
+        <div class="decoration-pattern"></div>
+    </div>
+</footer>

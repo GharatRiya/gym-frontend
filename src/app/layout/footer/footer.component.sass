@@ -1,0 +1,379 @@
+@use '../../../styles/_all' as *
+
+.modern-smart-footer
+  background: linear-gradient(135deg, $surface-primary 0%, $surface-secondary 100%)
+  border-top: 1px solid $border-primary
+  
+  // Main Footer Section - using our spacing system
+  .footer-main-section
+    @include padding-y-xl
+    
+    @include mobile-only
+      @include padding-y-lg
+      
+  .footer-container
+    max-width: 1200px
+    margin: 0 auto
+    @include padding-x-lg
+    
+    @include mobile-only
+      @include padding-x-md
+      
+  // Brand Section - reusing our design patterns
+  .footer-brand-section
+    @include margin-bottom-xl
+    
+    @include desktop-up
+      max-width: 400px
+      
+  .smart-brand-header
+    @include margin-bottom-md
+    
+  .brand-logo-container
+    display: flex
+    align-items: center
+    @include gap-md
+    @include margin-bottom-sm
+    
+  .brand-smart-icon
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 56px
+    height: 56px
+    background: linear-gradient(135deg, $color-primary, $color-secondary)
+    border-radius: $border-radius-full
+    box-shadow: $shadow-md
+    
+    .brand-main-icon
+      color: white
+      font-size: 28px
+      
+  .brand-text-container
+    flex: 1
+    
+  .brand-main-text
+    font-size: $font-size-xl
+    font-weight: $font-weight-bold
+    color: $text-primary
+    margin: 0
+    @include margin-bottom-xs
+    
+  .brand-tagline
+    font-size: $font-size-sm
+    color: $text-secondary
+    font-weight: $font-weight-medium
+    
+  .footer-smart-description
+    color: $text-secondary
+    line-height: $line-height-relaxed
+    @include margin-bottom-lg
+    font-size: $font-size-base
+    
+  // Contact Grid - using our grid system
+  .smart-contact-grid
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+    @include gap-md
+    @include margin-bottom-lg
+    
+    @include mobile-only
+      grid-template-columns: 1fr
+      @include gap-sm
+      
+  .contact-smart-item
+    display: flex
+    align-items: flex-start
+    @include gap-sm
+    @include padding-sm
+    border-radius: $border-radius-md
+    border: 1px solid transparent
+    transition: $transition-fast
+    
+    &:hover
+      background: rgba($color-primary, 0.05)
+      border-color: rgba($color-primary, 0.2)
+      transform: translateY(-2px)
+      
+  .contact-icon-wrapper
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 40px
+    height: 40px
+    border-radius: $border-radius-md
+    background: rgba($color-primary, 0.1)
+    
+  .contact-smart-icon
+    color: $color-primary
+    font-size: 20px
+    
+  .contact-info-content
+    flex: 1
+    
+  .contact-label
+    display: block
+    font-size: $font-size-xs
+    color: $text-muted
+    font-weight: $font-weight-medium
+    text-transform: uppercase
+    letter-spacing: 0.5px
+    @include margin-bottom-xs
+    
+  .contact-smart-link, .contact-smart-text
+    color: $text-secondary
+    text-decoration: none
+    font-weight: $font-weight-medium
+    transition: $transition-fast
+    
+  .contact-smart-link
+    &:hover
+      color: $color-primary
+      
+  // Social Media - using our button patterns
+  .smart-social-section
+    @include margin-bottom-lg
+    
+  .social-section-title
+    font-size: $font-size-base
+    font-weight: $font-weight-semibold
+    color: $text-primary
+    @include margin-bottom-md
+    
+  .smart-social-grid
+    display: flex
+    @include gap-sm
+    flex-wrap: wrap
+    
+  .smart-social-btn
+    width: 48px
+    height: 48px
+    border-radius: $border-radius-md
+    background: rgba($color-primary, 0.1)
+    color: $color-primary
+    transition: $transition-fast
+    
+    &:hover
+      background: $color-primary
+      color: white
+      transform: translateY(-3px)
+      box-shadow: $shadow-md
+      
+  // Navigation Grid - reusing layout patterns
+  .footer-nav-grid
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+    @include gap-xl
+    @include margin-bottom-xl
+    
+    @include mobile-only
+      grid-template-columns: 1fr
+      @include gap-lg
+      
+  .footer-nav-section
+    @include text-align-start
+    
+  .nav-section-header
+    display: flex
+    align-items: center
+    @include gap-sm
+    @include margin-bottom-md
+    
+  .section-icon
+    color: $color-primary
+    font-size: 20px
+    
+  .nav-section-title
+    font-size: $font-size-lg
+    font-weight: $font-weight-semibold
+    color: $text-primary
+    margin: 0
+    
+  .smart-nav-links
+    list-style: none
+    margin: 0
+    padding: 0
+    
+  .smart-nav-item
+    @include margin-bottom-sm
+    
+  .smart-nav-link
+    color: $text-secondary
+    text-decoration: none
+    font-weight: $font-weight-medium
+    transition: $transition-fast
+    
+    &:hover
+      color: $color-primary
+      transform: translateX(4px)
+      
+  // Newsletter Section - using our form system
+  .smart-newsletter-section
+    background: rgba($surface-secondary, 0.5)
+    @include padding-lg
+    border-radius: $border-radius-lg
+    border: 1px solid $border-primary
+    
+  .newsletter-header
+    display: flex
+    align-items: flex-start
+    @include gap-md
+    @include margin-bottom-lg
+    
+    @include mobile-only
+      flex-direction: column
+      @include gap-sm
+      
+  .newsletter-icon
+    color: $color-primary
+    font-size: 32px
+    
+  .newsletter-title
+    font-size: $font-size-lg
+    font-weight: $font-weight-bold
+    color: $text-primary
+    margin: 0
+    @include margin-bottom-xs
+    
+  .newsletter-subtitle
+    color: $text-secondary
+    margin: 0
+    line-height: $line-height-normal
+    
+  .newsletter-input-container
+    display: flex
+    @include gap-sm
+    @include margin-bottom-md
+    
+    @include mobile-only
+      flex-direction: column
+      
+  .smart-newsletter-input
+    flex: 1
+    @include padding-sm
+    border: 2px solid $border-primary
+    border-radius: $border-radius-md
+    background: $surface-primary
+    color: $text-primary
+    font-size: $font-size-base
+    transition: $transition-fast
+    
+    &:focus
+      outline: none
+      border-color: $color-primary
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1)
+      
+  .smart-newsletter-btn
+    @include padding-x-lg
+    background: linear-gradient(135deg, $color-primary, $color-secondary)
+    color: white
+    font-weight: $font-weight-semibold
+    border-radius: $border-radius-md
+    transition: $transition-fast
+    
+    &:hover:not(:disabled)
+      transform: translateY(-2px)
+      box-shadow: $shadow-lg
+      
+  .newsletter-benefits
+    display: flex
+    flex-wrap: wrap
+    @include gap-md
+    
+    @include mobile-only
+      flex-direction: column
+      @include gap-sm
+      
+  .benefit-item
+    display: flex
+    align-items: center
+    @include gap-xs
+    color: $text-secondary
+    font-size: $font-size-sm
+    
+  .benefit-icon
+    color: $color-success
+    font-size: 16px
+    
+  // Footer Bottom - using our layout system
+  .footer-bottom-section
+    background: rgba($surface-secondary, 0.8)
+    @include padding-y-md
+    border-top: 1px solid $border-primary
+    
+  .footer-bottom-content
+    display: flex
+    align-items: center
+    justify-content: space-between
+    flex-wrap: wrap
+    @include gap-md
+    
+    @include mobile-only
+      flex-direction: column
+      text-align: center
+      @include gap-sm
+      
+  .smart-copyright
+    @include text-align-start
+    
+    @include mobile-only
+      text-align: center
+      
+  .copyright-main
+    display: flex
+    align-items: center
+    @include gap-xs
+    @include margin-bottom-xs
+    font-weight: $font-weight-semibold
+    
+  .copyright-symbol
+    color: $color-primary
+    font-size: $font-size-lg
+    
+  .copyright-brand
+    color: $color-primary
+    text-decoration: none
+    transition: $transition-fast
+    
+    &:hover
+      color: $color-secondary
+      
+  .copyright-text
+    color: $text-muted
+    font-size: $font-size-sm
+    margin: 0
+    
+  .legal-links
+    display: flex
+    align-items: center
+    @include gap-sm
+    flex-wrap: wrap
+    
+  .legal-link
+    color: $text-secondary
+    text-decoration: none
+    font-size: $font-size-sm
+    transition: $transition-fast
+    
+    &:hover
+      color: $color-primary
+      
+  .trust-indicators
+    display: flex
+    @include gap-md
+    
+    @include mobile-only
+      justify-content: center
+      flex-wrap: wrap
+      @include gap-sm
+      
+  .trust-item
+    display: flex
+    align-items: center
+    @include gap-xs
+    font-size: $font-size-xs
+    color: $text-muted
+    
+  .trust-icon
+    color: $color-success
+    font-size: 16px

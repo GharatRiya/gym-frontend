@@ -1,0 +1,8 @@
+<app-page-wrapper [state]="pageState">
+    <div loaded class="page-content">
+        <div class="card">
+            <button (click)="onEdit()" *ngIf="starterPageForm.disabled">Edit</button>
+            <button (click)="onSubmit()" *ngIf="starterPageForm.enabled">Save</button>
+        </div>
+    </div>
+</app-page-wrapper>
